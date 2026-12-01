@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-27T18:55:23.539Z",
+  "syncedAt": "2026-12-01T10:51:04.057Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -7,15 +7,54 @@
       "repo": "Vansh-synthetica/Anvira-Notes-release",
       "page": "/anvira-notes",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases",
-      "latest": "v1.2.44",
+      "latest": "v1.2.45",
       "releases": [
+        {
+          "tag": "v1.2.45",
+          "version": "1.2.45",
+          "name": "Anvira Notes 1.2.45",
+          "date": "2026-12-01T08:24:29Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.45",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.45.exe",
+            "size": 173354528,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.45/Anvira-Notes-Setup-1.2.45.exe",
+            "sha256": "b19d178b64575c4dd43dad2fe5018ed9f5f70c334f4abb0fc8b54001c74b5d06"
+          },
+          "summary": "A fix for updating Anvira Runtime.",
+          "highlights": [
+            {
+              "kind": "Fixed",
+              "text": "Runtime updates finish again"
+            },
+            {
+              "kind": "Fixed",
+              "text": "No more sitting at 99%"
+            },
+            {
+              "kind": "Fixed",
+              "text": "A clearer message if it still cannot finish"
+            }
+          ],
+          "notes": [
+            {
+              "title": "",
+              "html": "<p>A fix for updating Anvira Runtime.</p>"
+            },
+            {
+              "title": "Fixed",
+              "html": "<ul><li><strong>Runtime updates finish again:</strong> on some PCs, <strong>Update Anvira Runtime</strong> got to 99%, then offered the same update again, every time. A part of the old runtime (its model server) was still running, so Windows would not let its files be replaced. The app now waits for the old runtime to close, closes anything of it that is left, and then puts the new files in place.</li><li><strong>No more sitting at 99%:</strong> once the download is done, the button says <strong>Installing update</strong> while the new files go in.</li><li><strong>A clearer message if it still cannot finish:</strong> it says the old runtime was still running and to restart the PC, then update before loading a model.</li></ul><p>Your models and settings are kept.</p>"
+            }
+          ]
+        },
         {
           "tag": "v1.2.44",
           "version": "1.2.44",
           "name": "Anvira Notes 1.2.44",
           "date": "2026-11-27T15:18:44Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.44",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-Setup-1.2.44.exe",
             "size": 173356922,
@@ -35,16 +74,6 @@
             {
               "kind": "Fixed",
               "text": "Double-click to select"
-            }
-          ],
-          "notes": [
-            {
-              "title": "",
-              "html": "<p>A fix for shared notes in Messages.</p>"
-            },
-            {
-              "title": "Fixed",
-              "html": "<ul><li><strong>Shared notes open again:</strong> tapping <strong>Open</strong> (or <strong>Look inside</strong> on a shared notebook) on a page someone shared in a chat now shows it over the whole window. Before, the preview got squeezed into the small card and flickered, so the note seemed not to open.</li><li><strong>No more lag while it is open:</strong> the flicker kept redrawing the blurred background behind the preview, which slowed the whole app down. That is gone.</li><li><strong>Double-click to select:</strong> double-clicking a word in a shared page's preview now selects it, instead of sending a ❤️ to the message underneath.</li><li>The photo viewer in Messages always fills the window too.</li></ul>"
             }
           ]
         },
