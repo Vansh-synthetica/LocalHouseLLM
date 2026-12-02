@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01T10:51:04.057Z",
+  "syncedAt": "2026-12-02T08:57:46.272Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -7,15 +7,152 @@
       "repo": "Vansh-synthetica/Anvira-Notes-release",
       "page": "/anvira-notes",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases",
-      "latest": "v1.2.45",
+      "latest": "v1.2.48",
       "releases": [
+        {
+          "tag": "v1.2.48",
+          "version": "1.2.48",
+          "name": "Anvira Notes 1.2.48",
+          "date": "2026-12-01T23:08:09Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.48",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.48.exe",
+            "size": 173384302,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.48/Anvira-Notes-Setup-1.2.48.exe",
+            "sha256": "04f0b4b31388604014ca91cbb630d257fe856031de6cc1cd491cde4d627b9bdc"
+          },
+          "summary": "Much better Tagalog and Taglish in lecture recording.",
+          "highlights": [
+            {
+              "kind": "Fixed",
+              "text": "Filipino is no longer translated into English"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Fewer wrong words in Tagalog"
+            },
+            {
+              "kind": "Fixed",
+              "text": "No more words split in two"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Taglish keeps up"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Live text in Tagalog without hints"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Falling behind in Tagalog"
+            }
+          ],
+          "notes": [
+            {
+              "title": "",
+              "html": "<p>Much better Tagalog and Taglish in lecture recording.</p>"
+            },
+            {
+              "title": "Fixed",
+              "html": "<ul><li><strong>Filipino is no longer translated into English:</strong> Taglish read each part twice, once as English and once as Tagalog, and kept the reading it was &quot;surer&quot; of. The English reading translates Filipino speech into English, and it sometimes won. Taglish is now read once, as Tagalog, which keeps English sentences in English and Filipino in Filipino, exactly as spoken.</li><li><strong>Fewer wrong words in Tagalog:</strong> the app gave the speech model a list of Filipino words as a hint, and that hint made it worse. Without it, on real Filipino speech, &quot;Most accurate&quot; got 11.5% of words wrong, down from 19.6%.</li><li><strong>No more words split in two:</strong> long words such as &quot;kailangan&quot; sometimes came out as &quot;kail angan&quot;, because the speech model can end a line in the middle of a word. The two halves are now joined.</li><li><strong>Taglish keeps up:</strong> reading each part once makes Taglish about twice as fast, so the finished text no longer falls behind the speaker on most PCs.</li><li><strong>Live text in Tagalog without hints:</strong> the grey live text no longer gets hints, which made the small live model worse in Tagalog. It is still rough (about half the words right), and the finished text replaces it a few seconds later.</li><li><strong>Falling behind in Tagalog:</strong> if &quot;Most accurate&quot; cannot keep up, the app now offers Balanced instead of Fast, because Fast gets about half of Tagalog words wrong.</li></ul><p>Your notes, recordings, models and settings are kept.</p>"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.47",
+          "version": "1.2.47",
+          "name": "Anvira Notes 1.2.47",
+          "date": "2026-12-01T21:47:33Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.47",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.47.exe",
+            "size": 173393722,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.47/Anvira-Notes-Setup-1.2.47.exe",
+            "sha256": "b6d3ccb60f4dc1dfb9531b7d5cf89e69962928cffe2061e52b90949e87c2a196"
+          },
+          "summary": "A fix for setting up Anvira Runtime.",
+          "highlights": [
+            {
+              "kind": "Fixed",
+              "text": "\"Anvira Runtime is needed\" kept coming back"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.46",
+          "version": "1.2.46",
+          "name": "Anvira Notes 1.2.46",
+          "date": "2026-12-01T21:28:05Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.46",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.46.exe",
+            "size": 173390260,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.46/Anvira-Notes-Setup-1.2.46.exe",
+            "sha256": "9ff08756ae171c30f1de64351a7f9c0bc52362b2be5d51cbbf15db5b194f129c"
+          },
+          "summary": "Live text while you record, recording that holds up through a whole working day, and fixes for updating Anvira Runtime.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "Live text"
+            },
+            {
+              "kind": "Made for long days",
+              "text": "Recording keeps going for hours"
+            },
+            {
+              "kind": "Made for long days",
+              "text": "Smaller recordings"
+            },
+            {
+              "kind": "Made for long days",
+              "text": "It never ends the day hours behind"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Lecture recording keeps up again"
+            },
+            {
+              "kind": "Fixed",
+              "text": "\"Detect automatically\" is up to 3 times faster"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Use Fast now"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Speech on the graphics card"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Graphics card memory"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Spaces in notebook names"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Lesson preparation waits while you record"
+            },
+            {
+              "kind": "Fixed",
+              "text": "The Anvira Runtime update really finishes"
+            }
+          ]
+        },
         {
           "tag": "v1.2.45",
           "version": "1.2.45",
           "name": "Anvira Notes 1.2.45",
           "date": "2026-12-01T08:24:29Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.45",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-Setup-1.2.45.exe",
             "size": 173354528,
@@ -35,16 +172,6 @@
             {
               "kind": "Fixed",
               "text": "A clearer message if it still cannot finish"
-            }
-          ],
-          "notes": [
-            {
-              "title": "",
-              "html": "<p>A fix for updating Anvira Runtime.</p>"
-            },
-            {
-              "title": "Fixed",
-              "html": "<ul><li><strong>Runtime updates finish again:</strong> on some PCs, <strong>Update Anvira Runtime</strong> got to 99%, then offered the same update again, every time. A part of the old runtime (its model server) was still running, so Windows would not let its files be replaced. The app now waits for the old runtime to close, closes anything of it that is left, and then puts the new files in place.</li><li><strong>No more sitting at 99%:</strong> once the download is done, the button says <strong>Installing update</strong> while the new files go in.</li><li><strong>A clearer message if it still cannot finish:</strong> it says the old runtime was still running and to restart the PC, then update before loading a model.</li></ul><p>Your models and settings are kept.</p>"
             }
           ]
         },
@@ -2003,7 +2130,7 @@
             "name": "AnviraRuntime-1.0.4-win-x64.zip",
             "size": 49243996,
             "url": "https://github.com/Vansh-synthetica/Anvira-Runtime/releases/download/v1.0.4/AnviraRuntime-1.0.4-win-x64.zip",
-            "sha256": "7caf8af144a97e7e890c07d4e5b8fe3f538ae2ff80ff87c6f7846da5cb7b6b20"
+            "sha256": "297e97f545a7afea4689916ccc687c467fb05052734a695a3e0649398bc7466b"
           },
           "summary": "A tester's whole PC froze (only the mouse still moved) when Anvira Notes opened during a Discord call. Opening the app starts the Runtime, which loads your AI model straight away, and that load could take more than…",
           "highlights": [
