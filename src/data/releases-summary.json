@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T08:57:46.272Z",
+  "syncedAt": "2026-12-03T11:29:12.546Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -7,15 +7,71 @@
       "repo": "Vansh-synthetica/Anvira-Notes-release",
       "page": "/anvira-notes",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases",
-      "latest": "v1.2.48",
+      "latest": "v1.2.50",
       "releases": [
+        {
+          "tag": "v1.2.50",
+          "version": "1.2.50",
+          "name": "Anvira Notes 1.2.50",
+          "date": "2026-12-02T21:50:20Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.50",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.50.exe",
+            "size": 173408452,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.50/Anvira-Notes-Setup-1.2.50.exe",
+            "sha256": "4af5361c67d945505ffc98df00846afa92fdb31f2531b6b4591446c24905ef6c"
+          },
+          "summary": "Fewer mistakes in Filipino and Taglish lecture recording.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "Most accurate, Filipino"
+            },
+            {
+              "kind": "New",
+              "text": "Better live text in Filipino"
+            }
+          ],
+          "notes": [
+            {
+              "title": "",
+              "html": "<p>Fewer mistakes in Filipino and Taglish lecture recording.</p>"
+            },
+            {
+              "title": "New",
+              "html": "<ul><li><strong>Most accurate, Filipino:</strong> a new speech model for Filipino, Taglish and other less common languages. On real Filipino speech it got 47 of 503 words wrong, against 56 for Most accurate, and it fixes real mishearings (&quot;mukhang&quot;, &quot;tear gas&quot;, &quot;mundo&quot;) rather than only spellings. It is a 1.1 GB download and about 20% slower, so it is recommended on fast PCs. When you pick Taglish or Filipino, the recorder offers it with a <strong>Switch</strong> button. If it cannot keep up, the app steps down to Most accurate.</li><li><strong>Better live text in Filipino:</strong> with a Most accurate model, the grey live text in Taglish and Filipino now comes from the Balanced model. It gets about a third of the words wrong instead of about two thirds with Fast, and the finished text is not slowed down. Balanced downloads once (465 MB) in the background, and live text uses Fast until it is ready.</li></ul><p>Your notes, recordings, models and settings are kept. Nothing changes until you choose the new model.</p>"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.49",
+          "version": "1.2.49",
+          "name": "Anvira Notes 1.2.49",
+          "date": "2026-12-02T20:18:17Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.49",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.49.exe",
+            "size": 173400965,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.49/Anvira-Notes-Setup-1.2.49.exe",
+            "sha256": "d53fc7336e7b047b580bca422dd2bbddbc28401f9b41d40815fc86f103c033f4"
+          },
+          "summary": "Download a whole notebook as one file.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "Download all pages"
+            }
+          ]
+        },
         {
           "tag": "v1.2.48",
           "version": "1.2.48",
           "name": "Anvira Notes 1.2.48",
           "date": "2026-12-01T23:08:09Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.48",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-Setup-1.2.48.exe",
             "size": 173384302,
@@ -47,16 +103,6 @@
             {
               "kind": "Fixed",
               "text": "Falling behind in Tagalog"
-            }
-          ],
-          "notes": [
-            {
-              "title": "",
-              "html": "<p>Much better Tagalog and Taglish in lecture recording.</p>"
-            },
-            {
-              "title": "Fixed",
-              "html": "<ul><li><strong>Filipino is no longer translated into English:</strong> Taglish read each part twice, once as English and once as Tagalog, and kept the reading it was &quot;surer&quot; of. The English reading translates Filipino speech into English, and it sometimes won. Taglish is now read once, as Tagalog, which keeps English sentences in English and Filipino in Filipino, exactly as spoken.</li><li><strong>Fewer wrong words in Tagalog:</strong> the app gave the speech model a list of Filipino words as a hint, and that hint made it worse. Without it, on real Filipino speech, &quot;Most accurate&quot; got 11.5% of words wrong, down from 19.6%.</li><li><strong>No more words split in two:</strong> long words such as &quot;kailangan&quot; sometimes came out as &quot;kail angan&quot;, because the speech model can end a line in the middle of a word. The two halves are now joined.</li><li><strong>Taglish keeps up:</strong> reading each part once makes Taglish about twice as fast, so the finished text no longer falls behind the speaker on most PCs.</li><li><strong>Live text in Tagalog without hints:</strong> the grey live text no longer gets hints, which made the small live model worse in Tagalog. It is still rough (about half the words right), and the finished text replaces it a few seconds later.</li><li><strong>Falling behind in Tagalog:</strong> if &quot;Most accurate&quot; cannot keep up, the app now offers Balanced instead of Fast, because Fast gets about half of Tagalog words wrong.</li></ul><p>Your notes, recordings, models and settings are kept.</p>"
             }
           ]
         },

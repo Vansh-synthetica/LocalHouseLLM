@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T08:57:46.272Z",
+  "syncedAt": "2026-12-03T11:29:12.546Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -7,15 +7,81 @@
       "repo": "Vansh-synthetica/Anvira-Notes-release",
       "page": "/anvira-notes",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases",
-      "latest": "v1.2.48",
+      "latest": "v1.2.50",
       "releases": [
+        {
+          "tag": "v1.2.50",
+          "version": "1.2.50",
+          "name": "Anvira Notes 1.2.50",
+          "date": "2026-12-02T21:50:20Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.50",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.50.exe",
+            "size": 173408452,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.50/Anvira-Notes-Setup-1.2.50.exe",
+            "sha256": "4af5361c67d945505ffc98df00846afa92fdb31f2531b6b4591446c24905ef6c"
+          },
+          "summary": "Fewer mistakes in Filipino and Taglish lecture recording.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "Most accurate, Filipino"
+            },
+            {
+              "kind": "New",
+              "text": "Better live text in Filipino"
+            }
+          ],
+          "notes": [
+            {
+              "title": "",
+              "html": "<p>Fewer mistakes in Filipino and Taglish lecture recording.</p>"
+            },
+            {
+              "title": "New",
+              "html": "<ul><li><strong>Most accurate, Filipino:</strong> a new speech model for Filipino, Taglish and other less common languages. On real Filipino speech it got 47 of 503 words wrong, against 56 for Most accurate, and it fixes real mishearings (&quot;mukhang&quot;, &quot;tear gas&quot;, &quot;mundo&quot;) rather than only spellings. It is a 1.1 GB download and about 20% slower, so it is recommended on fast PCs. When you pick Taglish or Filipino, the recorder offers it with a <strong>Switch</strong> button. If it cannot keep up, the app steps down to Most accurate.</li><li><strong>Better live text in Filipino:</strong> with a Most accurate model, the grey live text in Taglish and Filipino now comes from the Balanced model. It gets about a third of the words wrong instead of about two thirds with Fast, and the finished text is not slowed down. Balanced downloads once (465 MB) in the background, and live text uses Fast until it is ready.</li></ul><p>Your notes, recordings, models and settings are kept. Nothing changes until you choose the new model.</p>"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.49",
+          "version": "1.2.49",
+          "name": "Anvira Notes 1.2.49",
+          "date": "2026-12-02T20:18:17Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.49",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.49.exe",
+            "size": 173400965,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.49/Anvira-Notes-Setup-1.2.49.exe",
+            "sha256": "d53fc7336e7b047b580bca422dd2bbddbc28401f9b41d40815fc86f103c033f4"
+          },
+          "summary": "Download a whole notebook as one file.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "Download all pages"
+            }
+          ],
+          "notes": [
+            {
+              "title": "",
+              "html": "<p>Download a whole notebook as one file.</p>"
+            },
+            {
+              "title": "New",
+              "html": "<ul><li><strong>Download all pages:</strong> open a notebook and press the download button next to &quot;+ New&quot; in the pages list, then pick <strong>PDF</strong> or <strong>Word (.docx)</strong>. Every page goes into one file, in the same order as the list (sub-pages right after their page), each starting on a new sheet under its own title.</li><li>Whiteboards and sheets are not text, so they are left out; the app tells you how many were skipped.</li></ul><p>Your notes, recordings, models and settings are kept.</p>"
+            }
+          ]
+        },
         {
           "tag": "v1.2.48",
           "version": "1.2.48",
           "name": "Anvira Notes 1.2.48",
           "date": "2026-12-01T23:08:09Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.48",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-Setup-1.2.48.exe",
             "size": 173384302,
