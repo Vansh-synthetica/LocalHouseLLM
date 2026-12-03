@@ -32,7 +32,7 @@ const socials = [
   { label: 'GitHub', href: 'https://github.com/LocalHouseLLM', desc: 'Follow our open source work' },
   { label: 'X (Twitter)', href: 'https://x.com/localhousellm_', desc: 'Latest updates and news' },
   { label: 'Instagram', href: 'https://www.instagram.com/localhousellm_com/', desc: 'Behind the scenes' },
-  { label: 'Discord', href: 'https://discord.gg/3kqbzDChmK', desc: 'Join our community' },
+  { label: 'Discord', href: 'https://discord.com/invite/bEVhPqTGCj?utm_source=disboard&utm_medium=external_directory&utm_campaign=organic_discovery', desc: 'Join our community' },
 ];
 
 const About = () => {
