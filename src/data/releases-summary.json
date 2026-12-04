@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-03T11:29:12.546Z",
+  "syncedAt": "2026-12-04T07:52:03.302Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -7,15 +7,92 @@
       "repo": "Vansh-synthetica/Anvira-Notes-release",
       "page": "/anvira-notes",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases",
-      "latest": "v1.2.50",
+      "latest": "v1.2.53",
       "releases": [
+        {
+          "tag": "v1.2.53",
+          "version": "1.2.53",
+          "name": "Anvira Notes 1.2.53",
+          "date": "2026-12-03T20:08:23Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.53",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.53.exe",
+            "size": 173416003,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.53/Anvira-Notes-Setup-1.2.53.exe",
+            "sha256": "b44939563239591dc8b94ef17e5c491b7299f6c5719b13a89c0572674303129e"
+          },
+          "summary": "Glass menus in the Mac-style look: every menu, drop-down and pop-over (Insert, Format, View, Download, page menus, pickers) is now see-through glass: the page behind shows through, softly blurred, with a gentle sheen…",
+          "highlights": [
+            {
+              "kind": "Improved",
+              "text": "Glass menus in the Mac-style look"
+            }
+          ],
+          "notes": [
+            {
+              "title": "Improved",
+              "html": "<ul><li><strong>Glass menus in the Mac-style look:</strong> every menu, drop-down and pop-over (Insert, Format, View, Download, page menus, pickers) is now see-through glass: the page behind shows through, softly blurred, with a gentle sheen across the top, in both the dark and light themes. Dialog windows get the same sheen. Before, menus were nearly solid, so the glass was hard to see.</li></ul><p>The normal look is unchanged. If your PC asks apps to reduce transparency, menus stay solid.</p><p>Your notes, recordings, models and settings are kept.</p>"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.52",
+          "version": "1.2.52",
+          "name": "Anvira Notes 1.2.52",
+          "date": "2026-12-03T19:49:49Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.52",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.52.exe",
+            "size": 173411629,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.52/Anvira-Notes-Setup-1.2.52.exe",
+            "sha256": "0ece16360ff9b6da3f83dc7523057905707a7ba31dd8a015eb3fc053c052d351"
+          },
+          "summary": "A softer, more Mac-like finish for the Mac-style look (Settings → Appearance). The normal look is unchanged.",
+          "highlights": [
+            {
+              "kind": "New in the Mac-style look",
+              "text": "Smooth corners everywhere"
+            },
+            {
+              "kind": "New in the Mac-style look",
+              "text": "Glass"
+            },
+            {
+              "kind": "New in the Mac-style look",
+              "text": "Soft depth"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.51",
+          "version": "1.2.51",
+          "name": "Anvira Notes 1.2.51",
+          "date": "2026-12-03T18:52:32Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.51",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.51.exe",
+            "size": 173391891,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.51/Anvira-Notes-Setup-1.2.51.exe",
+            "sha256": "ac5db85c7b456261d9df6a6bc5d364bda24335fbcb7ffa20cd10e4a7aec55a54"
+          },
+          "summary": "Download all pages menu was cut off: the PDF / Word menu next to \"+ New\" in the pages list opened past the edge of the sidebar, so its left side was hidden. It now opens fully on top of the page.",
+          "highlights": [
+            {
+              "kind": "Fixed",
+              "text": "Download all pages menu was cut off"
+            }
+          ]
+        },
         {
           "tag": "v1.2.50",
           "version": "1.2.50",
           "name": "Anvira Notes 1.2.50",
           "date": "2026-12-02T21:50:20Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.50",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-Setup-1.2.50.exe",
             "size": 173408452,
@@ -31,16 +108,6 @@
             {
               "kind": "New",
               "text": "Better live text in Filipino"
-            }
-          ],
-          "notes": [
-            {
-              "title": "",
-              "html": "<p>Fewer mistakes in Filipino and Taglish lecture recording.</p>"
-            },
-            {
-              "title": "New",
-              "html": "<ul><li><strong>Most accurate, Filipino:</strong> a new speech model for Filipino, Taglish and other less common languages. On real Filipino speech it got 47 of 503 words wrong, against 56 for Most accurate, and it fixes real mishearings (&quot;mukhang&quot;, &quot;tear gas&quot;, &quot;mundo&quot;) rather than only spellings. It is a 1.1 GB download and about 20% slower, so it is recommended on fast PCs. When you pick Taglish or Filipino, the recorder offers it with a <strong>Switch</strong> button. If it cannot keep up, the app steps down to Most accurate.</li><li><strong>Better live text in Filipino:</strong> with a Most accurate model, the grey live text in Taglish and Filipino now comes from the Balanced model. It gets about a third of the words wrong instead of about two thirds with Fast, and the finished text is not slowed down. Balanced downloads once (465 MB) in the background, and live text uses Fast until it is ready.</li></ul><p>Your notes, recordings, models and settings are kept. Nothing changes until you choose the new model.</p>"
             }
           ]
         },
