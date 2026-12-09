@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-04T07:52:03.302Z",
+  "syncedAt": "2026-12-09T16:32:30.562Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -7,15 +7,93 @@
       "repo": "Vansh-synthetica/Anvira-Notes-release",
       "page": "/anvira-notes",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases",
-      "latest": "v1.2.53",
+      "latest": "v1.2.55",
       "releases": [
+        {
+          "tag": "v1.2.55",
+          "version": "1.2.55",
+          "name": "Anvira Notes 1.2.55",
+          "date": "2026-12-09T15:55:50Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.55",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.55.exe",
+            "size": 173668454,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.55/Anvira-Notes-Setup-1.2.55.exe",
+            "sha256": "6ff701dae6a6ef7876fc4903f3eb14aa98de06d46fbb0b9928f3e1f1ed7be305"
+          },
+          "summary": "Clearer glass: menus, drop-downs and pop-overs are now about half see-through with a lighter frost, so the page behind them shows through softly instead of disappearing. Dialog windows are clearer too. Over an empty…",
+          "highlights": [
+            {
+              "kind": "Improved",
+              "text": "Clearer glass"
+            }
+          ],
+          "notes": [
+            {
+              "title": "Improved",
+              "html": "<ul><li><strong>Clearer glass:</strong> menus, drop-downs and pop-overs are now about half see-through with a lighter frost, so the page behind them shows through softly instead of disappearing. Dialog windows are clearer too. Over an empty page there is nothing behind a menu to show, so it still looks like a calm grey pane there.</li></ul><p>If your PC asks apps to reduce transparency, menus stay solid.</p><p>Your notes, recordings, models and settings are kept.</p>"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.54",
+          "version": "1.2.54",
+          "name": "Anvira Notes 1.2.54",
+          "date": "2026-12-09T15:10:46Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.54",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-Setup-1.2.54.exe",
+            "size": 173676158,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/download/v1.2.54/Anvira-Notes-Setup-1.2.54.exe",
+            "sha256": "30b867d4b7a14750ee9696d4d4a07e5dfaf4a26ee4f5f76d05bda53f09aac91f"
+          },
+          "summary": "One look for the whole app: the Mac-style look is now the app's look for everyone: Inter type, calm greys, one sidebar from the top of the window, glass menus and smooth corners. Its switch in Settings is gone.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "One look for the whole app"
+            },
+            {
+              "kind": "New",
+              "text": "Softer, smoother motion"
+            },
+            {
+              "kind": "New",
+              "text": "A new lecture recorder"
+            },
+            {
+              "kind": "New",
+              "text": "Clearer recordings from weak or noisy sound"
+            },
+            {
+              "kind": "New",
+              "text": "PC audio, more reliable"
+            },
+            {
+              "kind": "Improved",
+              "text": "Search across notebooks"
+            }
+          ],
+          "notes": [
+            {
+              "title": "New",
+              "html": "<ul><li><strong>One look for the whole app:</strong> the Mac-style look is now the app's look for everyone: Inter type, calm greys, one sidebar from the top of the window, glass menus and smooth corners. Its switch in Settings is gone.</li><li><strong>Softer, smoother motion:</strong> sections and pages drift in out of a soft focus, menus bloom open and fade away, dialogs float up over a softly blurred window, and the sidebar highlight glides between sections. If your PC asks apps to reduce motion, all of it stays still.</li><li><strong>A new lecture recorder:</strong> grouped settings like System Settings, a sliding Microphone / PC audio / Both switch, on/off switches, a glowing record button, and a large, calm timer and sound wave while you record.</li><li><strong>Clearer recordings from weak or noisy sound:</strong> a quiet voice, a laptop microphone across the room, a fan or mains hum are cleaned up before they are turned into text. Your saved recording is kept exactly as it was recorded.</li><li><strong>PC audio, more reliable:</strong> recording what your PC plays keeps going when you unplug headphones or switch speakers, and you can record a single app.</li></ul>"
+            },
+            {
+              "title": "Improved",
+              "html": "<ul><li><strong>Search across notebooks</strong> looks through page text in the background, so it is quicker and uses less memory with many pages.</li><li>Dialogs no longer show the page sharply through them while they open.</li></ul><p>Your notes, recordings, models and settings are kept.</p>"
+            }
+          ]
+        },
         {
           "tag": "v1.2.53",
           "version": "1.2.53",
           "name": "Anvira Notes 1.2.53",
           "date": "2026-12-03T20:08:23Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-release/releases/tag/v1.2.53",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-Setup-1.2.53.exe",
             "size": 173416003,
@@ -3123,15 +3201,50 @@
       "repo": "Vansh-synthetica/Anvira-Notes-Android-release",
       "page": "/anvira-notes#mobile",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases",
-      "latest": "v1.2.7",
+      "latest": "v1.2.8",
       "releases": [
+        {
+          "tag": "v1.2.8",
+          "version": "1.2.8",
+          "name": "Anvira Notes 1.2.8 for Android",
+          "date": "2026-12-09T15:18:30Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases/tag/v1.2.8",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-1.2.8.apk",
+            "size": 95008395,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases/download/v1.2.8/Anvira-Notes-1.2.8.apk",
+            "sha256": "13c7a8adeea58cc1d602d35a4c3cb80f76a11007a90e37c0f79e0a11820734c1"
+          },
+          "summary": "Clearer recordings and softer motion.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "Clearer recordings from weak or noisy sound"
+            },
+            {
+              "kind": "New",
+              "text": "Softer, smoother motion"
+            }
+          ],
+          "notes": [
+            {
+              "title": "Anvira Notes 1.2.8 for Android",
+              "html": "<p>Clearer recordings and softer motion.</p>"
+            },
+            {
+              "title": "New",
+              "html": "<ul><li><strong>Clearer recordings from weak or noisy sound:</strong> a quiet voice at the back of a room, a phone far from the speaker, a fan or mains hum are cleaned up before they are turned into text, when recording, dictating or importing a recording. Your saved recording is kept exactly as it was recorded.</li><li><strong>Softer, smoother motion:</strong> screens, sheets and lists drift in and settle gently instead of snapping, a tap gives at once and springs back softly, and the record button breathes while it waits. With Reduce Motion on, all of it stays still.</li></ul><p>Your notebooks are kept.</p>"
+            }
+          ]
+        },
         {
           "tag": "v1.2.7",
           "version": "1.2.7",
           "name": "Anvira Notes 1.2.7 for Android",
           "date": "2026-11-27T15:23:03Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases/tag/v1.2.7",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-1.2.7.apk",
             "size": 95007103,
