@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T07:12:33.811Z",
+  "syncedAt": "2026-12-10T08:16:45.089Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -2707,15 +2707,66 @@
       "repo": "Vansh-synthetica/Anvira-Notes-iOS-release",
       "page": "/anvira-notes/mobile",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases",
-      "latest": "v1.2.8",
+      "latest": "v1.2.9",
       "releases": [
+        {
+          "tag": "v1.2.9",
+          "version": "1.2.9",
+          "name": "Anvira Notes 1.2.9",
+          "date": "2026-12-10T08:15:48Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.2.9",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-1.2.9.ipa",
+            "size": 62973424,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.2.9/Anvira-Notes-1.2.9.ipa",
+            "sha256": "9cbf44a02a41cf750e31ab2f5fb4e4b509981298163d24a4d131d7fe2db71df9"
+          },
+          "summary": "A new Pochi Club, Pochi at home on Study, and Ask AI edits that go through.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "Pochi Club, redesigned"
+            },
+            {
+              "kind": "New",
+              "text": "Moves, part by part"
+            },
+            {
+              "kind": "New",
+              "text": "A light club"
+            },
+            {
+              "kind": "New",
+              "text": "Pochi at home on Study"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Ask AI edits go through"
+            }
+          ],
+          "notes": [
+            {
+              "title": "Anvira Notes 1.2.9 for iPad and iPhone",
+              "html": "<p>A new Pochi Club, Pochi at home on Study, and Ask AI edits that go through.</p>"
+            },
+            {
+              "title": "New",
+              "html": "<ul><li><strong>Pochi Club, redesigned:</strong> Pochi stands on a big stage, with shelves along the top (Pochi, Wardrobe, Colours, Moves, Homes, Quests, Wallet) and a row of tiles underneath. Tap a tile to see it on Pochi before you buy it.</li><li><strong>Moves, part by part:</strong> Pochi's feet, wings and antenna now move on their own, so waves, hops and dances look more alive.</li><li><strong>A light club:</strong> in light mode the club is light too, to match Study. In dark mode it stays dark.</li><li><strong>Pochi at home on Study:</strong> the Pochi Club card on Study Today now shows Pochi in its home, wearing your look, with a badge when quests are ready to claim. Tap Pochi to open the club.</li></ul>"
+            },
+            {
+              "title": "Fixed",
+              "html": "<ul><li><strong>Ask AI edits go through:</strong> when the AI's edit had a stray quotation mark or line break in it, the edit couldn't be read and nothing changed. Now it's repaired and applied, and the raw edit code never shows up in the chat.</li></ul><p>Your notebooks are kept.</p>"
+            }
+          ]
+        },
         {
           "tag": "v1.2.8",
           "version": "1.2.8",
           "name": "Anvira Notes 1.2.8",
           "date": "2026-12-09T15:21:55Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.2.8",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-1.2.8.ipa",
             "size": 62926123,
@@ -2731,16 +2782,6 @@
             {
               "kind": "New",
               "text": "Softer, smoother motion"
-            }
-          ],
-          "notes": [
-            {
-              "title": "Anvira Notes 1.2.8 for iPad and iPhone",
-              "html": "<p>Clearer recordings and softer motion.</p>"
-            },
-            {
-              "title": "New",
-              "html": "<ul><li><strong>Clearer recordings from weak or noisy sound:</strong> a quiet voice at the back of a room, a phone far from the speaker, a fan or mains hum are cleaned up before they are turned into text, when recording, dictating or importing a recording. Your saved recording is kept exactly as it was recorded.</li><li><strong>Softer, smoother motion:</strong> screens, sheets and lists drift in and settle gently instead of snapping, a tap gives at once and springs back softly, and the record button breathes while it waits. With Reduce Motion on, all of it stays still.</li></ul><p>Your notebooks are kept.</p>"
             }
           ]
         },
