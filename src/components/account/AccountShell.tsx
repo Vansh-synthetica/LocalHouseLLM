@@ -17,7 +17,8 @@ export type AccountTab = 'profile' | 'study';
 
 const APPS: { id: ProductId; name: string; to: string }[] = [
   { id: 'anvira-notes', name: 'Anvira Notes', to: '/anvira-notes#download' },
-  { id: 'anvira-notes-android', name: 'Anvira Notes · Android', to: '/anvira-notes#mobile' },
+  { id: 'anvira-notes-ios', name: 'Anvira Notes · iPhone & iPad', to: '/anvira-notes/mobile' },
+  { id: 'anvira-notes-android', name: 'Anvira Notes · Android', to: '/anvira-notes/mobile#android' },
   { id: 'anvira', name: 'Anvira', to: '/anvira#download' },
 ];
 

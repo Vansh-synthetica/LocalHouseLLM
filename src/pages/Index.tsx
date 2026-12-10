@@ -70,7 +70,8 @@ const CARD_COPY: Record<string, string> = {
 
 const CARD_LINKS: Record<ProductId, { to: string; cta: string; category: string }> = {
   'anvira-notes': { to: '/anvira-notes', cta: 'Explore Anvira Notes', category: 'Product release' },
-  'anvira-notes-android': { to: '/anvira-notes#mobile', cta: 'Meet the Android app', category: 'Product release' },
+  'anvira-notes-android': { to: '/anvira-notes/mobile#android', cta: 'Meet the Android app', category: 'Product release' },
+  'anvira-notes-ios': { to: '/anvira-notes/mobile', cta: 'Meet the iPhone & iPad app', category: 'Product release' },
   anvira: { to: '/anvira', cta: 'Explore Anvira', category: 'Product release' },
   'anvira-runtime': { to: '/anvira#runtime', cta: 'How the runtime works', category: 'Infrastructure' },
 };

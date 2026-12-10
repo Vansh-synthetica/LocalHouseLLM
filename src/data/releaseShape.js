@@ -8,7 +8,10 @@ export const PRODUCTS = [
   { id: 'anvira', name: 'Anvira', repo: 'Vansh-synthetica/Anvira-release', page: '/anvira', installer: /\.exe$/i },
   { id: 'anvira-runtime', name: 'Anvira Runtime', repo: 'Vansh-synthetica/Anvira-Runtime', page: '/anvira#runtime', installer: /win-x64\.zip$/i },
   // The Android branch of Anvira Notes, published as signed .apk files (no .exe assets).
-  { id: 'anvira-notes-android', name: 'Anvira Notes for Android', repo: 'Vansh-synthetica/Anvira-Notes-Android-release', page: '/anvira-notes#mobile', installer: /\.apk$/i },
+  { id: 'anvira-notes-android', name: 'Anvira Notes for Android', repo: 'Vansh-synthetica/Anvira-Notes-Android-release', page: '/anvira-notes/mobile#android', installer: /\.apk$/i },
+  // The iPhone and iPad app (Anvira Notes' ios branch): an unsigned .ipa for sideloading, plus the web app it also
+  // publishes (GitHub Pages of the same repo).
+  { id: 'anvira-notes-ios', name: 'Anvira Notes for iPhone & iPad', repo: 'Vansh-synthetica/Anvira-Notes-iOS-release', page: '/anvira-notes/mobile', installer: /\.ipa$/i },
 ];
 
 // Sections that only make sense on GitHub ("download … below", upload checklists).

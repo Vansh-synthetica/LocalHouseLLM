@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-09T16:32:30.562Z",
+  "syncedAt": "2026-12-10T07:12:33.811Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -2422,7 +2422,7 @@
       "id": "anvira-notes-android",
       "name": "Anvira Notes for Android",
       "repo": "Vansh-synthetica/Anvira-Notes-Android-release",
-      "page": "/anvira-notes#mobile",
+      "page": "/anvira-notes/mobile#android",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases",
       "latest": "v1.2.8",
       "releases": [
@@ -2698,6 +2698,266 @@
               "text": "Updates inside the app"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "anvira-notes-ios",
+      "name": "Anvira Notes for iPhone & iPad",
+      "repo": "Vansh-synthetica/Anvira-Notes-iOS-release",
+      "page": "/anvira-notes/mobile",
+      "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases",
+      "latest": "v1.2.8",
+      "releases": [
+        {
+          "tag": "v1.2.8",
+          "version": "1.2.8",
+          "name": "Anvira Notes 1.2.8",
+          "date": "2026-12-09T15:21:55Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.2.8",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-1.2.8.ipa",
+            "size": 62926123,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.2.8/Anvira-Notes-1.2.8.ipa",
+            "sha256": "cca65154151bed73b6d04912cd72c3e8584356e581ab6a4fe2efffbe64fe6fe5"
+          },
+          "summary": "Clearer recordings and softer motion.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "Clearer recordings from weak or noisy sound"
+            },
+            {
+              "kind": "New",
+              "text": "Softer, smoother motion"
+            }
+          ],
+          "notes": [
+            {
+              "title": "Anvira Notes 1.2.8 for iPad and iPhone",
+              "html": "<p>Clearer recordings and softer motion.</p>"
+            },
+            {
+              "title": "New",
+              "html": "<ul><li><strong>Clearer recordings from weak or noisy sound:</strong> a quiet voice at the back of a room, a phone far from the speaker, a fan or mains hum are cleaned up before they are turned into text, when recording, dictating or importing a recording. Your saved recording is kept exactly as it was recorded.</li><li><strong>Softer, smoother motion:</strong> screens, sheets and lists drift in and settle gently instead of snapping, a tap gives at once and springs back softly, and the record button breathes while it waits. With Reduce Motion on, all of it stays still.</li></ul><p>Your notebooks are kept.</p>"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.7",
+          "version": "1.2.7",
+          "name": "Anvira Notes 1.2.7",
+          "date": "2026-11-27T15:26:53Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.2.7",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-1.2.7.ipa",
+            "size": 62925428,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.2.7/Anvira-Notes-1.2.7.ipa",
+            "sha256": "6f7d4623df1723537a2aba5cf256847fb4fa73a4d6d6f0c2f4c62d7531bd1840"
+          },
+          "summary": "A fix for shared notes in Messages.",
+          "highlights": [
+            {
+              "kind": "Fixed",
+              "text": "Shared notes open again"
+            },
+            {
+              "kind": "Fixed",
+              "text": "No more lag while it is open"
+            },
+            {
+              "kind": "Fixed",
+              "text": "Double-tap to select"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.6",
+          "version": "1.2.6",
+          "name": "Anvira Notes 1.2.6",
+          "date": "2026-11-27T14:59:58Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.2.6",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-1.2.6.ipa",
+            "size": 62925169,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.2.6/Anvira-Notes-1.2.6.ipa",
+            "sha256": "4cdb2f5a4066aa6774a7786329f250185ddd1b87e633f11c32913f742bc9c362"
+          },
+          "summary": "A small fix to Research Studio's examples.",
+          "highlights": [
+            {
+              "kind": "Fixed",
+              "text": "Anonymous school examples"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.5",
+          "version": "1.2.5",
+          "name": "Anvira Notes 1.2.5",
+          "date": "2026-11-26T18:17:33Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.2.5",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-1.2.5.ipa",
+            "size": 62925017,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.2.5/Anvira-Notes-1.2.5.ipa",
+            "sha256": "e8f914a3cc1c8fb187d6e0efbf0868674bfb25a18bb843fd492b5888138b6d88"
+          },
+          "summary": "A calmer, softer look, finger-sized controls, and new Electricity and Magnetism labs.",
+          "highlights": [
+            {
+              "kind": "Physics Lab: Electricity and Magnetism",
+              "text": "Electricity tab"
+            },
+            {
+              "kind": "Physics Lab: Electricity and Magnetism",
+              "text": "Magnetism tab"
+            },
+            {
+              "kind": "Physics Lab: Electricity and Magnetism",
+              "text": "Solve"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.3",
+          "version": "1.2.3",
+          "name": "Anvira Notes 1.2.3",
+          "date": "2026-11-13T18:37:29Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.2.3",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-1.2.3.ipa",
+            "size": 62887709,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.2.3/Anvira-Notes-1.2.3.ipa",
+            "sha256": "64cc2b86e938c2ccd47572e766bc3bb93ecb62092e0cac4fde4079205fe20f42"
+          },
+          "summary": "Everything from the PC app up to 1.2.33: safer, steadier, ready for a whole school on one network, and the features our testers asked for.",
+          "highlights": [
+            {
+              "kind": "What's new in 1.2.3",
+              "text": "Your school level"
+            },
+            {
+              "kind": "What's new in 1.2.3",
+              "text": "Research Studio"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.1",
+          "version": "1.2.1",
+          "name": "Anvira Notes 1.2.1",
+          "date": "2026-11-12T21:31:17Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.2.1",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-1.2.1.ipa",
+            "size": 62860311,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.2.1/Anvira-Notes-1.2.1.ipa",
+            "sha256": "8a9d4a0bb035949e714380ce881d3cd2174f32aabdb01fe7b9d4d784276929d0"
+          },
+          "summary": "Everything from the PC app up to 1.2.31, and a cleaner, more iPhone-like look.",
+          "highlights": [
+            {
+              "kind": "What's new in 1.2.1",
+              "text": "Research Studio"
+            },
+            {
+              "kind": "What's new in 1.2.1",
+              "text": "AI check & humanizer"
+            }
+          ]
+        },
+        {
+          "tag": "v1.1.0",
+          "version": "1.1.0",
+          "name": "Anvira Notes 1.1.0",
+          "date": "2026-11-02T17:40:46Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.1.0",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-1.1.0.ipa",
+            "size": 62764696,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.1.0/Anvira-Notes-1.1.0.ipa",
+            "sha256": "f0c90fd9d776b29be6dc0f94b162e2694cb3c5a7a59878c1b5baaf0a6f9b5255"
+          },
+          "summary": "Everything from the PC app up to 1.2.26, now on iPad and iPhone:",
+          "highlights": [
+            {
+              "kind": "What's new in 1.1.0",
+              "text": "Code Lab"
+            },
+            {
+              "kind": "What's new in 1.1.0",
+              "text": "Math Lab"
+            },
+            {
+              "kind": "What's new in 1.1.0",
+              "text": "Physics Lab"
+            },
+            {
+              "kind": "What's new in 1.1.0",
+              "text": "Pochi Club"
+            },
+            {
+              "kind": "What's new in 1.1.0",
+              "text": "Better lessons"
+            },
+            {
+              "kind": "What's new in 1.1.0",
+              "text": "Messages"
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.1",
+          "version": "1.0.1",
+          "name": "Anvira Notes 1.0.1",
+          "date": "2026-10-18T18:07:03Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.0.1",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-1.0.1.ipa",
+            "size": 27426988,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.0.1/Anvira-Notes-1.0.1.ipa",
+            "sha256": "4222369f6cd8a0e1f1be81de437b5bd14dde0a3ce8550aa37254321d01a56e30"
+          },
+          "summary": "Apple Pencil works properly: the Pencil now scrolls Settings, Messages and every list, the same as a finger, with momentum. A Pencil drag no longer counts as a tap.",
+          "highlights": [
+            {
+              "kind": "What's new in 1.0.1",
+              "text": "Apple Pencil works properly"
+            },
+            {
+              "kind": "What's new in 1.0.1",
+              "text": "Making a notebook works by touch"
+            },
+            {
+              "kind": "What's new in 1.0.1",
+              "text": "Updates"
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.0",
+          "version": "1.0.0",
+          "name": "Anvira Notes 1.0.0",
+          "date": "2026-10-17T22:53:43Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/tag/v1.0.0",
+          "latest": false,
+          "installer": {
+            "name": "Anvira-Notes-1.0.0.ipa",
+            "size": 27198662,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-iOS-release/releases/download/v1.0.0/Anvira-Notes-1.0.0.ipa",
+            "sha256": "a2625f681a73ec5b9252d88104dc29f6ce2d921776b536795b2148e5df45f5aa"
+          },
+          "summary": "Built in the cloud by Xcode 26 (macos-26), minimum iOS 26. Unsigned — install it with AltStore, SideStore or Sideloadly using a free Apple ID (see the README, \"Install a release build\").",
+          "highlights": []
         }
       ]
     }

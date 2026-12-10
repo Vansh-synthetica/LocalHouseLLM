@@ -36,6 +36,7 @@ export const siteRoutes: SiteRoute[] = [
   withReleases(page('/', 'src/pages/Index.tsx', '2026-10-14', 'weekly', 1.0)),
   withReleases(page('/anvira', 'src/pages/Anvira.tsx', '2026-10-14', 'weekly', 0.95)),
   withReleases(page('/anvira-notes', 'src/pages/AnviraNotes.tsx', '2026-10-14', 'weekly', 0.95)),
+  withReleases(page('/anvira-notes/mobile', 'src/pages/AnviraNotesMobile.tsx', '2026-12-10', 'weekly', 0.9)),
   withReleases(page('/releases', 'src/pages/Releases.tsx', '2026-10-14', 'daily', 0.85), 'src/data/releases.json'),
   ...releaseProducts.map((p) =>
     withReleases(
@@ -79,6 +80,11 @@ export const legacyRedirects: [from: string, to: string][] = [
   ['/stack/modules', '/stack#modules'],
   ['/nomi', '/stack#memory'],
   ['/products', '/anvira'],
+  ['/mobile', '/anvira-notes/mobile'],
+  ['/ios', '/anvira-notes/mobile'],
+  ['/iphone', '/anvira-notes/mobile'],
+  ['/ipad', '/anvira-notes/mobile'],
+  ['/android', '/anvira-notes/mobile#android'],
   ['/frameworks', '/stack'],
   ['/start', '/docs'],
   ['/benchmarks', '/stack'],

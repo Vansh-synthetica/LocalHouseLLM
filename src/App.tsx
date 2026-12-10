@@ -15,6 +15,7 @@ import {
   About,
   Anvira,
   AnviraNotes,
+  AnviraNotesMobile,
   Releases,
   Archive,
   PaperReader,
@@ -45,6 +46,7 @@ const AppRoutes = () => (
               <Route path="/" element={<Index />} />
               <Route path="/anvira" element={<Anvira />} />
               <Route path="/anvira-notes" element={<AnviraNotes />} />
+              <Route path="/anvira-notes/mobile" element={<AnviraNotesMobile />} />
               <Route path="/releases" element={<Releases />} />
               <Route path="/releases/:product" element={<Releases />} />
               <Route path="/about" element={<About />} />

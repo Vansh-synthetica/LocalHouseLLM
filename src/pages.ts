@@ -37,6 +37,7 @@ const page = (patterns: string[], module: string, load: () => Promise<PageModule
 export const Index = page(['/'], 'src/pages/Index.tsx', () => import('./pages/Index'));
 export const Anvira = page(['/anvira'], 'src/pages/Anvira.tsx', () => import('./pages/Anvira'));
 export const AnviraNotes = page(['/anvira-notes'], 'src/pages/AnviraNotes.tsx', () => import('./pages/AnviraNotes'));
+export const AnviraNotesMobile = page(['/anvira-notes/mobile'], 'src/pages/AnviraNotesMobile.tsx', () => import('./pages/AnviraNotesMobile'));
 export const Releases = page(['/releases', '/releases/:product'], 'src/pages/Releases.tsx', () => import('./pages/Releases'));
 export const About = page(['/about'], 'src/pages/About.tsx', () => import('./pages/About'));
 export const Stack = page(['/stack'], 'src/pages/Stack.tsx', () => import('./pages/Stack'));

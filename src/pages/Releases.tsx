@@ -40,6 +40,13 @@ const META: Record<ProductId, { blurb: string; title: string; description: strin
     description:
       'What changed in every Anvira Notes for Android release, newest first: new features, fixes, APK sizes and SHA-256 checksums for the free AI notes and study app on Android phones.',
   },
+  'anvira-notes-ios': {
+    icon: iconAnviraNotes,
+    blurb: 'The touch app for iPhone and iPad: notebooks, Study, the labs, Pochi Club, messages and on-device AI, as a web app or an .ipa.',
+    title: 'Anvira Notes for iPhone & iPad Release Notes — Every Version & Changelog',
+    description:
+      'What changed in every Anvira Notes for iPhone and iPad release, newest first: new features, fixes, .ipa sizes and SHA-256 checksums for the free AI notes and study app on iOS and iPadOS.',
+  },
   anvira: {
     icon: iconAnvira,
     blurb: 'The local-first AI chat and coding agent workspace for Windows.',

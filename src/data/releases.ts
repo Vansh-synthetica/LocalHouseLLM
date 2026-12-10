@@ -9,7 +9,7 @@
 import summary from './releases-summary.json';
 import { trackProducts } from './liveReleases';
 
-export type ProductId = 'anvira-notes' | 'anvira-notes-android' | 'anvira' | 'anvira-runtime';
+export type ProductId = 'anvira-notes' | 'anvira-notes-android' | 'anvira-notes-ios' | 'anvira' | 'anvira-runtime';
 
 export interface Installer {
   name: string;

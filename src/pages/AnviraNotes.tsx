@@ -1542,7 +1542,7 @@ const Android = () => (
         <div className="an-row__text">
           <Pop>
             <Pill color="teal" icon={<Smartphone />}>
-              New · Android
+              New · iPhone, iPad &amp; Android
             </Pill>
           </Pop>
           <Pop delay={0.05}>
@@ -1580,6 +1580,9 @@ const Android = () => (
               className="an-btn an-btn--light"
             >
               What’s new in {androidLatest.version} <ArrowRight />
+            </Link>
+            <Link to="/anvira-notes/mobile" className="an-btn an-btn--light">
+              On iPhone &amp; iPad <ArrowRight />
             </Link>
           </Pop>
           <Pop delay={0.22}>

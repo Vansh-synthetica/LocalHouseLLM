@@ -223,7 +223,7 @@ const releaseLog = products
     return `## ${p.name} release history\n\nAll releases: ${p.releasesUrl}\n\n${rows.join('\n')}`;
   })
   .join('\n\n');
-const fullHeader = `# LocalHouseLLM: full site content\n\n> Every public page of ${SITE_URL} as Markdown, then the complete release history of Anvira, Anvira Notes, Anvira Notes for Android and Anvira Runtime. Generated at build time on ${new Date().toISOString().slice(0, 10)}. Index: ${SITE_URL}/llms.txt\n`;
+const fullHeader = `# LocalHouseLLM: full site content\n\n> Every public page of ${SITE_URL} as Markdown, then the complete release history of Anvira, Anvira Notes, Anvira Notes for Android, Anvira Notes for iPhone & iPad and Anvira Runtime. Generated at build time on ${new Date().toISOString().slice(0, 10)}. Index: ${SITE_URL}/llms.txt\n`;
 write(
   resolve(dist, 'llms-full.txt'),
   `${fullHeader}\n${markdown.map((m) => `---\n\n${m.md}`).join('\n')}\n---\n\n# Release history\n\n${releaseLog}\n`,

@@ -22,11 +22,19 @@ const downloadApps: { id: ProductId; name: string; to: string; icon: string; tag
   { id: 'anvira-notes', name: 'Anvira Notes', to: '/anvira-notes#download', icon: iconAnviraNotes, tagline: 'notes & study' },
   { id: 'anvira', name: 'Anvira', to: '/anvira#download', icon: iconAnvira, tagline: 'AI coding agent' },
   {
+    id: 'anvira-notes-ios',
+    name: 'Anvira Notes for iPhone & iPad',
+    to: '/anvira-notes/mobile',
+    icon: iconAnviraNotes,
+    tagline: 'web app or .ipa',
+    mobile: true,
+  },
+  {
     id: 'anvira-notes-android',
     name: 'Anvira Notes for Android',
-    to: '/anvira-notes#mobile',
+    to: '/anvira-notes/mobile#android',
     icon: iconAnviraNotes,
-    tagline: 'on your phone',
+    tagline: 'signed .apk',
     mobile: true,
   },
 ];
@@ -43,20 +51,32 @@ const navLinks: NavLink[] = [
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // A page can mark a dark section (data-nav-dark, e.g. the night-sky hero of /anvira-notes/mobile): while it is
+  // under the bar, the bar is drawn for a dark background.
+  const [overDark, setOverDark] = useState(false);
   const location = useLocation();
   // Accounts are Anvira accounts (the same sign-in as the apps).
   const { session } = useAnviraSession();
   const accountName = (session?.user.user_metadata?.full_name as string | undefined) || session?.user.email || '';
   const accountInitial = accountName.trim().charAt(0).toUpperCase() || '·';
   const onAccount = location.pathname.startsWith('/account');
-  const isDarkRoute = location.pathname === '/anvira';
+  const isDarkRoute = location.pathname === '/anvira' || overDark;
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+      const dark = document.querySelector('[data-nav-dark]');
+      setOverDark(!!dark && dark.getBoundingClientRect().bottom > 68);
+    };
     handleScroll();
+    // a page's chunk may arrive a moment after the route changes
+    const late = window.setTimeout(handleScroll, 400);
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    return () => {
+      window.clearTimeout(late);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -82,7 +102,7 @@ const Navbar = () => {
 
   useLiveReleases();
   const desktopApps = downloadApps.filter((app) => !app.mobile);
-  const androidApp = downloadApps.find((app) => app.mobile);
+  const mobileApps = downloadApps.filter((app) => app.mobile);
   const appItem = (app: (typeof downloadApps)[number]) => (
     <DropdownMenuItem key={app.id} asChild className="rounded-xl p-2.5 cursor-pointer">
       <Link to={app.to} className="flex items-center gap-3">
@@ -157,6 +177,19 @@ const Navbar = () => {
             >
               Anvira Notes
             </Link>
+            <Link
+              to="/anvira-notes/mobile"
+              className={`${linkClass(location.pathname === '/anvira-notes/mobile')} inline-flex items-center gap-1.5`}
+            >
+              iPhone &amp; iPad
+              <span
+                className={`rounded-full px-1.5 py-px text-[10px] font-bold uppercase tracking-[0.08em] ${
+                  isDarkRoute ? 'bg-white/15 text-white' : 'bg-[#efeaff] text-[#6a4cf0]'
+                }`}
+              >
+                New
+              </span>
+            </Link>
           </div>
 
           <div className="hidden md:flex items-center gap-3 shrink-0">
@@ -202,9 +235,9 @@ const Navbar = () => {
                     {desktopApps.map((app) => appItem(app))}
                     <DropdownMenuSeparator className="my-1.5" />
                     <DropdownMenuLabel className="px-2.5 pt-1.5 pb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                      On your Android phone
+                      On your phone &amp; tablet
                     </DropdownMenuLabel>
-                    {androidApp && appItem(androidApp)}
+                    {mobileApps.map((app) => appItem(app))}
                     <DropdownMenuSeparator className="my-1.5" />
                     <DropdownMenuItem asChild className="rounded-xl px-2.5 py-2 cursor-pointer text-[13px]">
                       <Link to="/releases">Release notes for every version</Link>
@@ -244,6 +277,7 @@ const Navbar = () => {
                   ...navLinks,
                   { to: '/anvira', label: 'Anvira' },
                   { to: '/anvira-notes', label: 'Anvira Notes' },
+                  { to: '/anvira-notes/mobile', label: 'iPhone & iPad' },
                   { to: '/releases', label: 'Release notes' },
                 ].map((link) => (
                   <Link
@@ -266,7 +300,12 @@ const Navbar = () => {
                         Download Anvira Notes
                       </Button>
                     </Link>
-                    <Link to="/anvira-notes#mobile">
+                    <Link to="/anvira-notes/mobile#get">
+                      <Button variant="outline" className="w-full rounded-full">
+                        Get it on iPhone &amp; iPad
+                      </Button>
+                    </Link>
+                    <Link to="/anvira-notes/mobile#android">
                       <Button variant="outline" className="w-full rounded-full">
                         Download for Android
                       </Button>

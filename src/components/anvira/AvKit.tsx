@@ -34,6 +34,7 @@ const triggerFileDownload = (url: string) => {
  */
 const ASSET_RX: Partial<Record<ProductId, RegExp>> = {
   'anvira-notes-android': /\.apk$/i,
+  'anvira-notes-ios': /\.ipa$/i,
 };
 
 export const DownloadButton = ({
