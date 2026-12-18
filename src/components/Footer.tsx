@@ -43,11 +43,11 @@ const Footer = () => {
       <div className="max-container py-16 lg:py-20">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 pb-14 border-b border-border/70">
           <div className="space-y-5 max-w-sm">
-            <Link to="/" className="inline-flex items-center gap-2.5" aria-label="LocalHouseLLM home">
+            <Link to="/" className="inline-flex items-center gap-1" aria-label="LocalHouseLLM home">
               <span className="inline-flex h-7 w-7 items-center justify-center text-foreground">
                 <BrandMark />
               </span>
-              <span className="font-display text-[13px] font-semibold tracking-[0.14em] uppercase text-foreground">
+              <span className="-ml-1 font-display text-[13px] font-semibold tracking-[0.02em] text-foreground">
                 ocalhousellm
               </span>
             </Link>

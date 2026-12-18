@@ -4,6 +4,7 @@ import { LayoutDashboard, UserCircle, Settings, LogOut, Shield } from 'lucide-re
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
+import BrandMark from '@/components/system/BrandMark';
 
 const AppLayout = () => {
   const { signOut, profile, user, isAdmin } = useAuth();
@@ -35,11 +36,11 @@ const AppLayout = () => {
       </Helmet>
       <div className="min-h-dvh bg-background text-foreground flex">
         <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-border/60 bg-card/30 backdrop-blur-xl">
-          <Link to="/" className="flex items-center gap-2.5 px-5 h-16 border-b border-border/60">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground font-display text-lg leading-none">
-              \
+          <Link to="/" className="flex items-center gap-1 px-5 h-16 border-b border-border/60">
+            <span className="inline-flex h-8 w-8 items-center justify-center">
+              <BrandMark />
             </span>
-            <span className="font-display text-[14px] font-semibold tracking-tight">
+            <span className="-ml-1 font-display text-[14px] font-semibold tracking-tight">
               ocalhousellm
             </span>
           </Link>
@@ -87,11 +88,11 @@ const AppLayout = () => {
         <div className="flex-1 flex flex-col min-w-0">
           {/* Mobile header */}
           <header className="md:hidden flex items-center justify-between px-4 h-14 border-b border-border/60 bg-card/40 backdrop-blur-xl">
-            <Link to="/" className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground font-display leading-none">
-                \
+            <Link to="/" className="flex items-center gap-1">
+              <span className="inline-flex h-7 w-7 items-center justify-center">
+                <BrandMark />
               </span>
-              <span className="font-display text-sm font-semibold">ocalhousellm</span>
+              <span className="-ml-1 font-display text-sm font-semibold">ocalhousellm</span>
             </Link>
             <Button variant="ghost" size="sm" onClick={handleSignOut}>
               <LogOut className="w-4 h-4" />

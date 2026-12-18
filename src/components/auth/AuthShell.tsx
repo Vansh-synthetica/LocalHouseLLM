@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import BrandMark from '@/components/system/BrandMark';
 
 interface AuthShellProps {
   title: string;
@@ -21,11 +22,11 @@ const AuthShell = ({ title, subtitle, children, footer, seoTitle, seoDescription
       </Helmet>
       <div className="min-h-dvh flex flex-col bg-background text-foreground">
         <header className="px-6 py-5">
-          <Link to="/" className="inline-flex items-center gap-2.5 group" aria-label="LocalHouseLLM home">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground font-display text-lg leading-none shadow-sm">
-              \
+          <Link to="/" className="inline-flex items-center gap-1 group" aria-label="LocalHouseLLM home">
+            <span className="inline-flex h-8 w-8 items-center justify-center">
+              <BrandMark />
             </span>
-            <span className="font-display text-[15px] font-semibold tracking-tight">
+            <span className="-ml-1 font-display text-[15px] font-semibold tracking-tight">
               ocalhousellm
             </span>
           </Link>
