@@ -11,7 +11,7 @@ const leadership = [
   { name: 'Vansh Bukkarwal', role: 'CEO & Founder' },
   { name: 'Shandie', role: 'CDO & Co-Founder' },
   { name: 'Genesis', role: 'CBO & Co-Founder' },
-  { name: 'Mimi', role: 'tuna eater'},
+  { name: '🐱 Mimi', role: 'tuna eater'},
 ];
 
 const timeline = [
