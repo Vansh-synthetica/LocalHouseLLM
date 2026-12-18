@@ -148,9 +148,9 @@ const Navbar = () => {
             aria-label="LocalHouseLLM home"
           >
             <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
-              <BrandMark />
+              <BrandMark className={`block h-full w-auto ${isDarkRoute ? 'brightness-0 invert' : ''}`} />
             </span>
-            <span className="translate-y-[5px] font-display text-[22px] font-semibold tracking-[0.01em]">
+            <span className="translate-y-[5px] font-display text-[20px] font-semibold tracking-[0.01em]">
               ocalhousellm
             </span>
           </Link>

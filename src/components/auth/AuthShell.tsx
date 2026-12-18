@@ -16,7 +16,7 @@ const AuthShell = ({ title, subtitle, children, footer, seoTitle, seoDescription
   return (
     <>
       <Helmet>
-        <title>{seoTitle ?? `${title} — LocalHouseLLM`}</title>
+        <title>{seoTitle ?? `${title} — \\ocalhousellm`}</title>
         {seoDescription && <meta name="description" content={seoDescription} />}
         <meta name="robots" content="noindex" />
       </Helmet>
@@ -26,7 +26,7 @@ const AuthShell = ({ title, subtitle, children, footer, seoTitle, seoDescription
             <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
               <BrandMark />
             </span>
-            <span className="translate-y-[5px] font-display text-[22px] font-semibold tracking-tight">
+            <span className="translate-y-[5px] font-display text-[20px] font-semibold tracking-tight">
               ocalhousellm
             </span>
           </Link>

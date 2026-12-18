@@ -24,7 +24,7 @@ interface SEOProps {
 }
 
 const SEO = ({
-  title = 'LocalHouseLLM — Modular Infrastructure for Local AI',
+  title = '\\ocalhousellm — Modular Infrastructure for Local AI',
   description = 'LocalHouseLLM builds open, modular infrastructure for local and decentralized AI. Home of Anvira, Anvira Notes, Nomi, and the AICL protocol.',
   keywords,
   canonical,

@@ -1,6 +1,6 @@
 {
-  "name": "LocalHouseLLM",
-  "short_name": "LocalHouseLLM",
+  "name": "\\ocalhousellm",
+  "short_name": "\\ocalhousellm",
   "description": "Local-first AI apps and infrastructure: Anvira, Anvira Notes and Anvira Runtime.",
   "start_url": "/",
   "display": "browser",
