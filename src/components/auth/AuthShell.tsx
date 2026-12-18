@@ -26,7 +26,7 @@ const AuthShell = ({ title, subtitle, children, footer, seoTitle, seoDescription
               \
             </span>
             <span className="font-display text-[15px] font-semibold tracking-tight">
-              LocalHouseLLM
+              ocalhousellm
             </span>
           </Link>
         </header>

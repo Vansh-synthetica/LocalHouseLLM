@@ -1,5 +1,5 @@
 /**
- * Shared LocalHouseLLM mark — a single slanted stroke (the "\" glyph),
+ * Shared ocalhousellm mark — a single slanted stroke (the "\" glyph),
  * drawn as SVG rather than a font character so the diagonal is always
  * legible regardless of the active typeface. Reused by Navbar and Footer.
  */

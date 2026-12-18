@@ -151,7 +151,7 @@ const Navbar = () => {
               <BrandMark />
             </span>
             <span className="font-display text-[13px] font-semibold tracking-[0.15em] uppercase">
-              LocalHouseLLM
+              ocalhousellm
             </span>
           </Link>
 

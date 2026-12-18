@@ -40,7 +40,7 @@ const AppLayout = () => {
               \
             </span>
             <span className="font-display text-[14px] font-semibold tracking-tight">
-              LocalHouseLLM
+              ocalhousellm
             </span>
           </Link>
 
@@ -91,7 +91,7 @@ const AppLayout = () => {
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground font-display leading-none">
                 \
               </span>
-              <span className="font-display text-sm font-semibold">LocalHouseLLM</span>
+              <span className="font-display text-sm font-semibold">ocalhousellm</span>
             </Link>
             <Button variant="ghost" size="sm" onClick={handleSignOut}>
               <LogOut className="w-4 h-4" />

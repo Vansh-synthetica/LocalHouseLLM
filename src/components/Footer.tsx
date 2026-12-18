@@ -48,7 +48,7 @@ const Footer = () => {
                 <BrandMark />
               </span>
               <span className="font-display text-[13px] font-semibold tracking-[0.14em] uppercase text-foreground">
-                LocalHouseLLM
+                ocalhousellm
               </span>
             </Link>
             <p className="text-[13px] text-muted-foreground leading-relaxed font-sans">
