@@ -36,13 +36,8 @@ const AppLayout = () => {
       </Helmet>
       <div className="min-h-dvh bg-background text-foreground flex">
         <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-border/60 bg-card/30 backdrop-blur-xl">
-          <Link to="/" className="flex items-center gap-0.5 px-5 h-16 border-b border-border/60">
-            <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
-              <BrandMark />
-            </span>
-            <span className="translate-y-[5px] font-display text-[20px] font-semibold tracking-tight">
-              ocalhousellm
-            </span>
+          <Link to="/" className="flex items-center px-5 h-16 border-b border-border/60">
+            <BrandMark className="block h-6 w-auto max-w-[min(70vw,12rem)]" />
           </Link>
 
           <nav className="flex-1 p-3 space-y-1">
@@ -88,11 +83,8 @@ const AppLayout = () => {
         <div className="flex-1 flex flex-col min-w-0">
           {/* Mobile header */}
           <header className="md:hidden flex items-center justify-between px-4 h-14 border-b border-border/60 bg-card/40 backdrop-blur-xl">
-            <Link to="/" className="flex items-center gap-0.5">
-              <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
-                <BrandMark />
-              </span>
-              <span className="translate-y-[5px] font-display text-[17px] font-semibold">ocalhousellm</span>
+            <Link to="/" className="flex items-center">
+              <BrandMark className="block h-5 w-auto max-w-[min(60vw,10rem)]" />
             </Link>
             <Button variant="ghost" size="sm" onClick={handleSignOut}>
               <LogOut className="w-4 h-4" />

@@ -1,10 +1,10 @@
-import logoMark from '@/assets/brand/localhousellm-logo.png';
+import logoMark from '@/assets/brand/localhousellm-wordmark.png';
 
-const BrandMark = ({ className = 'block h-full w-auto' }: { className?: string }) => (
+const BrandMark = ({ className = 'block h-6 w-auto' }: { className?: string }) => (
   <img
     src={logoMark}
     className={className}
-    alt=""
+    alt="\ocalhousellm"
     draggable={false}
   />
 );

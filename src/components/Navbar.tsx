@@ -145,14 +145,9 @@ const Navbar = () => {
           <Link
             to="/"
             className={`flex items-center gap-0.5 shrink-0 group ${isDarkRoute ? 'text-white' : 'text-foreground'}`}
-            aria-label="LocalHouseLLM home"
+            aria-label="\ocalhousellm home"
           >
-            <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
-              <BrandMark className={`block h-full w-auto ${isDarkRoute ? 'brightness-0 invert' : ''}`} />
-            </span>
-            <span className="translate-y-[5px] font-display text-[20px] font-semibold tracking-[0.01em]">
-              ocalhousellm
-            </span>
+            <BrandMark className={`block h-6 w-auto max-w-[min(48vw,12rem)] ${isDarkRoute ? 'brightness-0 invert' : ''}`} />
           </Link>
 
           <div className="hidden lg:flex items-center gap-8 flex-1 justify-center">

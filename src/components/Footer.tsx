@@ -43,13 +43,8 @@ const Footer = () => {
       <div className="max-container py-16 lg:py-20">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 pb-14 border-b border-border/70">
           <div className="space-y-5 max-w-sm">
-            <Link to="/" className="inline-flex items-center gap-0.5" aria-label="LocalHouseLLM home">
-              <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center text-foreground">
-                <BrandMark />
-              </span>
-              <span className="translate-y-[5px] font-display text-[20px] font-semibold tracking-[0.01em] text-foreground">
-                ocalhousellm
-              </span>
+            <Link to="/" className="inline-flex items-center" aria-label="\ocalhousellm home">
+              <BrandMark className="block h-6 w-auto max-w-[min(70vw,12rem)]" />
             </Link>
             <p className="text-[13px] text-muted-foreground leading-relaxed font-sans">
               Open, modular infrastructure for local and decentralized AI — built so intelligence

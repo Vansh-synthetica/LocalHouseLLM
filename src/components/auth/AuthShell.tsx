@@ -22,13 +22,8 @@ const AuthShell = ({ title, subtitle, children, footer, seoTitle, seoDescription
       </Helmet>
       <div className="min-h-dvh flex flex-col bg-background text-foreground">
         <header className="px-6 py-5">
-          <Link to="/" className="inline-flex items-center gap-0.5 group" aria-label="LocalHouseLLM home">
-            <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
-              <BrandMark />
-            </span>
-            <span className="translate-y-[5px] font-display text-[20px] font-semibold tracking-tight">
-              ocalhousellm
-            </span>
+          <Link to="/" className="inline-flex items-center group" aria-label="\ocalhousellm home">
+            <BrandMark className="block h-6 w-auto max-w-[min(70vw,12rem)]" />
           </Link>
         </header>
 
