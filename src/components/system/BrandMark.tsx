@@ -1,6 +1,6 @@
 import logoMark from '@/assets/brand/localhousellm-logo.png';
 
-const BrandMark = ({ className = 'h-full w-full' }: { className?: string }) => (
+const BrandMark = ({ className = 'block h-full w-auto' }: { className?: string }) => (
   <img
     src={logoMark}
     className={className}

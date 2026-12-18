@@ -144,13 +144,13 @@ const Navbar = () => {
         <div className="max-container h-[4.25rem] flex items-center justify-between gap-6">
           <Link
             to="/"
-            className={`flex items-center gap-1 shrink-0 group ${isDarkRoute ? 'text-white' : 'text-foreground'}`}
+            className={`flex items-center gap-0.5 shrink-0 group ${isDarkRoute ? 'text-white' : 'text-foreground'}`}
             aria-label="LocalHouseLLM home"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center">
+            <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
               <BrandMark />
             </span>
-            <span className="-ml-1 font-display text-[13px] font-semibold tracking-[0.02em]">
+            <span className="font-display text-[22px] font-semibold tracking-[0.01em]">
               ocalhousellm
             </span>
           </Link>
