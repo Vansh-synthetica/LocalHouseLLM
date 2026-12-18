@@ -40,7 +40,7 @@ const AppLayout = () => {
             <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
               <BrandMark />
             </span>
-            <span className="font-display text-[22px] font-semibold tracking-tight">
+            <span className="translate-y-[5px] font-display text-[22px] font-semibold tracking-tight">
               ocalhousellm
             </span>
           </Link>
@@ -92,7 +92,7 @@ const AppLayout = () => {
               <span className="inline-flex h-7 w-auto shrink-0 items-center justify-center">
                 <BrandMark />
               </span>
-              <span className="font-display text-[18px] font-semibold">ocalhousellm</span>
+              <span className="translate-y-[5px] font-display text-[18px] font-semibold">ocalhousellm</span>
             </Link>
             <Button variant="ghost" size="sm" onClick={handleSignOut}>
               <LogOut className="w-4 h-4" />
