@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-10T08:16:45.089Z",
+  "syncedAt": "2026-12-27T16:07:32.117Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -3201,15 +3201,46 @@
       "repo": "Vansh-synthetica/Anvira-Notes-Android-release",
       "page": "/anvira-notes/mobile#android",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases",
-      "latest": "v1.2.8",
+      "latest": "v1.2.9",
       "releases": [
+        {
+          "tag": "v1.2.9",
+          "version": "1.2.9",
+          "name": "Anvira Notes 1.2.9 for Android",
+          "date": "2026-12-27T14:02:41Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases/tag/v1.2.9",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Notes-1.2.9.apk",
+            "size": 94544403,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases/download/v1.2.9/Anvira-Notes-1.2.9.apk",
+            "sha256": "aff401b128dc961a9c8fceab36d720884957e71b797a9051c459f7af25e3aeb0"
+          },
+          "summary": "A new look for the app's icon.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "New logo"
+            }
+          ],
+          "notes": [
+            {
+              "title": "Anvira Notes 1.2.9 for Android",
+              "html": "<p>A new look for the app's icon.</p>"
+            },
+            {
+              "title": "New",
+              "html": "<ul><li><strong>New logo:</strong> Anvira Notes is now a pixel notebook with an A on its cover. You'll see it on your home screen, while the app opens and on the sign-in screen. If you use themed icons, the one-colour icon is the same notebook.</li></ul><p>Your notebooks are kept. Some phones show the old icon for a while after the update; restarting the phone brings in the new one.</p>"
+            }
+          ]
+        },
         {
           "tag": "v1.2.8",
           "version": "1.2.8",
           "name": "Anvira Notes 1.2.8 for Android",
           "date": "2026-12-09T15:18:30Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Notes-Android-release/releases/tag/v1.2.8",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Notes-1.2.8.apk",
             "size": 95008395,
