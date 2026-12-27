@@ -302,3 +302,15 @@
     50%      { transform: translateY(-10px); }
   }
 }
+
+/* Light page to black page and back (src/hooks/useFadedLocation.ts): the old page dims away, the
+   background changes colour, and the new page comes up. The two are never readable at once. */
+::view-transition { animation: 0.75s ease-in-out both; }
+[data-fade-to='black']::view-transition { animation-name: fade-to-black; }
+[data-fade-to='light']::view-transition { animation-name: fade-to-light; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root) { mix-blend-mode: normal; animation: fade-page 0.34s ease-in both; }
+::view-transition-new(root) { mix-blend-mode: normal; animation: fade-page 0.5s ease-out 0.32s both reverse; }
+@keyframes fade-page { to { opacity: 0; } }
+@keyframes fade-to-black { 0% { background: hsl(var(--background)); } 80%, 100% { background: #000; } }
+@keyframes fade-to-light { 0% { background: #000; } 80%, 100% { background: hsl(var(--background)); } }

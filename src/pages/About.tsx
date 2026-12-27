@@ -1,31 +1,32 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Layout from '@/components/Layout';
+import Mission from '@/components/about/Mission';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/components/ui/use-toast';
 import SEO from '@/components/SEO';
-import { Reveal, SectionIntro } from '@/components/system/Motion';
+import { Reveal } from '@/components/system/Motion';
+import './about.css';
 
 const leadership = [
   { name: 'Vansh Bukkarwal', role: 'CEO & Founder' },
   { name: 'Shandie', role: 'CDO & Co-Founder' },
   { name: 'Genesis', role: 'CBO & Co-Founder' },
-  { name: '🐱 Mimi', role: 'tuna eater'},
+  { name: 'Mimi 🐱', role: 'Tuna eater' },
 ];
 
 const timeline = [
-  { date: 'April 2025', title: 'LocalHouseLLM founded', body: 'LocalHouseLLM begins with a mission to make intelligent systems local, modular, and user-owned.' },
-  { date: 'July 2025', title: 'Foundational research', body: 'Initial research into modular AI architectures and adaptive intelligence establishes the company’s research direction.' },
-  { date: 'October 2025', title: 'First AMAI prototype', body: 'The first Adaptive Modular AI (AMAI) prototype demonstrates a modular approach to AI systems and becomes the foundation for subsequent research.' },
-  { date: 'Q1 2026', title: 'Research → systems', body: 'LocalHouseLLM expands beyond research prototypes into a broader systems architecture, introducing the foundations of Nomi, AICL, and ORCHA.' },
-  { date: 'February 2026', title: 'Anvira and North Star begin', body: 'The first version of Anvira is made on 11 February: a local-first AI desktop environment bringing models, agents, memory, tools, and workspaces into a single application. It is built for the North Star Project, which starts the same day.' },
-  { date: 'Q2 2026', title: 'ORCHA agent runtime', body: 'ORCHA evolves into a dedicated agent execution layer with event-driven execution, tools, memory, checkpoints, replay, multi-agent workflows, and runtime observability.' },
-  { date: 'Q2–Q3 2026', title: 'Anvira 0.1', body: 'The first complete Anvira product emerges: local model management, chat, workspaces, Agent Hub, ORCHA, Nomi, AICL, file intelligence, and multi-model support.' },
-  { date: 'Q3 2026', title: 'The agentic stack', body: 'LocalHouseLLM expands ORCHA with LangChain, LangGraph, MCP, deep agents, RAG evaluation, durable checkpoints, human approval, multi-agent execution, and persistent agent state.' },
-  { date: 'Q3 2026', title: 'Anvira 0.2', body: 'Anvira evolves from a local AI application into a stateful AI workspace: project understanding, agent execution, tool use, code creation and editing, verification, GPU-accelerated local inference, and persistent workspaces.' },
-  { date: 'Q3 2026', title: 'Edge AI research', body: 'Research begins on bringing the LocalHouseLLM stack beyond desktop hardware toward mobile and CPU-first edge AI.' },
-  { date: 'Now', title: 'Building the local AI stack', body: 'LocalHouseLLM is developing an integrated ecosystem across Models, Anvira, ORCHA, Nomi, AICL, Agents, and Evaluation, with the long-term goal of making advanced AI systems local, modular, interoperable, and user-owned.' },
+  { date: 'April 2025', title: 'LocalHouseLLM begins', body: 'We start with one idea: AI should run on your own machine and answer to you.' },
+  { date: 'July 2025', title: 'The research starts', body: 'We look into how small, specialised models can work together, as an alternative to one huge model.' },
+  { date: 'October 2025', title: 'The first prototype', body: 'We build AMAI, short for Adaptive Modular AI. It’s our first working system made of separate parts.' },
+  { date: 'Early 2026', title: 'The stack takes shape', body: 'A model needs more than itself to be useful, so we begin ORCHA for planning, Nomi for memory and AICL to connect them.' },
+  { date: '11 February 2026', title: 'Anvira and North Star begin', body: 'We make the first version of Anvira as a place to try our research on a real PC. The North Star Project starts the same day.' },
+  { date: 'Mid 2026', title: 'Anvira learns to work', body: 'Early versions grow from local chat into an agent that can read a project, edit its files and check the result.' },
+  { date: 'September 2026', title: 'Anvira 1.0 and Anvira Notes', body: 'Anvira 1.0 and Anvira Runtime come out on 20 September. Anvira Notes for Windows follows a day later. All of them are free.' },
+  { date: 'Autumn 2026', title: 'Anvira Notes goes mobile', body: 'It arrives on iPhone and iPad in October, and on Android in November.' },
+  { date: 'December 2026', title: 'North Star opens up', body: 'We make the project public, so anyone can follow the work and help with it.' },
 ];
 
 const socials = [
@@ -41,7 +42,7 @@ const About = () => {
     '@type': 'AboutPage',
     name: 'About LocalHouseLLM',
     url: 'https://localhousellm.com/about',
-    description: 'Who builds LocalHouseLLM, why it exists, how its local-first AI stack fits together, and how to contact the team.',
+    description: 'The mission, story and people behind LocalHouseLLM, and how to contact the team.',
     isPartOf: { '@id': 'https://localhousellm.com/#website' },
     about: { '@id': 'https://localhousellm.com/#organization' },
     mainEntity: { '@id': 'https://localhousellm.com/#organization' },
@@ -74,173 +75,85 @@ const About = () => {
   return (
     <Layout>
       <SEO
-        title="About LocalHouseLLM — Mission, Vision, Team & Contact"
-        description="Why LocalHouseLLM exists, how we think about modular AI architecture, who's building it, and how to reach us."
+        title="About LocalHouseLLM — Our Mission, Story, Team & Contact"
+        description="LocalHouseLLM is a small company based in India making free AI apps that run on your own devices. Read our mission, our story, who we are and how to reach us."
         keywords="LocalHouseLLM team, AI company, modular AI development, Vansh Bukkarwal founder, AI research team, AMAI development, AICL technology team, contact LocalHouseLLM"
         canonical="https://localhousellm.com/about"
         schema={aboutSchema}
       />
 
-      <section className="pt-16 pb-20 md:pt-24 md:pb-28">
-        <div className="max-container page-column">
-          <Reveal>
-            <p className="technical-label">About</p>
-            <h1 className="mt-4 font-display font-extrabold tracking-tight text-4xl md:text-6xl leading-[1.05] mb-8">
-              Building <span className="headline-mark">smarter</span>, not just bigger, AI.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-4">
-              We believe your AI should live on your machine, remember you, and work for you — not disappear into
-              someone else's cloud.
-            </p>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              LocalHouseLLM was founded on a simple premise: scaling model size and parameter count is not the
-              only path to useful machine intelligence. We build modular AI systems — specialised expert modules
-              that reason, adapt, and evolve safely over time — using AMAI and AICL as the underlying architecture.
-            </p>
-          </Reveal>
-        </div>
+      <section className="max-container about-hero">
+        <h1>We make AI you can own.</h1>
+        <p>
+          LocalHouseLLM is a small company based in India. We make free AI apps, and the technology that lets them run
+          on your own PC and phone.
+        </p>
       </section>
 
-      {/* ---------- Why we exist ---------- */}
-      <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container">
-          <div className="grid md:grid-cols-12 gap-10 md:gap-16">
-            <Reveal className="md:col-span-4">
-              <p className="technical-label">Why we exist</p>
-              <h2 className="mt-4 font-display text-2xl md:text-3xl font-semibold tracking-tight leading-tight">
-                The principles we build on.
-              </h2>
-            </Reveal>
-            <Reveal delay={0.08} className="md:col-span-8 space-y-6 text-foreground/90 text-lg md:text-xl leading-relaxed">
-              <p>
-                LocalHouseLLM exists to make artificial intelligence accessible, modular, and owned by the people
-                who use it.
-              </p>
-              <p>
-                Rather than depending on centralised AI controlled by a handful of organisations, we are building
-                open infrastructure that allows anyone to create, customise, and deploy AI systems for their own
-                needs.
-              </p>
-              <p>
-                Our goal is to provide the foundational components of artificial intelligence — communication,
-                orchestration, memory, safety, tools, and intelligence modules — as a modular ecosystem of
-                interoperable parts.
-              </p>
-              <p>
-                We believe the future of AI should be decentralised, transparent, and accessible to everyone — not
-                concentrated within large corporations.
-              </p>
-              <p className="text-foreground font-medium pt-2">
-                LocalHouseLLM is building the foundation for that future.
-              </p>
-            </Reveal>
+      <Mission />
+
+      {/* ---------- Story ---------- */}
+      <section className="about-section" id="story">
+        <div className="max-container page-split">
+          <div>
+            <h2 className="about-title">How we got here</h2>
+            <p className="about-text">
+              We started with research papers. Then we built the tools the research needed, and those tools became apps
+              that anyone can use.
+            </p>
+            <p className="about-text">
+              The papers are in our <Link to="/archive">research archive</Link>, and the tools are explained on the{' '}
+              <Link to="/stack">stack page</Link>.
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* ---------- How we think about it ---------- */}
-      <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container page-split">
-          <SectionIntro kicker="How we think about it" title="Architecture, not scale, is the path forward." className="mb-10" />
-          <Reveal delay={0.06}>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Scaling a single model's parameter count is not the only way to build useful intelligence. We build
-              around specialised expert modules, a structured communication layer (AICL) between them, and
-              verification as a first-class step rather than an afterthought — activation-based computation
-              instead of idle parameters, and reasoning that stays traceable end to end.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              The full technical picture — how AICL, ORCHA, Memory, Safety, Tools, and Intelligence Modules fit
-              together — lives on the{' '}
-              <a href="/stack" className="text-foreground underline underline-offset-4">Stack page</a>.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- Leadership ---------- */}
-      <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container page-split">
-          <SectionIntro kicker="Leadership" title="The people behind LocalHouseLLM." className="mb-14" />
-
-          <div className="divide-y divide-border border-t border-b border-border">
-            {leadership.map((p) => (
-              <div key={p.name} className="flex items-baseline justify-between py-5">
-                <span className="font-display text-lg font-semibold text-foreground">{p.name}</span>
-                <span className="text-sm text-muted-foreground">{p.role}</span>
-              </div>
-            ))}
-            <div className="flex items-baseline justify-between py-5">
-              <span className="font-display text-lg font-semibold text-muted-foreground">Team</span>
-              <span className="text-sm text-muted-foreground">Coming soon</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container page-split">
-          <Reveal>
-            <h2 className="font-display text-2xl md:text-3xl font-semibold mb-5">Join us</h2>
-            <p className="text-muted-foreground leading-relaxed mb-8 max-w-2xl">
-              We're building the future of AI and looking for systems engineers, AI research scientists, and
-              collaborators who want to shape a modular AI architecture from its early days.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href="#contact">
-                <Button className="rounded-full bg-foreground text-background hover:bg-foreground/90 h-11 px-6">
-                  Contact us
-                </Button>
-              </a>
-              <a href="mailto:vanshbukkarwal@localhousellm.com">
-                <Button variant="outline" className="rounded-full h-11 px-6">
-                  Reach out directly
-                </Button>
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- Timeline ---------- */}
-      <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container page-split">
-          <SectionIntro kicker="Timeline" title="How we got here." className="mb-14" />
-
-          <div className="space-y-0">
-            {timeline.map((t, i) => (
-              <Reveal key={t.title} delay={i * 0.02}>
-                <div className="flex gap-6">
-                  <div className="flex flex-col items-center pt-1.5">
-                    <span className="h-2 w-2 rounded-full bg-primary shrink-0" />
-                    {i < timeline.length - 1 && <span className="w-px flex-1 bg-border" />}
-                  </div>
-                  <div className={i < timeline.length - 1 ? 'pb-10' : ''}>
-                    <p className="technical-label">{t.date}</p>
-                    <h3 className="mt-2 font-display text-lg font-semibold text-foreground">{t.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mt-1 max-w-xl">{t.body}</p>
-                  </div>
+          <ol className="about-timeline">
+            {timeline.map((t) => (
+              <li key={t.title}>
+                <p className="about-timeline__date">{t.date}</p>
+                <div>
+                  <h3>{t.title}</h3>
+                  <p>{t.body}</p>
                 </div>
-              </Reveal>
+              </li>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- Team ---------- */}
+      <section className="about-section" id="team">
+        <div className="max-container">
+          <h2 className="about-title">Who we are</h2>
+          <ul className="about-team">
+            {leadership.map((p) => (
+              <li key={p.name}>
+                <h3>{p.name}</h3>
+                <p>{p.role}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="about-join">
+            <div>
+              <h3>Want to build this with us?</h3>
+              <p>
+                We’re looking for systems engineers, AI researchers and people who like joining early. Tell us what you’d
+                want to work on.
+              </p>
+            </div>
+            <a href="mailto:vanshbukkarwal@localhousellm.com" className="about-button">
+              Email the founder
+            </a>
           </div>
         </div>
       </section>
 
       {/* ---------- Contact ---------- */}
-      <section id="contact" className="border-t border-border py-20 md:py-28 scroll-mt-20">
+      <section id="contact" className="about-section scroll-mt-20">
         <div className="max-container page-column mb-14">
-          <SectionIntro kicker="Contact" title="Let's build the future of AI together." />
-          <Reveal delay={0.08}>
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mt-5">
-              Have ideas, questions, or want to collaborate on modular AI architecture? Reach out directly — we
-              respond within 48 hours.
-            </p>
-          </Reveal>
+          <h2 className="about-title">Talk to us</h2>
+          <p className="about-text">
+            Questions, ideas, bug reports and offers to help are all welcome. We reply within 48 hours.
+          </p>
         </div>
 
         <div className="max-container grid grid-cols-1 lg:grid-cols-2 gap-16">

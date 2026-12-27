@@ -1,0 +1,35 @@
+/* About: the site's cream paper and Sora headlines, with one black North Star panel for the mission. */
+.about-hero { padding-block: clamp(48px, 7vw, 104px) clamp(48px, 6vw, 88px); }
+.about-hero h1 { font-family: Sora, ui-sans-serif, sans-serif; font-size: clamp(2.7rem, 7vw, 6.2rem); font-weight: 700; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
+.about-hero p { max-width: 42rem; margin-top: clamp(24px, 3vw, 36px); font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.55; color: hsl(var(--muted-foreground)); text-wrap: pretty; }
+
+.about-section { padding-block: clamp(72px, 9vw, 128px); border-top: 1px solid hsl(var(--border)); }
+.about-title { font-family: Sora, ui-sans-serif, sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 680; line-height: 1.08; letter-spacing: -0.04em; text-wrap: balance; }
+.about-text { max-width: 36rem; margin-top: 18px; font-size: 1.1rem; line-height: 1.6; color: hsl(var(--muted-foreground)); text-wrap: pretty; }
+.about-text a { color: hsl(var(--foreground)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.about-text a:hover { text-decoration-thickness: 2px; }
+
+.about-timeline { margin-top: 48px; border-bottom: 1px solid hsl(var(--border)); }
+.about-timeline li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 4px 32px; padding: 24px 0; border-top: 1px solid hsl(var(--border)); }
+.about-timeline__date { padding-top: 3px; font-family: Manrope, ui-sans-serif, sans-serif; font-size: 0.95rem; font-weight: 500; color: hsl(var(--muted-foreground)); }
+.about-timeline h3 { font-family: Sora, ui-sans-serif, sans-serif; font-size: 1.22rem; font-weight: 620; letter-spacing: -0.02em; }
+.about-timeline div p { max-width: 36rem; margin-top: 6px; line-height: 1.6; color: hsl(var(--muted-foreground)); text-wrap: pretty; }
+
+.about-team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: clamp(36px, 4vw, 56px); }
+.about-team li { padding-top: 20px; border-top: 2px solid hsl(var(--foreground)); }
+.about-team h3 { font-family: Sora, ui-sans-serif, sans-serif; font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 640; line-height: 1.2; letter-spacing: -0.03em; }
+.about-team p { margin-top: 6px; font-family: Manrope, ui-sans-serif, sans-serif; color: hsl(var(--muted-foreground)); }
+
+.about-join { display: flex; align-items: center; justify-content: space-between; gap: 28px 64px; margin-top: clamp(56px, 6vw, 88px); padding: clamp(28px, 3.4vw, 48px); border-radius: 6px; background: hsl(var(--foreground) / 0.055); }
+.about-join h3 { font-family: Sora, ui-sans-serif, sans-serif; font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 650; letter-spacing: -0.03em; }
+.about-join p { max-width: 38rem; margin-top: 10px; font-size: 1.05rem; line-height: 1.6; color: hsl(var(--muted-foreground)); }
+.about-button { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: hsl(var(--foreground)); color: hsl(var(--background)); font-family: Manrope, ui-sans-serif, sans-serif; font-weight: 600; transition: opacity 0.2s; }
+.about-button:hover { opacity: 0.85; }
+
+@media (max-width: 860px) {
+  .about-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+  .about-join { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .about-timeline li { grid-template-columns: minmax(0, 1fr); }
+}

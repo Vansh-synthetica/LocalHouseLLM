@@ -6,8 +6,8 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import SEO from '@/components/SEO';
 
 const steps = [
-  { n: '01', t: 'Read the mission', d: 'Understand why a modular, decentralized stack exists in the first place.', to: '/mission' },
-  { n: '02', t: 'Tour the stack', d: 'Six layers, each with one job: communication, orchestration, memory, safety, tools, modules.', to: '/stack' },
+  { n: '01', t: 'Read the mission', d: 'Why we think AI should run on hardware you own.', to: '/mission' },
+  { n: '02', t: 'Tour the stack', d: 'Five parts, one job each: planning, memory, the model, messages and the runtime.', to: '/stack' },
   { n: '03', t: 'Skim the AICL spec', d: 'See the packet shape every module speaks. Most integrations start by reading one example.', to: '/stack/aicl' },
   { n: '04', t: 'Install the SDK', d: 'A few commands, and you have ORCHA running locally with a starter module.', to: '/docs' },
   { n: '05', t: 'Ship your first module', d: 'Implement the Module interface, register a capability, route real traffic through it.', to: '/docs' },

@@ -35,7 +35,7 @@ You are welcome here. Nothing public is blocked, and nothing below needs a key o
 
 ## Infrastructure
 
-- [Stack](https://localhousellm.com/stack): How the LocalHouseLLM stack fits together — AICL, ORCHA, memory (Nomi), safety, tools and intelligence modules.
+- [Stack](https://localhousellm.com/stack): What turns a local model into an agent: ORCHA plans the work and uses the tools, Nomi remembers, AICL carries messages between the parts, and Anvira Runtime runs it all on the user's PC. Includes a side-by-side example and install commands for the open-source ORCHA and AICL kits.
 - [Docs](https://localhousellm.com/docs): Developer documentation — quickstart, installation, API and configuration reference.
 
 ## Research

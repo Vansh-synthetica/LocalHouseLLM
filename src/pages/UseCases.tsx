@@ -31,7 +31,7 @@ const UseCases = () => (
         <p className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-5">Where the stack ships</p>
         <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] mb-8">Use cases.</h1>
         <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-          The same six layers — communication, orchestration, memory, safety, tools, modules — assembled for different missions.
+          The same stack, put to work on different jobs.
         </p>
       </div>
     </section>

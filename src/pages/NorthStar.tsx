@@ -1,9 +1,10 @@
-import { useEffect, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import CleanLayout from '@/components/CleanLayout';
 import SEO from '@/components/SEO';
 import ClaimFigure, { type ClaimKind } from '@/components/northstar/ClaimFigure';
 import NorthStarMark from '@/components/northstar/NorthStarMark';
 import SignalField from '@/components/northstar/SignalField';
+import { useBlackPage } from '@/hooks/useBlackPage';
 import { useReveal } from '@/hooks/useReveal';
 import Words from '@/components/northstar/Words';
 import {
@@ -178,16 +179,7 @@ const NorthStar = () => {
 
   const animated = useReveal('.ns');
 
-  // The page is black to its edges, including the scrollbar and overscroll area.
-  useEffect(() => {
-    const { style } = document.documentElement;
-    const before = [style.backgroundColor, style.colorScheme];
-    style.backgroundColor = '#000';
-    style.colorScheme = 'dark';
-    return () => {
-      [style.backgroundColor, style.colorScheme] = before;
-    };
-  }, []);
+  useBlackPage();
 
   return (
     <CleanLayout className={animated ? 'ns ns-anim' : 'ns'}>

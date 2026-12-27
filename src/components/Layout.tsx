@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import { useScrollToSection } from '@/hooks/useScrollToSection';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -11,9 +11,7 @@ interface LayoutProps {
 const Layout = ({ children }: LayoutProps) => {
   const location = useLocation();
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [location.pathname]);
+  useScrollToSection();
 
   const pageVariants = {
     initial: { opacity: 0, y: 6 },

@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import { useScrollToSection } from '@/hooks/useScrollToSection';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 
 interface CleanLayoutProps {
@@ -22,8 +21,6 @@ const isCoarsePointer = () =>
  * Shared layout for all pages — Navbar, Footer, and Lenis smooth scroll.
  */
 const CleanLayout = ({ children, className = '' }: CleanLayoutProps) => {
-  const location = useLocation();
-
   // Lenis smooth scroll — global, present on every page
   useSmoothScroll(!prefersReducedMotion() && !isCoarsePointer(), {
     duration: 2.2,
@@ -35,24 +32,7 @@ const CleanLayout = ({ children, className = '' }: CleanLayoutProps) => {
     anchors: { offset: -84 },
   });
 
-  // New page: start at the top, unless the link points at a section
-  // (e.g. /anvira-notes#download or /stack#orcha) — then go to that section.
-  useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const target = id ? document.getElementById(id) : null;
-    if (!target) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      return;
-    }
-    // Jump after layout and smooth-scroll setup have settled, then once more in
-    // case images above the section changed its position.
-    const jump = () =>
-      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 84, behavior: 'instant' });
-    const timers = [window.setTimeout(jump, 80), window.setTimeout(jump, 600)];
-    return () => timers.forEach(window.clearTimeout);
-    // Only on page changes: in-page hash links are handled by the browser and Lenis.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname]);
+  useScrollToSection();
 
   return (
     <div className={`relative flex flex-col min-h-screen bg-background text-foreground ${className}`}>

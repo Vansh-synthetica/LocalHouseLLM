@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from 'react-helmet-async';
 
+import { useFadedLocation } from "@/hooks/useFadedLocation";
 import NotFound from "./pages/NotFound";
 // Every other page is its own chunk — see src/pages.ts.
 import {
@@ -42,8 +43,10 @@ export const AppShell = ({ children }: { children: ReactNode }) => (
   </QueryClientProvider>
 );
 
-const AppRoutes = () => (
-            <Routes>
+const AppRoutes = () => {
+  const location = useFadedLocation();
+  return (
+            <Routes location={location}>
               <Route path="/" element={<Index />} />
               <Route path="/anvira" element={<Anvira />} />
               <Route path="/anvira-notes" element={<AnviraNotes />} />
@@ -60,7 +63,7 @@ const AppRoutes = () => (
               <Route path="/orcha/license" element={<OrchaLicense />} />
 
               {/* Consolidated: Mission/Vision/Contact merged into About */}
-              <Route path="/mission" element={<Navigate to="/about" replace />} />
+              <Route path="/mission" element={<Navigate to="/about#mission" replace />} />
               <Route path="/vision" element={<Navigate to="/about" replace />} />
               <Route path="/contact" element={<Navigate to="/about" replace />} />
               <Route path="/work-with-us" element={<Navigate to="/about" replace />} />
@@ -113,7 +116,8 @@ const AppRoutes = () => (
 
               <Route path="*" element={<NotFound />} />
             </Routes>
-);
+  );
+};
 
 /**
  * Everything under the router, shared by the browser app and the prerenderer so

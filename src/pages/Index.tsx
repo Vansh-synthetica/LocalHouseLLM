@@ -528,7 +528,7 @@ const FinalSection = () => (
         <a href={DISCORD} className="lh-button lh-button--ghost" target="_blank" rel="noopener noreferrer">
           Join us on Discord
         </a>
-        <Link to="/about" className="lh-button lh-button--ghost">
+        <Link to="/about#mission" className="lh-button lh-button--ghost">
           Read our mission
         </Link>
       </div>

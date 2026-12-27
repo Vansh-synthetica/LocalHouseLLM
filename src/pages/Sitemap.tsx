@@ -27,13 +27,13 @@ const groups: Group[] = [
   {
     heading: 'Stack',
     items: [
-      { to: '/stack', label: 'Stack overview', desc: 'The full modular AI architecture.' },
+      { to: '/stack', label: 'Stack overview', desc: 'What turns a model into an agent.' },
       { to: '/stack/aicl', label: 'AICL', desc: 'The communication layer between modules.' },
       { to: '/stack/orcha', label: 'ORCHA', desc: 'The orchestration engine.' },
       { to: '/stack/memory', label: 'Memory', desc: 'Portable, user-owned context.' },
       { to: '/stack/safety', label: 'Safety', desc: 'Verification and policy checks.' },
       { to: '/stack/tools', label: 'Tools', desc: 'Reusable, sandboxed actions.' },
-      { to: '/stack/modules', label: 'Intelligence Modules', desc: 'Specialized, swappable experts.' },
+      { to: '/stack/modules', label: 'The model', desc: 'The part you choose and can swap.' },
     ],
   },
   {

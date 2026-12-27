@@ -73,7 +73,7 @@ export const appOnlyPaths = [
 
 /** Old URLs, now permanent (301) server-side redirects instead of client-side ones. */
 export const legacyRedirects: [from: string, to: string][] = [
-  ['/mission', '/about'],
+  ['/mission', '/about#mission'],
   ['/vision', '/about'],
   ['/contact', '/about#contact'],
   ['/work-with-us', '/about'],
