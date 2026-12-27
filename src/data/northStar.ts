@@ -54,6 +54,15 @@ const updates: NorthStarUpdate[] = [
       'So that is what we will test against. If our methods can’t beat plain repetition at equal cost, we will say so here.',
     ],
   },
+  {
+    id: 'where-it-began',
+    date: northStarStarted,
+    kind: 'Progress',
+    title: 'North Star begins with Anvira',
+    body: [
+      'We made the first version of Anvira, a test build with several models working together. It was made for this project: a place to try ideas on a real PC.',
+    ],
+  },
 ];
 
 /** Newest first; entries with the same date keep the order they are written in. */
