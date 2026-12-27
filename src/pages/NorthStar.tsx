@@ -11,6 +11,7 @@ import {
   northStarExperiments,
   northStarSetup,
   northStarStages,
+  northStarStarted,
   northStarUpdates,
   type NorthStarUpdate,
 } from '@/data/northStar';
@@ -205,6 +206,7 @@ const NorthStar = () => {
           name: 'The North Star Project',
           alternateName: 'Maximum Intelligence Extraction',
           url: 'https://localhousellm.com/north-star',
+          foundingDate: northStarStarted,
           logo: 'https://localhousellm.com/north-star-mark.svg',
           description:
             'A long-term research programme on extracting, amplifying and developing the useful intelligence of AI models of every size, architecture and modality.',
@@ -217,7 +219,12 @@ const NorthStar = () => {
         <div className="ns-shell ns-hero__inner">
           <p className="ns-lockup">
             <NorthStarMark className="ns-lockup__mark" />
-            <span>The North Star Project</span>
+            <span className="ns-lockup__text">
+              <span>The North Star Project</span>{' '}
+              <span className="ns-lockup__since">
+                Since <time dateTime={northStarStarted}>{formatNorthStarDate(northStarStarted)}</time>
+              </span>
+            </span>
           </p>
           <h1>
             <Words>Extract every bit of intelligence we can possibly get.</Words>
@@ -393,7 +400,8 @@ const NorthStar = () => {
                 ))}
               </dl>
               <p className="ns-quiet ns-now__note">
-                Anvira is where we test ideas, and where the ones that work reach people. North Star is bigger than
+                The project began on {formatNorthStarDate(northStarStarted)} with the first version of Anvira, which we made for
+                this. Anvira is where we test ideas, and where the ones that work reach people. North Star is bigger than
                 Anvira: a discovery that never fits the product still counts.
               </p>
             </div>

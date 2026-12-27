@@ -40,7 +40,7 @@ You are welcome here. Nothing public is blocked, and nothing below needs a key o
 
 ## Research
 
-- [The North Star Project](https://localhousellm.com/north-star): LocalHouseLLM's long-term research programme on how much more useful intelligence can be drawn out of AI models of any size. Current status, pending experiments, updates and ways to help. Update feed: https://localhousellm.com/north-star.xml
+- [The North Star Project](https://localhousellm.com/north-star): Started 11 February 2026 with the first version of Anvira, which was made for it. LocalHouseLLM's long-term research programme on how much more useful intelligence can be drawn out of AI models of any size. Current status, pending experiments, updates and ways to help. Update feed: https://localhousellm.com/north-star.xml
 - [Archive](https://localhousellm.com/archive): Research papers and technical reports, readable in the browser or as PDFs.
 - [LocalHouseLLM Master Report](https://localhousellm.com/archive/localhousellm-master-report): Compendium on local LLM inference.
 - [KV Cache Optimization for LLM Inference](https://localhousellm.com/archive/kv-cache-optimization)

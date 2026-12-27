@@ -447,3 +447,7 @@
   .ns-signoff { flex-direction: column; align-items: flex-start; }
   .ns-stages em { display: block; margin-left: 0; }
 }
+
+/* the project's start date, under its name */
+.ns-lockup__text { display: grid; gap: 3px; line-height: 1.2; }
+.ns-lockup__since { color: #b4becd; font-size: 0.86em; font-weight: 450; }

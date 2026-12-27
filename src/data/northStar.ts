@@ -6,6 +6,9 @@
  * It appears on the page, in the hero's "Latest" line and in the /north-star.xml feed.
  */
 
+/** The day the first version of Anvira was made. Anvira was built for North Star, so the project counts from here. */
+export const northStarStarted = '2026-02-11';
+
 export type NorthStarUpdateKind = 'Progress' | 'Result' | 'Negative result' | 'Call for help';
 
 export interface NorthStarUpdate {
