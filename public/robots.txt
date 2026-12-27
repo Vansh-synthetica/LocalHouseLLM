@@ -10,10 +10,15 @@
 # rather than blocked here, so crawlers can still read that directive.
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
-# For AI assistants: a site index at /llms.txt, everything in one file at
-# /llms-full.txt, and every page as Markdown at the same URL plus .md.
+# For AI assistants:
+#   /llms.txt        what this site is and where everything lives
+#   /llms-full.txt   the whole site in one file
+#   /<page>.md       any page as Markdown
+#   /mcp             MCP server: search and read the site as tools, no sign-in
+#   /openapi.json    the same as a plain web API under /api
 
 Sitemap: https://localhousellm.com/sitemap.xml
 Sitemap: https://localhousellm.com/releases.xml

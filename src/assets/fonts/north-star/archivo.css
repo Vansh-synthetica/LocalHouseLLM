@@ -1,0 +1,8 @@
+/* Archivo with its width axis: the North Star headline face, also used by its panel on the homepage. */
+@font-face {
+  font-family: 'Archivo NS';
+  src: url('./archivo-latin-wdth-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}

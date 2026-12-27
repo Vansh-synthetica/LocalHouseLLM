@@ -138,7 +138,7 @@ const Docs = () => {
       <Breadcrumbs items={[{ name: 'Docs', to: '/docs' }]} />
 
       <section className="pt-10 pb-12">
-        <div className="max-container max-w-4xl">
+        <div className="max-container page-column">
           <p className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-5">Documentation</p>
           <h1 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.05] mb-8">Docs</h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-4">
@@ -154,7 +154,7 @@ const Docs = () => {
       </section>
 
       <section className="border-t border-border py-12 md:py-16">
-        <div className="max-container grid lg:grid-cols-[220px_1fr] gap-12 lg:gap-16">
+        <div className="max-container grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)] gap-12 lg:gap-16">
           <nav aria-label="On this page" className="hidden lg:block">
             <div className="sticky top-28 space-y-1">
               <p className="text-[11px] tracking-[0.2em] uppercase text-muted-foreground mb-4">On this page</p>
@@ -216,7 +216,7 @@ const Docs = () => {
       </section>
 
       <section className="border-t border-border py-20">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight mb-5">Where to go next.</h2>
           <div className="flex flex-wrap gap-3">
             <a href="#quickstart"><Button className="rounded-full bg-foreground text-background hover:bg-foreground/90 h-11 px-6 font-sans">Start here <ArrowRight className="w-4 h-4 ml-1" /></Button></a>

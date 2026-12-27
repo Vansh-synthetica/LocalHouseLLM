@@ -37,7 +37,7 @@ const AppLayout = () => {
       <div className="min-h-dvh bg-background text-foreground flex">
         <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-border/60 bg-card/30 backdrop-blur-xl">
           <Link to="/" className="flex items-center px-5 h-16 border-b border-border/60">
-            <BrandMark className="block h-6 w-auto max-w-[min(70vw,12rem)]" />
+            <BrandMark />
           </Link>
 
           <nav className="flex-1 p-3 space-y-1">
@@ -84,7 +84,7 @@ const AppLayout = () => {
           {/* Mobile header */}
           <header className="md:hidden flex items-center justify-between px-4 h-14 border-b border-border/60 bg-card/40 backdrop-blur-xl">
             <Link to="/" className="flex items-center">
-              <BrandMark className="block h-5 w-auto max-w-[min(60vw,10rem)]" />
+              <BrandMark />
             </Link>
             <Button variant="ghost" size="sm" onClick={handleSignOut}>
               <LogOut className="w-4 h-4" />

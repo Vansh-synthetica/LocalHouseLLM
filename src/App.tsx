@@ -20,6 +20,7 @@ import {
   Archive,
   PaperReader,
   Stack,
+  NorthStar,
   Docs,
   Faq,
   OrchaLicense,
@@ -51,6 +52,7 @@ const AppRoutes = () => (
               <Route path="/releases/:product" element={<Releases />} />
               <Route path="/about" element={<About />} />
               <Route path="/stack" element={<Stack />} />
+              <Route path="/north-star" element={<NorthStar />} />
               <Route path="/archive" element={<Archive />} />
               <Route path="/archive/:slug" element={<PaperReader />} />
               <Route path="/docs" element={<Docs />} />

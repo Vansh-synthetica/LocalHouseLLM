@@ -76,7 +76,7 @@ const PaperReader = () => {
               { name: entry.reportNumber ? `Report ${entry.reportNumber}` : entry.category },
             ]}
           />
-          <div className="max-container max-w-4xl mt-8">
+          <div className="max-container page-column mt-8">
             <Link
               to="/archive"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -203,7 +203,7 @@ const PaperReader = () => {
         </div>
 
         {/* MORE */}
-        <section className="max-container mt-16 pt-12 border-t border-border/40">
+        <section className="mx-auto w-[var(--page-width)] mt-16 pt-12 border-t border-border/40">
           <p className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-6">
             More from the Archive
           </p>

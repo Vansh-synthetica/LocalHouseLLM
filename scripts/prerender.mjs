@@ -13,7 +13,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const serverEntry = resolve(root, 'dist-server/entry-server.js');
 
-const { render, ready, pageModulesFor, siteRoutes, appOnlyPaths, legacyRedirects, SITE_URL } = await import(
+const { render, ready, pageModulesFor, siteRoutes, appOnlyPaths, legacyRedirects, SITE_URL, northStarUpdates } = await import(
   pathToFileURL(serverEntry).href
 );
 await ready;
@@ -113,7 +113,7 @@ for (const route of siteRoutes) {
   const url = SITE_URL + (route.path === '/' ? '/' : route.path);
   const md = `# ${title}\n\n> ${description}\n\nURL: ${url}\nLast updated: ${lastmodFor(route)}\n\n${htmlToMarkdown(html, SITE_URL)}`;
   write(resolve(dist, mdPath(route.path).slice(1)), md);
-  markdown.push({ path: route.path, url, title, description, md });
+  markdown.push({ path: route.path, url, title, description, updated: lastmodFor(route), md });
 
   const images = [...new Set([...html.matchAll(/<img[^>]+src="(\/assets\/[^"]+\.(?:png|jpe?g|webp))"/g)].map((m) => m[1]))];
   rendered.push({ route, images, lastmod: lastmodFor(route) });
@@ -188,6 +188,35 @@ ${entries
 `;
 write(resolve(dist, 'releases.xml'), feed);
 
+// ---- north-star.xml: an Atom feed of North Star research updates (src/data/northStar.ts) ----
+const nsUrl = `${SITE_URL}/north-star`;
+const nsDate = (u) => `${u.date}T00:00:00Z`;
+const northStarFeed = `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>The North Star Project: updates</title>
+  <subtitle>Progress, results and failed experiments from LocalHouseLLM's research programme.</subtitle>
+  <id>${nsUrl}</id>
+  <link rel="alternate" type="text/html" href="${nsUrl}"/>
+  <link rel="self" type="application/atom+xml" href="${SITE_URL}/north-star.xml"/>
+  <updated>${northStarUpdates[0] ? nsDate(northStarUpdates[0]) : new Date().toISOString()}</updated>
+  <author><name>LocalHouseLLM</name><uri>${SITE_URL}/</uri></author>
+${northStarUpdates
+  .map(
+    (u) => `  <entry>
+    <title>${esc(u.title)}</title>
+    <id>${nsUrl}#${u.id}</id>
+    <link rel="alternate" type="text/html" href="${nsUrl}#${u.id}"/>
+    <published>${nsDate(u)}</published>
+    <updated>${nsDate(u)}</updated>
+    <category term="${esc(u.kind)}"/>
+    <content type="html">${esc(u.body.map((p) => `<p>${esc(p)}</p>`).join(''))}</content>
+  </entry>`,
+  )
+  .join('\n')}
+</feed>
+`;
+write(resolve(dist, 'north-star.xml'), northStarFeed);
+
 // ---- llms.txt: fill in current versions, dates and installer links from the release data ----
 const latestOf = (id) => {
   const p = products.find((x) => x.id === id);
@@ -227,6 +256,105 @@ const fullHeader = `# LocalHouseLLM: full site content\n\n> Every public page of
 write(
   resolve(dist, 'llms-full.txt'),
   `${fullHeader}\n${markdown.map((m) => `---\n\n${m.md}`).join('\n')}\n---\n\n# Release history\n\n${releaseLog}\n`,
+);
+
+// ---- the data behind /mcp and /api (netlify/functions), bundled with them after this build step ----
+const PRODUCT_INFO = {
+  'anvira-notes': ['Notes and study app. Turns your own notes, slides and recordings into flashcards, quizzes and mock exams, with AI that runs on your PC.', ['Windows 10', 'Windows 11']],
+  'anvira-notes-ios': ['Anvira Notes for iPhone and iPad, as a web app or an installable .ipa.', ['iOS 26', 'iPadOS 26']],
+  'anvira-notes-android': ['Anvira Notes for Android phones, as a signed .apk with AI that runs on the phone.', ['Android 7.0+ (64-bit ARM)']],
+  anvira: ['AI agent and chat app that runs on your own PC. Works in a project folder, works offline, and every change can be undone.', ['Windows 10', 'Windows 11']],
+  'anvira-runtime': ['The local AI engine Anvira and Anvira Notes share: runs GGUF models and offers a local API, a command line and Python and TypeScript SDKs.', ['Windows 10', 'Windows 11']],
+};
+const notesMarkdown = (r) => (r.notes ?? []).map((n) => (n.title ? `#### ${n.title}\n\n` : '') + htmlToMarkdown(n.html, SITE_URL)).join('\n').trim();
+const siteData = {
+  siteUrl: SITE_URL,
+  generated: new Date().toISOString().slice(0, 10),
+  company: {
+    name: 'LocalHouseLLM',
+    description: llms.match(/^> (.+)$/m)[1],
+    url: `${SITE_URL}/`,
+    founder: 'Vansh Bukkarwal',
+    contact: 'contact@localhousellm.com',
+    github: 'https://github.com/LocalHouseLLM',
+  },
+  pages: markdown.map(({ path, url, title, description, updated, md }) => ({ path, url, title, description, updated, markdown: md })),
+  products: products.map((p) => {
+    if (!PRODUCT_INFO[p.id]) throw new Error(`Describe the product "${p.id}" in PRODUCT_INFO (scripts/prerender.mjs).`);
+    const [description, platforms] = PRODUCT_INFO[p.id];
+    return {
+      id: p.id,
+      name: p.name,
+      description,
+      platforms,
+      page: SITE_URL + p.page,
+      latest: p.latest,
+      releases: p.releases.map((r) => ({
+        tag: r.tag,
+        version: r.version,
+        date: r.date.slice(0, 10),
+        ...(r.installer && { download: { url: r.installer.url, bytes: r.installer.size, ...(r.installer.sha256 && { sha256: r.installer.sha256 }) } }),
+        notes: notesMarkdown(r),
+      })),
+    };
+  }),
+};
+write(resolve(root, 'netlify/generated/site-data.mjs'), `// Generated by scripts/prerender.mjs.\nexport default ${JSON.stringify(siteData)};\n`);
+
+// ---- where AI apps look first: an API description and two discovery files ----
+const query = (name, description, required = false, schema = { type: 'string' }) => ({ name, in: 'query', required, description, schema });
+const get = (operationId, summary, parameters = []) => ({
+  get: {
+    operationId,
+    summary,
+    parameters,
+    responses: {
+      200: { description: 'OK', content: { 'application/json': { schema: { type: 'object' } } } },
+      ...(parameters.length && { 400: { description: 'The request is missing something; the error says what.' } }),
+    },
+  },
+});
+const writeJson = (path, body) => write(resolve(dist, path), `${JSON.stringify(body, null, 2)}\n`);
+writeJson('openapi.json', {
+  openapi: '3.1.0',
+  info: {
+    title: 'LocalHouseLLM site API',
+    version: '1.0.0',
+    description: `Search and read everything public on ${SITE_URL}. Free, read-only, no key. The same tools are available over MCP at ${SITE_URL}/mcp.`,
+    contact: { email: siteData.company.contact },
+  },
+  servers: [{ url: SITE_URL }],
+  paths: {
+    '/api': get('getOverview', 'The company, its apps with current versions, and every page.'),
+    '/api/search': get('searchSite', 'Search every page and release note.', [query('q', 'What to look for.', true), query('limit', 'How many results, 1 to 20.', false, { type: 'integer', minimum: 1, maximum: 20, default: 8 })]),
+    '/api/page': get('readPage', 'One page in full, as Markdown.', [query('path', 'The page path, for example /anvira.', true)]),
+    '/api/products': get('listProducts', 'Every app with its current version, platforms and download link.'),
+    '/api/releases': get('getReleaseNotes', 'What changed in an app.', [
+      query('product', 'Which app.', true, { type: 'string', enum: siteData.products.map((p) => p.id) }),
+      query('version', 'A version such as 1.0.1, or "latest". Leave out for the newest few.'),
+      query('limit', 'How many releases when no version is given, 1 to 20.', false, { type: 'integer', minimum: 1, maximum: 20, default: 3 }),
+    ]),
+  },
+});
+writeJson('.well-known/ai-catalog.json', {
+  specVersion: '1.0',
+  entries: [{ identifier: 'urn:air:localhousellm.com:mcp:site', type: 'application/mcp-server-card+json', url: `${SITE_URL}/mcp/server-card` }],
+});
+writeJson('.well-known/api-catalog', {
+  linkset: [
+    {
+      anchor: `${SITE_URL}/api`,
+      'service-desc': [{ href: `${SITE_URL}/openapi.json`, type: 'application/json' }],
+      'service-doc': [{ href: `${SITE_URL}/llms.txt`, type: 'text/plain' }],
+    },
+  ],
+});
+
+// ---- _headers: each Markdown copy names its page as the original, so search engines list the page ----
+const headers = readFileSync(resolve(root, 'public/_headers'), 'utf8').trimEnd();
+write(
+  resolve(dist, '_headers'),
+  `${headers}\n\n# Generated by scripts/prerender.mjs\n${markdown.map((m) => `${mdPath(m.path)}\n  Link: <${m.url}>; rel="canonical"`).join('\n')}\n`,
 );
 
 // The manifest was only needed to link page chunks above; don't publish it.

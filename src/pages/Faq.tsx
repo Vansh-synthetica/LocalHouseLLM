@@ -41,14 +41,14 @@ const Faq = () => {
       <Breadcrumbs items={[{ name: 'FAQ', to: '/faq' }]} />
 
       <section className="pt-10 pb-12">
-        <div className="max-container max-w-4xl">
+        <div className="max-container page-column">
           <p className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-5">Questions</p>
           <h1 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight leading-[1.05] mb-8">FAQ</h1>
         </div>
       </section>
 
       <section className="border-t border-border/40 py-12 md:py-16">
-        <div className="max-container max-w-3xl space-y-10">
+        <div className="max-container grid gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
           {faqs.map((f) => (
             <article key={f.q}>
               <h2 className="text-lg md:text-xl font-semibold mb-3">{f.q}</h2>
@@ -59,7 +59,7 @@ const Faq = () => {
       </section>
 
       <section className="border-t border-border/40 py-20">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <h2 className="text-2xl md:text-3xl font-semibold mb-5">Still have questions?</h2>
           <div className="flex flex-wrap gap-3">
             <Link to="/about#contact"><Button className="rounded-full bg-foreground text-background hover:bg-foreground/90 h-11 px-6">Get in touch</Button></Link>

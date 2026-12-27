@@ -41,6 +41,7 @@ export const AnviraNotesMobile = page(['/anvira-notes/mobile'], 'src/pages/Anvir
 export const Releases = page(['/releases', '/releases/:product'], 'src/pages/Releases.tsx', () => import('./pages/Releases'));
 export const About = page(['/about'], 'src/pages/About.tsx', () => import('./pages/About'));
 export const Stack = page(['/stack'], 'src/pages/Stack.tsx', () => import('./pages/Stack'));
+export const NorthStar = page(['/north-star'], 'src/pages/NorthStar.tsx', () => import('./pages/NorthStar'));
 export const Archive = page(['/archive'], 'src/pages/Archive.tsx', () => import('./pages/Archive'));
 export const PaperReader = page(['/archive/:slug'], 'src/pages/PaperReader.tsx', () => import('./pages/PaperReader'));
 export const Docs = page(['/docs'], 'src/pages/Docs.tsx', () => import('./pages/Docs'));

@@ -1,0 +1,449 @@
+/* ============================================================================
+   The North Star Project (/north-star): its own world, separate from the rest of
+   the site. Black, white light, and two colours that only appear where light
+   splits: ice (blue) and ember (orange). Ember also means "live" or "changed".
+   Everything is scoped under .ns, the class on this page's root.
+   ============================================================================ */
+
+@font-face {
+  font-family: 'Martian Mono NS';
+  src: url('../assets/fonts/north-star/martian-mono-latin-wdth-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+
+.ns {
+  --ns-ink: #f4f6fa;
+  --ns-soft: #a9b2c0;
+  --ns-quiet: #808a99;
+  --ns-line: rgba(206, 222, 245, 0.16);
+  --ns-line-strong: rgba(206, 222, 245, 0.45);
+  --ns-ice: #82c4ff;
+  --ns-ember: #ff6a3d;
+  --ns-notch: 12px;
+  --ns-sans: 'Archivo NS', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --ns-mono: 'Martian Mono NS', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* the shared navbar and footer read these site tokens */
+  --background: 0 0% 0%;
+  --foreground: 220 38% 97%;
+  --card: 218 16% 6%;
+  --card-foreground: 220 38% 97%;
+  --muted-foreground: 217 16% 68%;
+  --border: 217 18% 17%;
+  --input: 217 18% 24%;
+  --primary: 208 100% 76%;
+  --ring: 208 100% 76%;
+  color-scheme: dark;
+}
+
+/* Clear the navbar once: the site adds this on <html> already, and its smooth scroll
+   (mouse users with motion on) subtracts another 84px of its own. */
+.ns main [id] { scroll-margin-top: 0; }
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ns main [id] { scroll-margin-top: -84px; }
+}
+
+.ns ::selection { background: var(--ns-ember); color: #000; }
+.ns footer { margin-top: 0; }
+.ns footer { color: var(--ns-ink); }
+
+/* ---------- type ---------- */
+.ns main { font-family: var(--ns-sans); color: var(--ns-ink); font-size: 17px; line-height: 1.6; }
+.ns main p { font-family: inherit; margin: 0; color: var(--ns-soft); text-wrap: pretty; }
+.ns main ul, .ns main ol, .ns main dl { list-style: none; margin: 0; padding: 0; }
+.ns main dd { margin: 0; }
+.ns main h1, .ns main h2, .ns main h3, .ns main h4 {
+  margin: 0;
+  font-family: inherit;
+  color: var(--ns-ink);
+  text-wrap: balance;
+}
+.ns main h1 {
+  font-size: clamp(2.35rem, 6.5vw, 7.25rem);
+  font-stretch: 122%;
+  font-weight: 560;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.ns main h2 {
+  font-size: clamp(1.9rem, 3.7vw, 3.5rem);
+  font-stretch: 116%;
+  font-weight: 540;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.ns main h2.ns-statement { max-width: 20em; font-size: clamp(2rem, 4.6vw, 4.5rem); line-height: 1.03; }
+.ns main h3 { font-size: 1.4rem; font-stretch: 110%; font-weight: 580; line-height: 1.25; letter-spacing: -0.015em; }
+.ns main h4 { font-size: 1.1rem; font-stretch: 106%; font-weight: 600; line-height: 1.35; letter-spacing: -0.005em; }
+.ns main .ns-quiet { color: var(--ns-quiet); font-size: 0.95rem; line-height: 1.55; }
+
+.ns-shell { width: var(--page-width); margin-inline: auto; }
+.ns-section { padding: clamp(88px, 11vw, 168px) 0; border-top: 1px solid var(--ns-line); }
+.ns main .ns-intro { max-width: 40rem; margin-top: 24px; font-size: 1.15rem; line-height: 1.55; }
+.ns-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 32rem)); gap: 28px clamp(32px, 6vw, 88px); margin-top: clamp(32px, 4vw, 56px); }
+.ns main .ns-columns p { font-size: 1.15rem; line-height: 1.55; }
+
+.ns-link {
+  color: var(--ns-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ns-ember);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: color 0.18s ease;
+}
+.ns-link:hover { color: var(--ns-ember); }
+
+/* ---------- buttons: one corner cut ---------- */
+.ns-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ns-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--ns-ink);
+  color: #000;
+  font-size: 1rem;
+  font-stretch: 108%;
+  font-weight: 620;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ns-notch)), calc(100% - var(--ns-notch)) 100%, 0 100%);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.ns-btn:hover { background: var(--ns-ember); }
+.ns-btn--line { background: var(--ns-line-strong); color: var(--ns-ink); }
+.ns-btn--line::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: #000;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ns-notch) + 0.4px), calc(100% - var(--ns-notch) + 0.4px) 100%, 0 100%);
+}
+.ns-btn--line span { position: relative; }
+.ns-btn--line:hover { background: var(--ns-ember); color: var(--ns-ember); }
+/* the cut corner would clip an outer ring, so focus is drawn inside */
+.ns-btn:focus-visible { outline: 2px solid #000; outline-offset: -6px; box-shadow: none; }
+.ns-btn--line:focus-visible { outline-color: var(--ns-ice); }
+
+/* ---------- hero ---------- */
+.ns-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 72rem);
+  margin-top: -4.25rem;
+  padding-top: 4.25rem;
+  overflow: hidden;
+}
+.ns-hero__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* keeps the navbar on clean black */
+  -webkit-mask-image: linear-gradient(transparent 3.4rem, #000 7.5rem);
+  mask-image: linear-gradient(transparent 3.4rem, #000 7.5rem);
+}
+.ns-hero__inner { position: relative; display: flex; flex: 1; flex-direction: column; padding-block: clamp(28px, 5vh, 56px) clamp(32px, 5vh, 56px); }
+.ns main .ns-lockup {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 14px;
+  margin-bottom: 56px;
+  color: #fff;
+  font-size: 1.2rem;
+  font-stretch: 116%;
+  font-weight: 580;
+  letter-spacing: -0.01em;
+}
+.ns-lockup__mark { width: 46px; height: 46px; flex: none; }
+.ns main .ns-hero h1 { margin-top: auto; max-width: 11.6em; }
+.ns-hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; margin-top: clamp(28px, 4vh, 48px); }
+.ns main .ns-hero__foot p { max-width: 36rem; color: #c9d1dd; font-size: 1.15rem; line-height: 1.5; }
+.ns-hero__foot .ns-actions { flex: none; }
+
+.ns-latest { position: relative; display: block; border-top: 1px solid var(--ns-line); background: #000; transition: background 0.18s ease; }
+.ns-latest > .ns-shell { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding-block: 18px; }
+.ns-latest b { color: var(--ns-ember); font-weight: 620; }
+.ns-latest time { color: var(--ns-quiet); }
+.ns-latest:hover { background: #0b0d11; }
+.ns-latest:focus-visible { outline: 2px solid var(--ns-ice); outline-offset: -4px; box-shadow: none; }
+
+/* ---------- four claims ---------- */
+.ns-claims { margin-top: clamp(72px, 8vw, 120px); }
+.ns main .ns-claims__intro { max-width: 40rem; margin-top: 12px; }
+.ns-claims ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; margin-top: 48px !important; }
+.ns-claim__figure { display: block; width: 100%; max-width: 232px; height: auto; margin-bottom: 24px; }
+.ns-claims li p { margin-top: 6px; }
+.ns main .ns-key { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 44px; font-size: 0.95rem; }
+.ns-key span { display: inline-flex; align-items: center; gap: 10px; }
+.ns-key i { width: 11px; height: 11px; background: var(--ns-ink); }
+.ns-key i[data-cell='idle'] { background: rgba(206, 222, 245, 0.22); }
+.ns-key i[data-cell='new'] { background: var(--ns-ember); }
+
+/* ---------- five directions ---------- */
+.ns-directions { margin-top: clamp(40px, 5vw, 72px) !important; }
+.ns-directions li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 40px; align-items: baseline; padding: clamp(24px, 3vw, 40px) 0; border-top: 1px solid var(--ns-line); }
+.ns main .ns-directions h3 { font-size: clamp(2rem, 4.6vw, 4.25rem); font-stretch: 122%; font-weight: 520; line-height: 1; letter-spacing: -0.045em; }
+.ns main .ns-directions__lead { color: var(--ns-ink); font-size: 1.2rem; font-weight: 560; }
+.ns-directions li p + p { max-width: 40rem; margin-top: 6px; }
+
+/* ---------- scope ---------- */
+.ns-scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 80px) !important; }
+.ns-scale li { position: relative; padding: 26px 16px 0 0; border-top: 1px solid var(--ns-line-strong); }
+.ns-scale li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; background: #000; border: 1px solid var(--ns-line-strong); }
+.ns-scale li[data-here]::before { background: var(--ns-ember); border-color: var(--ns-ember); }
+.ns-scale b { display: block; font-size: 1.15rem; font-stretch: 110%; font-weight: 580; letter-spacing: -0.01em; }
+.ns-scale span { display: block; color: var(--ns-quiet); }
+.ns-scale em { display: block; margin-top: 4px; color: var(--ns-ember); font-style: normal; font-weight: 560; }
+.ns-scope { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: clamp(48px, 5vw, 72px) !important; }
+.ns-scope dt { font-size: 1.1rem; font-stretch: 106%; font-weight: 600; }
+.ns-scope dd { margin-top: 6px !important; color: var(--ns-soft); }
+
+/* ---------- where we are ---------- */
+.ns-now { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px clamp(40px, 7vw, 112px); margin-top: clamp(64px, 7vw, 104px); }
+.ns-stages { margin-top: 28px !important; }
+.ns-stages li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 20px; padding-bottom: 28px; }
+.ns-stages li:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 34px; bottom: 0; width: 1px; background: var(--ns-line); }
+.ns-stages__n { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--ns-line-strong); color: var(--ns-soft); font-family: var(--ns-mono); font-size: 0.8rem; font-stretch: 87%; }
+.ns-stages li[data-state='Done'] .ns-stages__n { background: var(--ns-ink); color: #000; }
+.ns-stages li[data-state='Underway'] .ns-stages__n { border-color: var(--ns-ember); color: var(--ns-ember); }
+.ns-stages li[data-state='Current priority'] .ns-stages__n { border-color: var(--ns-ember); background: var(--ns-ember); color: #000; }
+.ns-stages h4 { padding-top: 4px; }
+.ns-stages em { margin-left: 12px; color: var(--ns-ember); font-style: normal; font-weight: 540; white-space: nowrap; }
+.ns-stages li p { max-width: 34rem; margin-top: 2px; }
+.ns-stages li[data-state='Later'] h4 { color: var(--ns-soft); }
+.ns-stages li[data-state='Later'] p { color: var(--ns-quiet); }
+
+.ns-setup { margin-top: 28px !important; font-family: var(--ns-mono); font-size: 0.8rem; font-stretch: 82%; }
+.ns-setup > div { display: flex; justify-content: space-between; gap: 24px; padding: 13px 0; border-top: 1px solid var(--ns-line); }
+.ns-setup > div:last-child { border-bottom: 1px solid var(--ns-line); }
+.ns-setup dt { color: var(--ns-quiet); }
+.ns-setup dd { text-align: right; }
+.ns main .ns-now__note { margin-top: 28px; }
+
+.ns main .ns-experiments__title { margin-top: clamp(56px, 6vw, 88px); }
+.ns-experiments { width: 100%; margin-top: 24px; border-collapse: collapse; text-align: left; }
+.ns-experiments th, .ns-experiments td { padding: 16px 24px 16px 0; border-top: 1px solid var(--ns-line); vertical-align: baseline; }
+.ns-experiments thead th { border-top: 0; padding-block: 0 12px; color: var(--ns-quiet); font-size: 0.95rem; font-weight: 450; }
+.ns-experiments tbody th { width: 32%; font-weight: 580; }
+.ns-experiments td { color: var(--ns-soft); }
+.ns-experiments th:last-child, .ns-experiments td:last-child { width: 7rem; padding-right: 0; text-align: right; }
+.ns-experiments tr[data-state='Running'] td:last-child { color: var(--ns-ember); }
+.ns-experiments tr[data-state='Done'] td:last-child { color: var(--ns-ink); }
+
+/* ---------- updates ---------- */
+.ns-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 48px; }
+.ns-head p { max-width: 28rem; }
+.ns-updates { margin-top: clamp(36px, 4vw, 56px) !important; }
+.ns-update { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 12px 40px; padding: clamp(28px, 3vw, 40px) 0; border-top: 1px solid var(--ns-line); }
+.ns-update__meta { display: flex; flex-direction: column; gap: 2px; color: var(--ns-quiet); }
+.ns-update__meta time { color: var(--ns-soft); }
+.ns-update__meta [data-kind='Result'], .ns-update__meta [data-kind='Call for help'] { color: var(--ns-ember); }
+.ns-update__meta [data-kind='Negative result'] { color: var(--ns-ice); }
+.ns main .ns-update h3 { font-size: clamp(1.4rem, 2.1vw, 1.9rem); }
+.ns-update h3 a { transition: color 0.18s ease; }
+.ns-update h3 a:hover { color: var(--ns-ember); }
+.ns-update:target h3 a { text-decoration: underline; text-decoration-color: var(--ns-ember); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.ns-update__body p { max-width: 44rem; margin-top: 12px !important; }
+.ns-update__body .ns-link { display: inline-block; margin-top: 14px; }
+.ns-earlier summary { padding: 20px 0; border-top: 1px solid var(--ns-line); cursor: pointer; }
+.ns-earlier .ns-updates { margin-top: 0 !important; }
+
+/* ---------- rules ---------- */
+.ns-rules { columns: 2; column-gap: clamp(40px, 7vw, 112px); margin-top: clamp(40px, 5vw, 64px) !important; }
+.ns-rules li { break-inside: avoid; padding: 18px 0; border-top: 1px solid var(--ns-line); color: var(--ns-soft); }
+.ns-rules b { color: var(--ns-ink); font-weight: 600; }
+
+/* ---------- help ---------- */
+.ns-help { position: relative; }
+.ns-help > .ns-shell { position: relative; }
+.ns-help__field {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 47%;
+  height: 34rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+.ns-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: clamp(40px, 5vw, 64px) !important; background: var(--ns-line); border: 1px solid var(--ns-line); }
+.ns-ways li { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 3vw, 44px); background: #000; }
+.ns-ways p { max-width: 30rem; margin: 10px 0 24px !important; }
+.ns-ways .ns-link { margin-top: auto; font-weight: 560; }
+.ns-problems { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 40px; margin: clamp(64px, 7vw, 104px) 0 clamp(48px, 5vw, 72px); }
+.ns-problems li { padding: 16px 0; border-top: 1px solid var(--ns-line); font-size: 1.15rem; line-height: 1.45; text-wrap: pretty; }
+.ns-problems li:first-child { padding-top: 0; border-top: 0; }
+.ns main .ns-help__mail { margin-top: 16px; }
+
+/* ---------- close ---------- */
+.ns-success { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; margin-top: clamp(40px, 5vw, 64px) !important; align-items: end; }
+.ns-success li { padding-top: 20px; border-top: 1px solid var(--ns-line-strong); }
+.ns-success li:nth-child(1) { padding-bottom: 0; }
+.ns-success li:nth-child(2) { padding-bottom: 36px; }
+.ns-success li:nth-child(3) { padding-bottom: 72px; }
+.ns-success li:nth-child(4) { padding-bottom: 108px; border-top-color: var(--ns-ember); }
+.ns-success p { margin-top: 6px !important; }
+.ns-signoff { display: flex; align-items: center; gap: 28px; margin-top: clamp(80px, 9vw, 136px); }
+.ns-signoff__mark { width: 72px; height: 72px; flex: none; color: #fff; }
+.ns main .ns-signoff p { color: var(--ns-ink); font-size: clamp(1.3rem, 2.3vw, 2rem); font-stretch: 112%; font-weight: 520; line-height: 1.3; letter-spacing: -0.02em; }
+
+/* ---------- motion ----------
+   .ns-anim is set by the page once its scroll observer is running, and [data-seen] on each
+   element as it comes into view. Body text is never hidden while it waits. */
+.ns { --ns-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* headline words come into focus: the light starts split in two, then joins */
+@keyframes ns-focus {
+  from {
+    opacity: 0;
+    transform: translateY(0.28em);
+    text-shadow: -0.16em 0 rgba(130, 196, 255, 0.9), 0.16em 0 rgba(255, 106, 61, 0.9);
+  }
+  45% { opacity: 1; }
+  to {
+    opacity: 1;
+    transform: none;
+    text-shadow: -0.012em 0 rgba(130, 196, 255, 0.5), 0.012em 0 rgba(255, 106, 61, 0.5);
+  }
+}
+.ns-hero .ns-word { display: inline-block; animation: ns-focus 1s var(--ns-ease) calc(0.15s + var(--i) * 75ms) both; }
+
+/* section headlines light up word by word */
+.ns-anim h2 .ns-word { color: #3c434e; transition: color 0.7s ease calc(var(--i) * 65ms); }
+.ns-anim h2[data-seen] .ns-word { color: var(--ns-ink); }
+
+/* the emblem draws itself: star, then branches, then their ends */
+@keyframes ns-star { from { transform: scale(0) rotate(-45deg); } }
+@keyframes ns-draw { from { stroke-dashoffset: 1; } }
+@keyframes ns-node { from { transform: scale(0); } }
+.ns-mark__star, .ns-mark__node { transform-box: fill-box; transform-origin: center; }
+.ns-hero .ns-mark__star, .ns-anim .ns-signoff[data-seen] .ns-mark__star { animation: ns-star 1s var(--ns-ease) 0.1s both; }
+.ns-hero .ns-mark__branch, .ns-anim .ns-signoff[data-seen] .ns-mark__branch { stroke-dasharray: 1; animation: ns-draw 0.9s ease-out 0.55s both; }
+.ns-hero .ns-mark__node, .ns-anim .ns-signoff[data-seen] .ns-mark__node { animation: ns-node 0.5s var(--ns-ease) 1.2s both; }
+.ns-anim .ns-signoff:not([data-seen]) .ns-signoff__mark { opacity: 0; }
+
+@keyframes ns-blink { 50% { opacity: 0.25; } }
+.ns-latest b::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  background: var(--ns-ember);
+  animation: ns-blink 2.4s steps(2, jump-none) infinite;
+}
+
+/* the four diagrams: what changed arrives cell by cell, and ripples again on hover */
+@keyframes ns-cell { from { opacity: 0; transform: scale(0.1); } }
+@keyframes ns-ripple { 0%, 60%, 100% { opacity: 1; } 25% { opacity: 0.25; } }
+.ns-cell { transform-box: fill-box; transform-origin: center; }
+.ns-wire { stroke-dasharray: 1; }
+.ns-anim [data-reveal]:not([data-seen]) .ns-cell { opacity: 0; }
+.ns-anim [data-reveal]:not([data-seen]) .ns-wire { stroke-dashoffset: 1; }
+.ns-anim [data-seen] .ns-cell { animation: ns-cell 0.55s var(--ns-ease) calc(0.25s + var(--i) * 70ms) backwards; }
+.ns-anim [data-seen] .ns-wire { animation: ns-draw 0.45s ease-out calc(0.2s + var(--i, 0) * 70ms) backwards; }
+@media (hover: hover) {
+  .ns-anim .ns-claims li[data-seen]:hover .ns-cell {
+    animation:
+      ns-cell 0.55s var(--ns-ease) calc(0.25s + var(--i) * 70ms) backwards,
+      ns-ripple 1.5s ease-in-out calc(var(--i) * 70ms) infinite;
+  }
+}
+
+/* direction names focus like the headline, and split again under the pointer */
+.ns-directions h3 { transition: text-shadow 0.9s var(--ns-ease), color 0.6s ease, transform 0.5s var(--ns-ease); }
+.ns-directions li { position: relative; }
+.ns-directions li::before { content: ''; position: absolute; top: -1px; left: 0; width: 100%; height: 1px; background: var(--ns-ember); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ns-ease); }
+.ns-anim .ns-directions li:not([data-seen]) h3 { color: #3c434e; text-shadow: -0.2em 0 rgba(130, 196, 255, 0.55), 0.2em 0 rgba(255, 106, 61, 0.55); }
+@media (hover: hover) {
+  .ns-directions li:hover::before { transform: none; }
+  .ns-directions li:hover h3 { transform: translateX(0.12em); text-shadow: -0.035em 0 var(--ns-ice), 0.035em 0 var(--ns-ember); }
+}
+
+/* the size line draws left to right, then marks where we are */
+@keyframes ns-ring { from { box-shadow: 0 0 0 0 rgba(255, 106, 61, 0.7); } 70%, to { box-shadow: 0 0 0 14px rgba(255, 106, 61, 0); } }
+.ns-anim .ns-scale li::before { transform: scale(0); transition: transform 0.45s var(--ns-ease) calc(0.1s + var(--i) * 130ms); }
+.ns-anim .ns-scale[data-seen] li::before { transform: none; }
+.ns-anim .ns-scale[data-seen] li[data-here]::before { animation: ns-ring 2.6s ease-out 1.2s infinite; }
+@media (min-width: 761px) {
+  .ns-anim .ns-scale li { border-top-color: transparent; }
+  .ns-anim .ns-scale li::after { content: ''; position: absolute; z-index: -1; top: -1px; left: 0; width: 100%; height: 1px; background: var(--ns-line-strong); transform: scaleX(0); transform-origin: left; transition: transform 0.16s linear calc(var(--i) * 130ms); }
+  .ns-anim .ns-scale li { isolation: isolate; }
+  .ns-anim .ns-scale[data-seen] li::after { transform: none; }
+}
+
+/* the roadmap's line grows down as you read; the current stage keeps signalling */
+.ns-anim .ns-stages li::before { transform: scaleY(0); transform-origin: top; transition: transform 0.8s ease-out 0.15s; }
+.ns-anim .ns-stages li[data-seen]::before { transform: none; }
+.ns-anim .ns-stages li[data-state='Current priority'][data-seen] .ns-stages__n { animation: ns-ring 2.6s ease-out 0.6s infinite; }
+
+/* help tiles light up in the same pixels as the hero */
+.ns-ways li { position: relative; }
+.ns-ways li > * { position: relative; }
+.ns-ways li::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 100%, var(--ns-ember), rgba(130, 196, 255, 0.55) 34%, transparent 62%);
+  -webkit-mask: conic-gradient(from 270deg at 3px 3px, #000 25%, transparent 0) 0 0 / 6px 6px;
+  mask: conic-gradient(from 270deg at 3px 3px, #000 25%, transparent 0) 0 0 / 6px 6px;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.ns-ways li:hover::before, .ns-ways li:focus-within::before { opacity: 0.75; }
+
+/* each level of success climbs to its step */
+.ns-success li { transition: transform 1s var(--ns-ease) calc(var(--i) * 130ms); }
+@media (min-width: 1081px) {
+  .ns-anim .ns-success:not([data-seen]) li { transform: translateY(calc(var(--i) * 36px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns main *, .ns main *::before, .ns main *::after { animation: none !important; }
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1080px) {
+  .ns-hero__foot { flex-direction: column; align-items: flex-start; }
+  .ns-claims ul, .ns-success { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ns-success { align-items: start; }
+  .ns-success li:nth-child(n) { padding-bottom: 0; }
+}
+@media (max-width: 760px) {
+  /* the light gets a band of its own here, so no text sits on top of it */
+  .ns-hero__field {
+    top: 9.75rem;
+    height: 13rem;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent);
+    mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent);
+  }
+  .ns main .ns-lockup { margin-bottom: 13.25rem; }
+  .ns-help__field { display: none; }
+  .ns-columns, .ns-now, .ns-scope, .ns-ways, .ns-problems, .ns-update, .ns-directions li { grid-template-columns: minmax(0, 1fr); }
+  .ns-rules { columns: 1; }
+  .ns-hero__foot .ns-actions, .ns-hero__foot .ns-btn { width: 100%; }
+  .ns-update__meta { flex-direction: row; gap: 16px; }
+  .ns-scale { grid-template-columns: minmax(0, 1fr); }
+  .ns-scale li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding: 0 0 22px 28px; border-top: 0; border-left: 1px solid var(--ns-line-strong); }
+  .ns-scale li:last-child { padding-bottom: 0; }
+  .ns-scale li::before { top: 9px; left: -5px; }
+  .ns-scale em { margin-top: 0; }
+  .ns-experiments thead { display: none; }
+  .ns-experiments tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 16px 0; border-top: 1px solid var(--ns-line); }
+  .ns-experiments th, .ns-experiments td { padding: 0; border: 0; }
+  .ns-experiments tbody th { width: auto; }
+  .ns-experiments td:last-child { grid-area: 1 / 2; width: auto; }
+  .ns-experiments td:nth-child(2) { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .ns-claims ul, .ns-success { grid-template-columns: minmax(0, 1fr); }
+  .ns-claims li { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 20px; align-content: start; }
+  .ns-claim__figure { grid-row: 1 / span 4; margin: 0; }
+  .ns-signoff { flex-direction: column; align-items: flex-start; }
+  .ns-stages em { display: block; margin-left: 0; }
+}

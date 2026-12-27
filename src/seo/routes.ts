@@ -45,6 +45,11 @@ export const siteRoutes: SiteRoute[] = [
     ),
   ),
   page('/stack', 'src/pages/Stack.tsx', '2026-09-22', 'weekly', 0.9),
+  {
+    ...page('/north-star', 'src/pages/NorthStar.tsx', '2026-12-28', 'weekly', 0.9),
+    // posting an update or changing a stage counts as a page change too
+    sources: ['src/pages/NorthStar.tsx', 'src/data/northStar.ts'],
+  },
   page('/docs', 'src/pages/Docs.tsx', '2026-09-12', 'monthly', 0.8),
   page('/about', 'src/pages/About.tsx', '2026-09-22', 'monthly', 0.8),
   page('/faq', 'src/pages/Faq.tsx', '2026-09-12', 'monthly', 0.7),
@@ -95,6 +100,7 @@ export const legacyRedirects: [from: string, to: string][] = [
   ['/sitemap', '/'],
   ['/opensource', '/archive'],
   ['/research', '/archive'],
+  ['/northstar', '/north-star'],
   // The old website sign-in (its Supabase project no longer exists) → Anvira accounts.
   ['/login', '/account/signin'],
   ['/register', '/account/signup'],

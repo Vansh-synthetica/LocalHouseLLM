@@ -7,6 +7,7 @@ import { preloadAllPages } from './pages';
 
 export { siteRoutes, appOnlyPaths, legacyRedirects, SITE_URL } from '@/seo/routes';
 export { pageModulesFor } from './pages';
+export { northStarUpdates } from '@/data/northStar';
 
 /** Await before render(): loads every page chunk so rendering is synchronous. */
 export const ready = preloadAllPages();

@@ -9,7 +9,8 @@ const decode = (s) =>
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
 
-const strip = (s) => decode(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+// a line break, the end of a block, or a number in its own tag ("04") still separates words
+const strip = (s) => decode(s.replace(/<br\b[^>]*>|<\/(?:div|p)>|(?<=\d)<\/span>(?=[^<\s]*[A-Z])/gi, ' ').replace(/(?<=[.!?])(?:<[^>]+>)+(?=[A-Z])/g, ' ').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 
 /**
  * @param {string} html  the rendered app HTML (whole body)
@@ -35,6 +36,8 @@ export const htmlToMarkdown = (html, site) => {
   });
 
   s = s
+    // the question of a fold-out answer is a heading, so it can be found and quoted on its own
+    .replace(/<summary\b[^>]*>((?:(?!<h[1-6]|<\/summary>)[\s\S])*)<\/summary>/gi, '<h3>$1</h3>')
     .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_, n, inner) => `\n\n${'#'.repeat(Number(n))} ${strip(inner)}\n\n`)
     .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
       const text = strip(inner);

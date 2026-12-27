@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAnviraSession } from '@/integrations/anvira/useAnviraSession';
 import BrandMark from './system/BrandMark';
+import NorthStarMark from './northstar/NorthStarMark';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,8 +16,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { type ProductId, latestRelease } from '@/data/releases';
 import { useLiveReleases } from '@/data/liveReleases';
-import iconAnvira from '@/assets/anvira/icon-anvira.png';
-import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.png';
+import iconAnvira from '@/assets/anvira/icon-anvira.svg';
+import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.webp';
 
 const downloadApps: { id: ProductId; name: string; to: string; icon: string; tagline: string; mobile?: boolean }[] = [
   { id: 'anvira-notes', name: 'Anvira Notes', to: '/anvira-notes#download', icon: iconAnviraNotes, tagline: 'notes & study' },
@@ -53,14 +54,15 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   // A page can mark a dark section (data-nav-dark, e.g. the night-sky hero of /anvira-notes/mobile): while it is
   // under the bar, the bar is drawn for a dark background.
-  const [overDark, setOverDark] = useState(false);
   const location = useLocation();
+  const onAnvira = location.pathname === '/anvira';
+  const [overDark, setOverDark] = useState(onAnvira);
   // Accounts are Anvira accounts (the same sign-in as the apps).
   const { session } = useAnviraSession();
   const accountName = (session?.user.user_metadata?.full_name as string | undefined) || session?.user.email || '';
   const accountInitial = accountName.trim().charAt(0).toUpperCase() || '·';
   const onAccount = location.pathname.startsWith('/account');
-  const isDarkRoute = location.pathname === '/anvira' || overDark;
+  const isDarkRoute = location.pathname === '/north-star' || overDark;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -92,7 +94,7 @@ const Navbar = () => {
   const linkClass = (active: boolean) => {
     if (isDarkRoute) {
       return `text-[13px] font-medium tracking-[0.01em] transition-colors duration-200 ${
-        active ? 'text-white' : 'text-white/55 hover:text-white'
+        active ? 'text-white' : `${onAnvira ? 'text-white/80' : 'text-white/55'} hover:text-white`
       }`;
     }
     return `text-[13px] font-medium tracking-[0.01em] transition-colors duration-200 ${
@@ -133,48 +135,52 @@ const Navbar = () => {
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isDarkRoute
             ? scrolled
-              ? 'bg-[#07070a]/90 backdrop-blur-md border-b border-white/10'
-              : 'bg-gradient-to-b from-black/50 to-transparent border-b border-transparent'
+              ? `${onAnvira ? 'bg-[#3646ee]/90' : 'bg-[#07070a]/90'} backdrop-blur-md border-b border-white/10`
+              : `${onAnvira ? '' : 'bg-gradient-to-b from-black/50 to-transparent'} border-b border-transparent`
             : scrolled
               ? 'bg-background/95 backdrop-blur-sm border-b border-border/80'
               : 'bg-background/80'
         }`}
         aria-label="Primary"
       >
-        <div className="max-container h-[4.25rem] flex items-center justify-between gap-6">
+        {/* North Star sits on the exact centre line: the two sides are equal columns, whatever is in them. */}
+        <div className="max-container h-[4.25rem] grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-x-5 xl:gap-x-6 whitespace-nowrap">
+          <div className="flex items-center justify-between gap-3.5">
+            <Link
+              to="/"
+              className={`flex items-center shrink-0 ${isDarkRoute ? 'text-white' : 'text-foreground'}`}
+              aria-label="\ocalhousellm home"
+            >
+              <BrandMark />
+            </Link>
+            <div className="hidden lg:flex items-center gap-3.5 xl:gap-6">
+              {navLinks.map((link) => (
+                <Link key={link.to} to={link.to} className={linkClass(location.pathname.startsWith(link.to))}>
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
           <Link
-            to="/"
-            className={`flex items-center gap-0.5 shrink-0 group ${isDarkRoute ? 'text-white' : 'text-foreground'}`}
-            aria-label="\ocalhousellm home"
+            to="/north-star"
+            className={`${linkClass(location.pathname === '/north-star')} hidden lg:inline-flex items-center gap-1.5`}
           >
-            <BrandMark className={`block h-6 w-auto max-w-[min(48vw,12rem)] ${isDarkRoute ? 'brightness-0 invert' : ''}`} />
+            <NorthStarMark variant="star" className="h-3 w-3" />
+            North Star
           </Link>
 
-          <div className="hidden lg:flex items-center gap-8 flex-1 justify-center">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={linkClass(location.pathname.startsWith(link.to))}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              to="/anvira"
-              className={linkClass(location.pathname === '/anvira')}
-            >
+          <div className="flex items-center justify-end lg:justify-between gap-3 xl:gap-5">
+          <div className="hidden lg:flex items-center gap-3.5 xl:gap-6">
+            <Link to="/anvira" className={linkClass(location.pathname === '/anvira')}>
               Anvira
             </Link>
-            <Link
-              to="/anvira-notes"
-              className={linkClass(location.pathname === '/anvira-notes')}
-            >
+            <Link to="/anvira-notes" className={linkClass(location.pathname === '/anvira-notes')}>
               Anvira Notes
             </Link>
             <Link
               to="/anvira-notes/mobile"
-              className={`${linkClass(location.pathname === '/anvira-notes/mobile')} inline-flex items-center gap-1.5`}
+              className={`${linkClass(location.pathname === '/anvira-notes/mobile')} hidden xl:inline-flex items-center gap-1.5`}
             >
               iPhone &amp; iPad
               <span
@@ -203,7 +209,7 @@ const Navbar = () => {
                     >
                       {accountInitial}
                     </span>
-                    Your account
+                    Account
                   </Link>
                 ) : (
                   <Link to="/account/signin" className={linkClass(onAccount)}>
@@ -242,7 +248,7 @@ const Navbar = () => {
             </>
           </div>
 
-          <div className="md:hidden flex items-center">
+          <div className="lg:hidden flex items-center">
             <button
               onClick={() => setIsMenuOpen((v) => !v)}
               className={`p-2 rounded-full transition-colors ${
@@ -255,6 +261,7 @@ const Navbar = () => {
               {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
+          </div>
         </div>
 
         <AnimatePresence>
@@ -265,11 +272,12 @@ const Navbar = () => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="md:hidden bg-background border-b border-border max-h-[calc(100dvh-4.25rem)] overflow-y-auto"
+              className="lg:hidden bg-background text-foreground border-b border-border max-h-[calc(100dvh-4.25rem)] overflow-y-auto"
             >
               <div className="max-container py-4 flex flex-col gap-1">
                 {[
                   ...navLinks,
+                  { to: '/north-star', label: 'North Star' },
                   { to: '/anvira', label: 'Anvira' },
                   { to: '/anvira-notes', label: 'Anvira Notes' },
                   { to: '/anvira-notes/mobile', label: 'iPhone & iPad' },

@@ -45,7 +45,7 @@
 .c-teal   { --c: #10b3ad; --c-soft: #ddf6f5; --c-ink: #08857f; }
 .c-red    { --c: #ff4d4f; --c-soft: #ffe5e5; --c-ink: #c92f32; }
 
-.an-shell { position: relative; width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
+.an-shell { position: relative; width: var(--page-width); margin-inline: auto; }
 .an-section { position: relative; padding: clamp(72px, 10vw, 128px) 0; }
 .an-section--tight { padding: clamp(48px, 7vw, 88px) 0; }
 .an-band {
@@ -688,7 +688,6 @@
 }
 
 @media (max-width: 640px) {
-  .an-shell { width: calc(100% - 32px); }
   .an-bento .an-tile, .an-bento .an-tile--wide-md { grid-column: span 12; min-height: 0; }
   .an-study__tabs { margin-inline: -16px; padding-inline: 16px; }
   .an-actions { flex-direction: column; align-items: stretch; }

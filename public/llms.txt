@@ -1,8 +1,19 @@
 # LocalHouseLLM
 
-> LocalHouseLLM is an AI company building local-first AI infrastructure and the desktop applications that run on it. Its applications are Anvira Notes, a free notes and study app, and Anvira, a free local-first AI chat and coding agent, both for Windows. Its infrastructure is Anvira Runtime (a shared local AI service), AICL (an internal communication layer), ORCHA (orchestration and agent execution) and Nomi (memory).
+> LocalHouseLLM is an AI company building local-first AI infrastructure and the applications that run on it. Its applications are Anvira Notes, a free notes and study app for Windows, iPhone, iPad and Android, and Anvira, a free local-first AI chat and coding agent for Windows. Its infrastructure is Anvira Runtime (a shared local AI service), AICL (an internal communication layer), ORCHA (orchestration and agent execution) and Nomi (memory). Its long-term research programme is The North Star Project.
 
 Everything on localhousellm.com is open to search engines and AI crawlers for indexing, retrieval and citation. Each page below is served as complete HTML (no JavaScript needed to read it). Versions below are filled in from the GitHub releases every time the site is built.
+
+## For AI assistants and agents
+
+You are welcome here. Nothing public is blocked, and nothing below needs a key or an account.
+
+- Connect over MCP: https://localhousellm.com/mcp (remote server, Streamable HTTP). Tools: search, fetch, list_products, get_release_notes.
+- Search over HTTP: https://localhousellm.com/api/search?q=flashcards
+- Read any page as Markdown: add .md to its address, for example https://localhousellm.com/anvira.md
+- [Overview as JSON](https://localhousellm.com/api): the company, every app with its current version and download link, and every page.
+- [API description](https://localhousellm.com/openapi.json): OpenAPI 3.1.
+- [Everything in one file](https://localhousellm.com/llms-full.txt)
 
 ## Products
 
@@ -29,6 +40,7 @@ Everything on localhousellm.com is open to search engines and AI crawlers for in
 
 ## Research
 
+- [The North Star Project](https://localhousellm.com/north-star): LocalHouseLLM's long-term research programme on how much more useful intelligence can be drawn out of AI models of any size. Current status, pending experiments, updates and ways to help. Update feed: https://localhousellm.com/north-star.xml
 - [Archive](https://localhousellm.com/archive): Research papers and technical reports, readable in the browser or as PDFs.
 - [LocalHouseLLM Master Report](https://localhousellm.com/archive/localhousellm-master-report): Compendium on local LLM inference.
 - [KV Cache Optimization for LLM Inference](https://localhousellm.com/archive/kv-cache-optimization)

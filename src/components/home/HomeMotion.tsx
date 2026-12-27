@@ -1,12 +1,5 @@
-import { useRef, useState } from 'react';
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useScroll, useTransform, type MotionValue } from 'framer-motion';
 
 /* ------------------------------------------------------------------ */
 /* Mission statement that brightens word by word as it scrolls past.   */
@@ -39,26 +32,12 @@ export const ScrollWords = ({ text, className }: { text: string; className?: str
 };
 
 /* ------------------------------------------------------------------ */
-/* Slow parallax for full-bleed imagery.                               */
+/* "What happens when you ask": the steps are plain text beside a      */
+/* diagram. It walks through them once when scrolled into view, then   */
+/* follows the pointer.                                                */
 /* ------------------------------------------------------------------ */
 
-export const ParallaxImage = ({ src, className }: { src: string; className?: string }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.14, 1.08, 1.14]);
-  return (
-    <div ref={ref} className={className} aria-hidden="true">
-      <motion.div className="lh-parallax__img" style={{ backgroundImage: `url(${src})`, y, scale }} />
-    </div>
-  );
-};
-
-/* ------------------------------------------------------------------ */
-/* "How a request moves through the stack" — scroll-driven diagram.    */
-/* Desktop pins the panel and advances one step per scroll segment;    */
-/* on small screens or with reduced motion it is a normal list.        */
-/* ------------------------------------------------------------------ */
+const STEP_MS = 2600;
 
 type NodeId = 'app' | 'runtime' | 'orcha' | 'nomi' | 'tools' | 'model';
 
@@ -71,48 +50,35 @@ const NODES: Record<NodeId, { x: number; y: number; w: number; label: string; su
   model: { x: 260, y: 470, w: 210, label: 'Local model', sub: 'GGUF via llama.cpp' },
 };
 
-const STEPS: { title: string; body: string; nodes: NodeId[]; at: NodeId; bus?: boolean }[] = [
+const STEPS: { title: string; body: string; nodes: NodeId[]; at: NodeId }[] = [
   {
     title: 'You ask',
-    body: 'Anvira or Anvira Notes sends the request to Anvira Runtime — a background service on your own PC, not a server in someone else’s cloud.',
-    nodes: ['app'],
-    at: 'app',
-  },
-  {
-    title: 'The runtime checks permissions',
-    body: 'Each application only sees the files, memory and tools you have allowed it to use. Applications connect to one shared runtime instead of each embedding its own AI stack.',
-    nodes: ['runtime'],
+    body: 'Your question goes from the app to Anvira Runtime, a background service on your own PC. The app sees only the files and tools you allow.',
+    nodes: ['app', 'runtime'],
     at: 'runtime',
   },
   {
-    title: 'Components talk in AICL',
-    body: 'Every hop between components is a structured AICL message, so a part can be inspected, replaced or upgraded without rewiring the rest.',
-    nodes: ['runtime', 'orcha'],
-    at: 'orcha',
-    bus: true,
-  },
-  {
     title: 'ORCHA plans the work',
-    body: 'ORCHA decides what to do next and which tools to use — reading and editing files, running commands, searching — and recovers when a smaller model returns a malformed tool call.',
+    body: 'It decides what to do next and which tools to use, such as reading files, running commands or searching.',
     nodes: ['orcha', 'tools'],
     at: 'tools',
   },
   {
-    title: 'Nomi brings the context',
-    body: 'Nomi supplies what is worth remembering from earlier work. Memory is private to each application unless you choose to share it.',
+    title: 'Nomi remembers',
+    body: 'It brings back what matters from earlier work. Memory stays private to each app unless you share it.',
     nodes: ['nomi'],
     at: 'nomi',
   },
   {
-    title: 'A local model reasons',
-    body: 'A GGUF model runs through llama.cpp on your hardware. A cloud provider is used only if you add one yourself.',
+    title: 'A model on your PC answers',
+    body: 'It runs on your graphics card or processor. A cloud model is used only if you add one yourself.',
     nodes: ['model'],
     at: 'model',
   },
   {
-    title: 'The result is verified',
-    body: 'Before anything is applied, ORCHA checks the result. In Anvira, file changes come back as a diff you can review and undo.',
-    nodes: ['orcha', 'app'],
+    title: 'You check the result',
+    body: 'In Anvira, every file change comes back as a diff you can review and undo.',
+    nodes: ['app'],
     at: 'app',
   },
 ];
@@ -146,15 +112,15 @@ const Diagram = ({ step }: { step: number }) => {
         </pattern>
       </defs>
       <rect x="0" y="0" width="520" height="520" fill="url(#lh-flow-dots)" />
-      <text x="16" y="508" className={`lh-flow__bus-label ${s.bus ? 'is-on' : ''}`}>
-        AICL — the message layer between components
+      <text x="16" y="508" className="lh-flow__bus-label">
+        AICL carries the messages between every part
       </text>
       {EDGES.map(([a, b]) => {
         const on = lit.has(a) && lit.has(b);
         return (
           <g key={`${a}-${b}`}>
             <path d={edgePath(a, b)} className="lh-flow__edge" />
-            <path d={edgePath(a, b)} className={`lh-flow__edge lh-flow__edge--on ${on ? 'is-on' : ''} ${s.bus ? 'is-bus' : ''}`} />
+            <path d={edgePath(a, b)} className={`lh-flow__edge lh-flow__edge--on ${on ? 'is-on' : ''}`} />
           </g>
         );
       })}
@@ -187,34 +153,44 @@ const Diagram = ({ step }: { step: number }) => {
 export const StackFlow = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const bar = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-  useMotionValueEvent(scrollYProgress, 'change', (p) => {
-    setStep(Math.min(STEPS.length - 1, Math.max(0, Math.floor(p * STEPS.length))));
-  });
+  const inView = useInView(ref, { once: true, amount: 0.45 });
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    if (!inView || touched) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setStep(STEPS.length - 1);
+      return;
+    }
+    const timer = window.setInterval(() => setStep((s) => Math.min(STEPS.length - 1, s + 1)), STEP_MS);
+    return () => window.clearInterval(timer);
+  }, [inView, touched]);
+
+  const show = (i: number) => {
+    setTouched(true);
+    setStep(i);
+  };
 
   return (
-    <div ref={ref} className="lh-flow" style={{ ['--lh-flow-steps' as string]: STEPS.length }}>
-      <div className="lh-flow__sticky">
-        <div className="lh-flow__grid">
-          <ol className="lh-flow__steps">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className={`lh-flow__step ${i === step ? 'is-active' : ''} ${i < step ? 'is-done' : ''}`}>
-                <span className="lh-flow__num">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="lh-flow__stage">
-            <Diagram step={step} />
-            <div className="lh-flow__progress" aria-hidden="true">
-              <motion.i style={{ scaleX: bar }} />
+    <div ref={ref} className="lh-flow">
+      <ol className="lh-flow__steps">
+        {STEPS.map((s, i) => (
+          <li
+            key={s.title}
+            className={`lh-flow__step ${i === step ? 'is-active' : ''}`}
+            onMouseEnter={() => show(i)}
+            onClick={() => show(i)}
+          >
+            <span className="lh-flow__num">{i + 1}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
             </div>
-          </div>
-        </div>
+          </li>
+        ))}
+      </ol>
+      <div className="lh-flow__stage">
+        <Diagram step={step} />
       </div>
     </div>
   );

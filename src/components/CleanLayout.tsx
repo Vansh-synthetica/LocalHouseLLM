@@ -6,6 +6,8 @@ import { useSmoothScroll } from '@/hooks/useSmoothScroll';
 
 interface CleanLayoutProps {
   children: React.ReactNode;
+  /** Extra class on the page root, e.g. to re-theme the whole page including navbar and footer. */
+  className?: string;
 }
 
 const prefersReducedMotion = () =>
@@ -19,7 +21,7 @@ const isCoarsePointer = () =>
 /**
  * Shared layout for all pages — Navbar, Footer, and Lenis smooth scroll.
  */
-const CleanLayout = ({ children }: CleanLayoutProps) => {
+const CleanLayout = ({ children, className = '' }: CleanLayoutProps) => {
   const location = useLocation();
 
   // Lenis smooth scroll — global, present on every page
@@ -53,7 +55,7 @@ const CleanLayout = ({ children }: CleanLayoutProps) => {
   }, [location.pathname]);
 
   return (
-    <div className="relative flex flex-col min-h-screen bg-background text-foreground">
+    <div className={`relative flex flex-col min-h-screen bg-background text-foreground ${className}`}>
       <div className="pointer-events-none fixed inset-0 z-0 bg-background" aria-hidden="true" />
       <div className="relative z-10 flex flex-col min-h-screen">
         <Navbar />

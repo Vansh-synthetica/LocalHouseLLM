@@ -37,7 +37,7 @@ import { Magnetic, ScrollProgress } from '@/components/anvira/AvMotion';
 import { formatSize, isoDay, liveRelease, releaseAnchor } from '@/data/releases';
 import { useLiveReleases } from '@/data/liveReleases';
 
-import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.png';
+import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.webp';
 import phoneNotesLight from '@/assets/anvira-notes/mobile/phone-notes-light.jpg';
 import phoneNotesDark from '@/assets/anvira-notes/mobile/phone-notes-dark.jpg';
 import phoneStudy from '@/assets/anvira-notes/mobile/phone-study.jpg';

@@ -197,6 +197,57 @@
     @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
+  /* Both start at the page's left edge, under the logo.
+     .page-column: running text, kept to a readable width.
+     .page-split:  the heading on the left, everything after it on the right. */
+  .page-column > * {
+    max-width: 54rem;
+  }
+  @media (min-width: 1024px) {
+    .page-split {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: 4rem;
+    }
+    .page-split > :only-child {
+      grid-column: 1 / -1;
+      max-width: 48rem;
+    }
+    .page-split > :first-child:not(:only-child) {
+      grid-row: 1 / span 12;
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+      margin-bottom: 0;
+    }
+    .page-split > :not(:first-child) {
+      grid-column: 2;
+    }
+    .page-split > :nth-child(2) {
+      margin-top: 0;
+    }
+    .page-split > :first-child:not(:only-child) h2 {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      line-height: 1.1;
+    }
+  }
+
+  /* The same edges as .max-container, for page stylesheets: `width: var(--page-width)` with auto side
+     margins lines a section up with the navbar's logo and Download button. */
+  :root {
+    --page-width: min(1216px, calc(100% - 32px));
+  }
+  @media (min-width: 640px) {
+    :root {
+      --page-width: min(1216px, calc(100% - 48px));
+    }
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --page-width: min(1216px, calc(100% - 64px));
+    }
+  }
+
   .prose-reading {
     @apply text-foreground/85 leading-relaxed;
     max-width: 68ch;

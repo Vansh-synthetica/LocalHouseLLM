@@ -1,478 +1,373 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, MotionConfig } from 'framer-motion';
-import {
-  ArrowRight,
-  Bot,
-  CalendarClock,
-  CheckCircle2,
-  Cpu,
-  FolderGit2,
-  GitBranch,
-  MessageSquare,
-  RefreshCw,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-  ArrowUpRight,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 import CleanLayout from '@/components/CleanLayout';
 import SEO from '@/components/SEO';
-import {
-  Reveal,
-  SectionHead,
-  ShowcaseRow,
-  FeatureCard,
-  Faq,
-  DownloadButton,
-  InstallerFacts,
-} from '@/components/anvira/AvKit';
-import AutoFilm from '@/components/anvira/Film';
+import AgentDemo from '@/components/anvira/AgentDemo';
+import AnviraMark from '@/components/anvira/AnviraMark';
+import { DownloadButton, InstallerFacts } from '@/components/anvira/AvKit';
+import PixelEdge from '@/components/anvira/PixelEdge';
+import PixelField from '@/components/anvira/PixelField';
+import PullThePlug from '@/components/anvira/PullThePlug';
+import { useReveal } from '@/hooks/useReveal';
 import { formatReleaseDate, formatSize, getProduct, isoDay, liveRelease, releaseAnchor } from '@/data/releases';
 import { useLiveReleases } from '@/data/liveReleases';
 
-import iconAnvira from '@/assets/anvira/icon-anvira.png';
-import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.png';
+import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.webp';
 import shotConversation from '@/assets/anvira/01-conversation-and-agent-run.png';
 import shotChanges from '@/assets/anvira/02-changes-diff-and-undo.png';
 import shotHome from '@/assets/anvira/03-home.png';
-import shotModels from '@/assets/anvira/04-settings-models.png';
-import anviraFilm from '@/assets/anvira/films/anvira-film.mp4';
-import anviraFilmPoster from '@/assets/anvira/films/anvira-film-poster.jpg';
+import homeWindow from '@/assets/anvira/home-window.webp';
 
-import '@/pages/anvira-premium.css';
+import '@/assets/fonts/north-star/archivo.css';
+import '@/pages/anvira.css';
 
 // Read at render time so a release newer than the build shows up (see liveReleases.ts).
 const latest = liveRelease('anvira');
 const runtime = liveRelease('anvira-runtime');
 const REQUIRES = 'Windows 10 or 11 (64-bit)';
 
-const features = [
+/** Download sizes are for the usual 4-bit files. The verdicts come from our own workflow checks. */
+const MODELS = [
   {
-    icon: <MessageSquare />,
-    title: 'Chat, or hand it the keys',
-    body: 'One composer, two modes. Ask a question in Chat, or flip to Agent and let Anvira read your project, plan the work, and make the changes itself.',
+    size: '7B',
+    gigabytes: 5,
+    verdict: 'Trust it with real work',
+    body: 'Passed all 21 of our workflow checks, including the ones that edit real files.',
   },
   {
-    icon: <FolderGit2 />,
-    title: 'Projects that stay in context',
-    body: 'Conversations live inside a project folder. Anvira already knows what demo-project is before you type a word.',
+    size: '3B',
+    gigabytes: 2,
+    verdict: 'Handy, but look it over',
+    body: 'Gets through plenty of everyday work. Some jobs still beat it, so read what it changed.',
   },
   {
-    icon: <GitBranch />,
-    title: 'Every change, reviewable',
-    body: 'Agent runs land in a Changes panel with a real diff — added, edited, and removed lines per file. Undo one file or undo all of it.',
-  },
-  {
-    icon: <Cpu />,
-    title: 'Your GPU, doing the work',
-    body: 'Anvira Runtime runs GGUF models through llama.cpp with hardware-aware, GPU-accelerated inference — detected automatically.',
-  },
-  {
-    icon: <RefreshCw />,
-    title: 'Updates by themselves',
-    body: 'A small button appears when a new Anvira — or a new Runtime — is ready. Nothing downloads or restarts until you click it.',
-  },
-  {
-    icon: <ShieldCheck />,
-    title: 'Optional account, real privacy',
-    body: 'Sign in for sync if you want it. Everything already works without one — your chats and files stay on your PC either way.',
-  },
-  {
-    icon: <CalendarClock />,
-    title: 'Scheduled tasks, rules and skills',
-    body: 'Give Anvira a rule to follow or a skill to reuse, or schedule a task to run on its own — the agent keeps working inside the permissions you set.',
+    size: '1.5B',
+    gigabytes: 1,
+    verdict: 'Quick answers',
+    body: 'Good with text you put in front of it. Don’t hand it a whole project yet.',
   },
 ];
 
-const faqs = [
+const ENGINE = [
   {
-    q: 'Is Anvira free to download?',
-    a: 'Yes. Anvira is free for Windows — no license key, no paid tier. Download the installer straight from GitHub releases.',
+    title: 'Several jobs at once',
+    body: 'Chat keeps answering while a long agent run carries on.',
   },
   {
-    q: 'Does Anvira work fully offline?',
-    a: 'Yes. Anvira Runtime runs local GGUF models on your own GPU or CPU via llama.cpp, so Chat and Agent both work with no internet connection. Connecting a cloud provider is optional.',
+    title: 'Polite to your PC',
+    body: 'It takes only the graphics memory that’s free and leaves two processor threads alone, so your calls and your browser come first.',
   },
   {
-    q: 'What models can Anvira run?',
-    a: 'Any local GGUF model — the built-in Hugging Face model library shows fit badges for your hardware, and you can also bring your own cloud provider (OpenAI-compatible, Anthropic, etc.).',
+    title: 'A second pair of eyes',
+    body: 'Small models slip. ORCHA repairs broken tool calls, notices unfinished work and checks the result.',
   },
   {
-    q: 'Can I undo what the Agent changes?',
-    a: 'Every agent run opens a Changes panel with a real per-file diff. You can undo a single file or Undo all to roll the whole run back — nothing is applied silently.',
-  },
-  {
-    q: 'Do I need an account to use Anvira?',
-    a: 'No. An account is optional and only adds sync. Your chats, files and projects stay on your PC either way.',
-  },
-  {
-    q: 'What do I need to run Anvira?',
-    a: 'A 64-bit Windows 10 or 11 PC, about 320 MB of disk space for the app, and room for the models you download. An NVIDIA GPU makes models much faster but is optional — Anvira Runtime also runs them on the processor.',
-  },
-  {
-    q: 'Why does Windows show a SmartScreen warning?',
-    a: 'The installer is not code-signed yet. Choose More info → Run anyway. It installs per user, needs no administrator rights, and every release lists its SHA-256 checksum so you can verify the file.',
-  },
-  {
-    q: 'How small a model can I actually use?',
-    a: 'It depends on the task. In our own workflow testing, a 7B model passed all 21 checks we test agent behavior against. 3B models handle a good amount of real work but aren’t reliable for everything yet, and 1.5B models are currently best suited to grounded Notes and Study tasks. We’d rather tell you that than oversell it.',
+    title: 'Memory with manners',
+    body: 'Nomi keeps what each app learns to itself. Whether apps can share is up to you.',
   },
 ];
 
-const AnviraHero = () => (
-  <section className="av-hero" id="top">
-    <div className="av-shell">
-      <div className="av-hero__head">
-        <Reveal>
-          <span className="av-eyebrow">
-            <img src={iconAnvira} alt="" />
-            Anvira <strong>{latest.version}</strong> · by LocalHouseLLM
-          </span>
-        </Reveal>
-        <motion.h1
-          className="av-hero__title"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        >
-          Small models. <span className="av-accent-text">Serious workflows.</span>
-        </motion.h1>
-        <motion.p
-          className="av-hero__sub"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.12 }}
-        >
-          Anvira is a local-first AI chat and coding agent that runs entirely on your own GPU. Ask
-          it something, or point it at a project and let it plan, write, and verify the work —
-          every change landing in a diff you can undo.
-        </motion.p>
-        <motion.div
-          className="av-hero__actions"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
-          <div className="av-actions">
-            <DownloadButton product="anvira" label="Download for Windows" />
-            <a href="#agent" className="av-btn av-btn--ghost">
-              See it work <ArrowRight className="h-4 w-4" />
+const FAQS = [
+  {
+    q: 'Is Anvira really free?',
+    a: 'Yes. There is no paid version, no license key and no trial that runs out. You download it and it’s yours.',
+  },
+  {
+    q: 'Does it work without the internet?',
+    a: 'Yes. Once you have downloaded a model, Chat and Agent both run on your own PC with no connection. You only need the internet to get another model, to update, to sign in, or to use a cloud provider you have added yourself.',
+  },
+  {
+    q: 'What does my PC need?',
+    a: 'A 64-bit PC with Windows 10 or 11, about 320 MB for the app, and space for the models you download. An NVIDIA graphics card makes models much faster, but they also run on the processor alone.',
+  },
+  {
+    q: 'Which models can I use?',
+    a: 'Any GGUF model. The library inside Anvira searches Hugging Face and marks the ones that fit your hardware. If you prefer a cloud model, you can connect your own provider, such as Anthropic or anything OpenAI-compatible.',
+  },
+  {
+    q: 'How small a model can I get away with?',
+    a: 'It depends on the job. In our workflow tests a 7B model passed all 21 checks. A 3B model does a good amount of real work but isn’t reliable at everything yet. A 1.5B model is best kept to questions about notes and text you give it.',
+  },
+  {
+    q: 'What if the agent gets it wrong?',
+    a: 'You undo it. Every run opens a Changes panel that shows each file line by line. Undo one file and keep the rest, or press Undo all and the whole run is rolled back.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'No. Everything works without one, and your chats, files and projects stay on your PC either way.',
+  },
+  {
+    q: 'Why does Windows warn me about the installer?',
+    a: 'Because it is not code-signed yet, so Windows SmartScreen doesn’t recognise the publisher. Choose More info, then Run anyway. It installs for your user only and needs no administrator rights. Every release lists its SHA-256 checksum so you can check the file is ours.',
+  },
+];
+
+const Hero = () => (
+  <section className="ax-hero" id="top" data-nav-dark>
+    <PixelField alignTo=".ax-hero__mark" className="ax-hero__field" />
+    <div className="ax-shell ax-hero__top">
+      <div className="ax-hero__copy">
+        <h1>Put your PC to work.</h1>
+        <p>
+          Anvira is an AI agent that lives on your computer. Give it a folder and a job. It writes the files, checks that
+          they run, and shows you every line it touched.
+        </p>
+        <div className="ax-actions">
+          <DownloadButton product="anvira" label="Download for Windows" className="ax-btn ax-btn--white" />
+          <a href="#demo" className="ax-btn ax-btn--line">
+            See it build a game
+          </a>
+        </div>
+        <p className="ax-hero__note">
+          Free, with no account to make. Version {latest.version}
+          {latest.installer && `, ${formatSize(latest.installer.size)}`}.
+        </p>
+      </div>
+      <AnviraMark onCobalt className="ax-hero__mark" />
+    </div>
+    <div className="ax-shell" id="demo">
+      <AgentDemo />
+    </div>
+  </section>
+);
+
+const Modes = () => (
+  <section className="ax-section" id="modes">
+    <div className="ax-shell">
+      <div className="ax-head" data-reveal>
+        <h2>Talk it through, or hand it over.</h2>
+        <p>One message box does both. Flip the switch when you’re done talking and want it done.</p>
+      </div>
+      <div className="ax-modes">
+        <article className="ax-mode" data-reveal>
+          <div className="ax-mode__scene" aria-hidden="true">
+            <p className="ax-say ax-say--you">Why does this loop never stop?</p>
+            <p className="ax-say">
+              <code>i</code> only goes up inside the <code>if</code>. Move it out and it ends.
+            </p>
+          </div>
+          <h3>Chat</h3>
+          <p>For thinking out loud. Paste an error, ask what a file does, or argue about an idea.</p>
+        </article>
+        <article className="ax-mode ax-mode--agent" data-reveal style={{ '--d': 1 } as CSSProperties}>
+          <div className="ax-mode__scene" aria-hidden="true">
+            <ol className="ax-climb">
+              {['Read', 'Plan', 'Write', 'Run', 'Check'].map((step, i) => (
+                <li key={step} style={{ '--i': i } as CSSProperties}>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <h3>Agent</h3>
+          <p>For getting it done. It reads the folder, writes the files, runs them, and reports back in plain words.</p>
+        </article>
+      </div>
+      <figure className="ax-shot" data-reveal>
+        <img
+          src={homeWindow}
+          width={1600}
+          height={878}
+          loading="lazy"
+          alt="Anvira's start screen: one message box with a project folder, a model picker and a switch between Chat and Agent."
+        />
+        <figcaption>
+          Each project keeps its own conversations. Teach Anvira your rules once, save the jobs you repeat as skills, and
+          put the ones you forget on a schedule.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+);
+
+const Models = () => (
+  <section className="ax-section ax-models" id="models">
+    <div className="ax-shell">
+      <div className="ax-head" data-reveal>
+        <h2>Pick a brain that fits.</h2>
+        <p>
+          Models come in sizes. Bigger ones think better and take more room, so here’s an honest guide to how far you can
+          trust each one.
+        </p>
+      </div>
+      <ul className="ax-models__list">
+        {MODELS.map((m, i) => (
+          <li key={m.size} data-reveal style={{ '--d': i } as CSSProperties}>
+            <b className="ax-models__size">{m.size}</b>
+            <div>
+              <h3>{m.verdict}</h3>
+              <p>{m.body}</p>
+              {i === 0 && (
+                <span className="ax-checks" role="img" aria-label="21 of 21 checks passed">
+                  {Array.from({ length: 21 }, (_, n) => (
+                    <i key={n} style={{ '--i': n } as CSSProperties} />
+                  ))}
+                </span>
+              )}
+            </div>
+            <span className="ax-models__disk">
+              <span aria-hidden="true">
+                {Array.from({ length: m.gigabytes }, (_, n) => (
+                  <i key={n} />
+                ))}
+              </span>
+              About {m.gigabytes} GB on disk
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="ax-models__foot" data-reveal>
+        Not sure which one? The library inside Anvira marks the models that suit your PC. It searches Hugging Face, runs any
+        GGUF file, and works with or without an NVIDIA card.
+      </p>
+    </div>
+    <PixelEdge className="ax-edge--navy" />
+  </section>
+);
+
+const Offline = () => (
+  <section className="ax-section ax-night" id="offline">
+    <div className="ax-shell">
+      <div className="ax-head" data-reveal>
+        <h2>Pull the plug. It keeps going.</h2>
+        <p>
+          The model, your files and your chats all live on your PC. They only reach a cloud if you connect one yourself.
+        </p>
+      </div>
+      <PullThePlug />
+    </div>
+    <PixelEdge className="ax-edge--pale" />
+  </section>
+);
+
+const Runtime = () => (
+  <section className="ax-section" id="runtime">
+    <div className="ax-shell">
+      <div className="ax-head" data-reveal>
+        <h2>One engine under everything.</h2>
+        <p>
+          Anvira Runtime loads the model and does the heavy lifting. Anvira uses it, Anvira Notes uses it, and so can
+          anything you build. It’s already in the installer.
+        </p>
+      </div>
+
+      <div className="ax-engine" data-reveal>
+        <ul className="ax-engine__apps">
+          <li>
+            <AnviraMark /> <b>Anvira</b>
+          </li>
+          <li>
+            <img src={iconAnviraNotes} alt="" width={36} height={36} loading="lazy" />{' '}
+            <Link to="/anvira-notes">
+              Anvira Notes <ArrowRight aria-hidden="true" />
+            </Link>
+          </li>
+          <li>
+            <code>{'{ }'}</code> <b>Your own app</b> <span>From Python, TypeScript or the command line</span>
+          </li>
+        </ul>
+        <div className="ax-engine__wires" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="ax-engine__core">
+          <h3>Anvira Runtime</h3>
+          <p>
+            Version {runtime.version}, {formatReleaseDate(runtime.date)}
+          </p>
+          <pre>
+            <code>anvira config set models.parallel 2</code>
+          </pre>
+          <p>One command per setting. This one lets it handle two requests at once.</p>
+          <Link to="/releases/anvira-runtime">
+            Release notes <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+
+      <dl className="ax-facts">
+        {ENGINE.map((f, i) => (
+          <div key={f.title} data-reveal style={{ '--d': i % 2 } as CSSProperties}>
+            <dt>{f.title}</dt>
+            <dd>{f.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
+
+const Questions = () => (
+  <section className="ax-section ax-faq" id="faq">
+    <div className="ax-shell">
+      <h2>Before you download</h2>
+      <div>
+        {FAQS.map((item) => (
+          <details key={item.q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <PixelEdge className="ax-edge--cobalt" />
+  </section>
+);
+
+const Download = () => (
+  <section className="ax-get" id="download">
+    <PixelField alignTo=".ax-get__mark" className="ax-hero__field" />
+    <div className="ax-shell">
+      <div className="ax-get__top">
+        <div>
+          <h2>Ready when you are.</h2>
+          <div className="ax-actions">
+            <DownloadButton product="anvira" label={`Download Anvira ${latest.version}`} className="ax-btn ax-btn--white" />
+            <a href={latest.url} target="_blank" rel="noopener noreferrer" className="ax-btn ax-btn--line">
+              View on GitHub <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
-          <p className="av-hero__note">
-            Free · Windows 10 &amp; 11{latest.installer ? ` · ${formatSize(latest.installer.size)}` : ''} · per-user, no admin
-            rights · runs fully offline
+        </div>
+        <AnviraMark onCobalt className="ax-get__mark" />
+      </div>
+      <ol className="ax-steps">
+        <li>
+          <h3>Install it</h3>
+          <p>
+            Windows will warn you, because the installer isn’t code-signed yet. Choose <b>More info</b>, then{' '}
+            <b>Run anyway</b>. It needs no admin rights.
           </p>
-        </motion.div>
-      </div>
-
-      <motion.div
-        className="av-frame-stage"
-        initial={{ opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="av-frame av-frame--drift">
-          <AutoFilm
-            src={anviraFilm}
-            poster={anviraFilmPoster}
-            preload="metadata"
-            // Version-free cut of the launch film: opens on the forest “Small models.”
-            // opener (echoing the headline), tours Chat→Agent, reviewable diffs, the
-            // model layer and Runtime, and ends on the “Every change reviewable”
-            // dusk card before the v1.0.1 download card.
-            label="Anvira film: Chat and Agent inside a project plan, write and verify work, every change lands as a reviewable diff, models and Anvira Runtime stay local, in motion"
-          />
-          <span className="av-stage__chip av-stage__chip--tr" aria-hidden="true">
-            <Cpu className="h-3.5 w-3.5" /> GPU-accelerated · llama.cpp
-          </span>
-          <span className="av-stage__chip av-stage__chip--bl" aria-hidden="true">
-            <GitBranch className="h-3.5 w-3.5" /> every change, a real diff
-          </span>
-        </div>
-      </motion.div>
-    </div>
-  </section>
-);
-
-const ProofStrip = () => (
-  <div className="av-shell">
-    <Reveal className="av-strip">
-      {[
-        'Local GGUF models via llama.cpp',
-        'GPU-accelerated inference',
-        'Bring your own cloud provider',
-        'Chat and Agent in one composer',
-        'Per-file undo on every run',
-      ].map((item) => (
-        <span className="av-strip__pill" key={item}>
-          <span className="dot" /> {item}
-        </span>
-      ))}
-    </Reveal>
-  </div>
-);
-
-const FeatureGrid = () => (
-  <section className="av-section av-section--tight" id="features">
-    <div className="av-shell">
-      <SectionHead eyebrow="Everything, in one workspace" title="Built for the loop you're already in." center>
-        Ask a question, hand off a task, review what changed. Anvira is designed around that loop —
-        not a chat window bolted onto a file tree.
-      </SectionHead>
-      <div className="av-grid">
-        {features.map((f, i) => (
-          <FeatureCard icon={f.icon} title={f.title} key={f.title} delay={(i % 3) * 0.06} wide={i === features.length - 1}>
-            {f.body}
-          </FeatureCard>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-const TestedSection = () => (
-  <section className="av-section av-section--tight" id="tested">
-    <div className="av-shell">
-      <SectionHead
-        eyebrow="Tested with real models"
-        title="Small models, honestly rated — not oversold."
-        center
-      >
-        We run every release against a fixed set of agent workflow checks — grounded Notes answers,
-        Study sharing, real file edits — on real local models, not mocked responses.
-      </SectionHead>
-      <div className="av-stats">
-        <Reveal className="av-stat">
-          <div className="av-stat__number">21/21</div>
-          <div className="av-stat__label">Workflow checks passed</div>
-          <p className="av-stat__note">A 7B model completes every check in our current agent test suite.</p>
-        </Reveal>
-        <Reveal className="av-stat" delay={0.06}>
-          <div className="av-stat__number">3B</div>
-          <div className="av-stat__label">Capable, not yet reliable everywhere</div>
-          <p className="av-stat__note">Handles real work, but not consistently across every workflow yet.</p>
-        </Reveal>
-        <Reveal className="av-stat" delay={0.12}>
-          <div className="av-stat__number">1.5B</div>
-          <div className="av-stat__label">Best for grounded Notes & Study</div>
-          <p className="av-stat__note">Small enough to run anywhere, tuned for the tasks it's actually good at.</p>
-        </Reveal>
-      </div>
-    </div>
-  </section>
-);
-
-const RuntimeSection = () => (
-  <section className="av-section" id="runtime">
-    <div className="av-shell">
-      <SectionHead eyebrow="Anvira Runtime" title="One local foundation, not another isolated AI app.">
-        Anvira doesn&apos;t embed its own AI stack in isolation. It connects to Anvira Runtime — a
-        per-user background service that manages models, memory, permissions and agent execution,
-        so the same foundation can serve more than one application. Runtime {runtime.version}, the
-        current release, serves several requests at once, so chat never waits behind a long agent run.
-      </SectionHead>
-      <div className="av-grid">
-        <FeatureCard icon={<Terminal />} title="A local API, CLI and SDKs">
-          A local authenticated API with a CLI and terminal dashboard, plus Python and TypeScript
-          SDKs for building on the same runtime.
-        </FeatureCard>
-        <FeatureCard icon={<CheckCircle2 />} title="Orchestration built for small models" delay={0.06}>
-          ORCHA, the agent execution layer underneath, recovers malformed tool calls, detects
-          unfinished work and verifies changes — so the surrounding system compensates for what a
-          smaller model misses.
-        </FeatureCard>
-        <FeatureCard icon={<ShieldCheck />} title="Memory, permissioned by default" delay={0.12}>
-          Nomi, the memory layer, keeps memory private to each application unless you grant
-          access — nothing is shared by default.
-        </FeatureCard>
-      </div>
-    </div>
-  </section>
-);
-
-const AgentSection = () => (
-  <section className="av-section" id="agent">
-    <div className="av-shell">
-      <ShowcaseRow
-        eyebrow="Chat & Agent"
-        title="Don't just ask. Let it finish the job."
-        description={
-          'Switch to Agent and Anvira reads the project folder, works through the task step by step, ' +
-          'and reports back with exactly what changed — no black box in between.'
-        }
-        points={[
-          'Live step log: reads files, writes files, verifies it runs',
-          'Model picker per project — qwen2.5-coder and others, swappable',
-          'A finished run always ends with a plain-language summary',
-        ]}
-        image={shotConversation}
-        alt="Anvira agent building a Snake game, with a live step-by-step log and a finished summary"
-      />
-    </div>
-  </section>
-);
-
-const ChangesSection = () => (
-  <section className="av-section" id="changes">
-    <div className="av-shell">
-      <ShowcaseRow
-        eyebrow="Changes"
-        title="Every edit, shown as a real diff."
-        description={
-          'The Changes panel opens next to the thread the moment Anvira touches your project — added ' +
-          'and removed lines, per file, with nothing hidden.'
-        }
-        points={[
-          'Per-file diffs with line-level additions and deletions',
-          'Undo a single file, or Undo all to roll back the whole run',
-          'Review before you trust it — not after',
-        ]}
-        image={shotChanges}
-        alt="Anvira Changes panel showing a line-level diff across three files, with Undo controls"
-        reverse
-      />
-    </div>
-  </section>
-);
-
-const ModelsSection = () => (
-  <section className="av-section" id="models">
-    <div className="av-shell">
-      <ShowcaseRow
-        eyebrow="The model layer"
-        title="Intelligence underneath. Invisible until you need it."
-        description={
-          'Anvira Runtime runs local GGUF models through llama.cpp, detects your GPU automatically, and ' +
-          'keeps your models on your disk. Swap models, or bring your own cloud provider — the workspace ' +
-          'above stays exactly the same.'
-        }
-        points={[
-          'Runtime and hardware shown plainly in Settings → Models',
-          'Hugging Face model library built in, with filters and fit badges',
-          'Runtime updates in place — your models and settings are kept',
-        ]}
-        image={shotModels}
-        alt="Anvira Settings screen showing the running Anvira Runtime, detected GPU, and installed models"
-      />
-    </div>
-  </section>
-);
-
-const ChangelogSection = () => (
-  <section className="av-section av-section--tight" id="changelog">
-    <div className="av-shell">
-      <SectionHead eyebrow={`Anvira ${latest.version} · ${formatReleaseDate(latest.date)}`} title="What's new in this release.">
-        The short version. Full notes for every version of Anvira, Anvira Notes and Anvira Runtime
-        are on the release notes page.
-      </SectionHead>
-      <Reveal className="av-changelog">
-        {(latest.notes ?? []).map((section, i) => (
-          <div className="av-changelog__col" key={section.title || i}>
-            <h3 className="av-changelog__title">{section.title || 'Highlights'}</h3>
-            <div className="av-notes" dangerouslySetInnerHTML={{ __html: section.html }} />
-          </div>
-        ))}
-      </Reveal>
-      <Reveal className="av-changelog__more">
-        <Link to={`/releases/anvira#${releaseAnchor('anvira', latest.version)}`} className="av-btn av-btn--ghost av-btn--sm">
-          All Anvira release notes <ArrowRight className="h-3.5 w-3.5" />
+        </li>
+        <li>
+          <h3>Choose a model</h3>
+          <p>Take one that’s marked as a good fit and let it download. After that you can go offline.</p>
+        </li>
+        <li>
+          <h3>Give it a job</h3>
+          <p>Start small, like “add a dark mode”. If you don’t like what comes back, undo it.</p>
+        </li>
+      </ol>
+      <InstallerFacts product="anvira" requires={REQUIRES} className="ax-installer" />
+      <p className="ax-get__notes">
+        <Link to={`/releases/anvira#${releaseAnchor('anvira', latest.version)}`}>
+          What’s new in {latest.version} <ArrowRight aria-hidden="true" />
         </Link>
-      </Reveal>
-    </div>
-  </section>
-);
-
-const DownloadSection = () => (
-  <section className="av-section av-section--tight" id="download">
-    <div className="av-shell">
-      <Reveal className="av-download">
-        <div className="av-download__head">
-          <img src={iconAnvira} alt="" width={56} height={56} />
-          <div>
-            <h2>Download Anvira {latest.version}</h2>
-            <p>Free for Windows. One installer with Anvira Runtime included, so the first launch works offline.</p>
-          </div>
-        </div>
-        <InstallerFacts product="anvira" requires={REQUIRES} className="av-facts" />
-        <div className="av-actions">
-          <DownloadButton product="anvira" label={`Download Anvira ${latest.version}`} />
-          <a href={latest.url} target="_blank" rel="noopener noreferrer" className="av-btn av-btn--ghost">
-            View on GitHub <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
-        <p className="av-download__fine">
-          Windows may show a SmartScreen notice because the installer is not code-signed yet: choose
-          More info → Run anyway. After that, updates arrive inside the app.
-        </p>
-      </Reveal>
-    </div>
-  </section>
-);
-
-const FaqSection = () => (
-  <section className="av-section av-section--tight" id="faq">
-    <div className="av-shell">
-      <SectionHead eyebrow="FAQ" title="Questions people actually ask." center>
-        Short answers, no sales pitch.
-      </SectionHead>
-      <Faq items={faqs} />
-    </div>
-  </section>
-);
-
-const CrossLinkSection = () => (
-  <section className="av-section av-section--tight">
-    <div className="av-shell">
-      <Reveal className="av-crosslink">
-        <div className="av-crosslink__body">
-          <img src={iconAnviraNotes} alt="" className="av-crosslink__icon" />
-          <div>
-            <h4>Also from LocalHouseLLM: Anvira Notes</h4>
-            <p>Notes and Study in one app, powered by the same local Anvira Runtime.</p>
-          </div>
-        </div>
-        <Link to="/anvira-notes" className="av-btn av-btn--ghost av-btn--sm">
-          Explore Anvira Notes <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </Reveal>
-    </div>
-  </section>
-);
-
-const AnviraFinal = () => (
-  <section className="av-final">
-    <div className="av-shell">
-      <Reveal>
-        <span className="av-eyebrow" style={{ marginBottom: 24 }}>
-          <Sparkles className="h-3.5 w-3.5" /> Free, local-first, yours
-        </span>
-        <h2>
-          Meet <span className="av-accent-text">Anvira.</span>
-        </h2>
-        <p>One composer. Chat or Agent. Every change reviewable, every model local.</p>
-        <div className="av-actions">
-          <DownloadButton product="anvira" label="Download Anvira" />
-          <a href="#top" className="av-btn av-btn--ghost">
-            <Bot className="h-4 w-4" /> Back to top
-          </a>
-        </div>
-        <Link to="/" className="av-final__back">
-          ← Back to LocalHouseLLM
-        </Link>
-      </Reveal>
+      </p>
     </div>
   </section>
 );
 
 const Anvira = () => {
   useLiveReleases();
+  const animated = useReveal('.ax');
   return (
-    <CleanLayout>
+    <CleanLayout className={`ax ${animated ? 'ax-anim' : ''}`}>
       <SEO
         title="Anvira — Free Local AI Coding Agent & Chat App for Windows"
-        description="Anvira is a free, local-first AI chat app and coding agent for Windows. It runs GGUF models on your own GPU via llama.cpp; every change is a diff you can undo."
+        description="Put your PC to work. Anvira is a free AI coding agent and chat app for Windows that runs on your own computer, works offline, and lets you undo every change."
         ogImage="/og/anvira.png"
         ogImageAlt="Anvira — a free local AI chat and coding agent for Windows"
         ogImageWidth={1200}
@@ -500,7 +395,7 @@ const Anvira = () => {
                 fileSize: formatSize(latest.installer.size),
               }),
               installUrl: 'https://localhousellm.com/anvira#download',
-              screenshot: [shotHome, shotConversation, shotChanges, shotModels].map((src) =>
+              screenshot: [shotHome, shotConversation, shotChanges].map((src) =>
                 src.startsWith('http') ? src : `https://localhousellm.com${src}`,
               ),
               image: 'https://localhousellm.com/og/anvira.png',
@@ -527,7 +422,7 @@ const Anvira = () => {
             {
               '@type': 'FAQPage',
               '@id': 'https://localhousellm.com/anvira#faq',
-              mainEntity: faqs.map((f) => ({
+              mainEntity: FAQS.map((f) => ({
                 '@type': 'Question',
                 name: f.q,
                 acceptedAnswer: { '@type': 'Answer', text: f.a },
@@ -544,25 +439,13 @@ const Anvira = () => {
         }}
       />
 
-      <div className="av av--blue">
-        <MotionConfig reducedMotion="user">
-          <div className="av-glow" aria-hidden="true" />
-          <div className="av-noise" aria-hidden="true" />
-          <AnviraHero />
-          <ProofStrip />
-          <FeatureGrid />
-          <TestedSection />
-          <AgentSection />
-          <ChangesSection />
-          <ModelsSection />
-          <RuntimeSection />
-          <ChangelogSection />
-          <DownloadSection />
-          <FaqSection />
-          <CrossLinkSection />
-          <AnviraFinal />
-        </MotionConfig>
-      </div>
+      <Hero />
+      <Modes />
+      <Models />
+      <Offline />
+      <Runtime />
+      <Questions />
+      <Download />
     </CleanLayout>
   );
 };

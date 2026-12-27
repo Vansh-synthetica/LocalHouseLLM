@@ -56,7 +56,7 @@ const Stack = () => {
       <Breadcrumbs items={[{ name: 'Stack', to: '/stack' }]} />
 
       <section className="pt-10 pb-20 md:pb-28">
-        <div className="max-container max-w-4xl">
+        <div className="max-container page-column">
           <Reveal>
             <p className="technical-label">Architecture</p>
             <h1 className="mt-4 font-display font-extrabold tracking-tight text-4xl md:text-6xl leading-[1.05] mb-8">
@@ -114,7 +114,7 @@ const Stack = () => {
       </section>
 
       <section className="border-t border-border py-16 md:py-24">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <SectionIntro kicker="How it fits together" title="A living system, not a flowchart." />
 
           <div className="mt-10 space-y-5 text-muted-foreground leading-relaxed">
@@ -159,7 +159,7 @@ const Stack = () => {
 
       {/* ---------- AICL ---------- */}
       <section id="aicl" className="border-t border-border py-20 md:py-28 scroll-mt-20">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <Reveal>
             <p className="technical-label">Communication layer</p>
             <h2 className="mt-4 font-display font-extrabold tracking-tight text-3xl md:text-5xl leading-[1.05] mb-6">
@@ -243,7 +243,7 @@ assert decode(wire).symbols[0].value == "hello"`}</div>
 
       {/* ---------- ORCHA ---------- */}
       <section id="orcha" className="border-t border-border py-20 md:py-28 scroll-mt-20">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <Reveal>
             <p className="technical-label">Orchestration layer</p>
             <h2 className="mt-4 font-display font-extrabold tracking-tight text-3xl md:text-5xl leading-[1.05] mb-6">
@@ -303,7 +303,7 @@ result = await runner.run("find every TODO in this repo")`}</div>
 
       {/* ---------- Memory ---------- */}
       <section id="memory" className="border-t border-border py-20 md:py-28 scroll-mt-20">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <Reveal>
             <p className="technical-label">Context layer</p>
             <h2 className="mt-4 font-display font-extrabold tracking-tight text-3xl md:text-5xl leading-[1.05] mb-6">
@@ -341,7 +341,7 @@ result = await runner.run("find every TODO in this repo")`}</div>
 
       {/* ---------- Safety ---------- */}
       <section id="safety" className="border-t border-border py-20 md:py-28 scroll-mt-20">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <Reveal>
             <p className="technical-label">Verification layer</p>
             <h2 className="mt-4 font-display font-extrabold tracking-tight text-3xl md:text-5xl leading-[1.05] mb-6">
@@ -381,7 +381,7 @@ result = await runner.run("find every TODO in this repo")`}</div>
 
       {/* ---------- Tools ---------- */}
       <section id="tools" className="border-t border-border py-20 md:py-28 scroll-mt-20">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <Reveal>
             <p className="technical-label">Actions layer</p>
             <h2 className="mt-4 font-display font-extrabold tracking-tight text-3xl md:text-5xl leading-[1.05] mb-6">
@@ -417,7 +417,7 @@ result = await runner.run("find every TODO in this repo")`}</div>
 
       {/* ---------- Modules ---------- */}
       <section id="modules" className="border-t border-border py-20 md:py-28 scroll-mt-20">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <Reveal>
             <p className="technical-label">Experts layer</p>
             <h2 className="mt-4 font-display font-extrabold tracking-tight text-3xl md:text-5xl leading-[1.05] mb-6">
@@ -460,7 +460,7 @@ result = await runner.run("find every TODO in this repo")`}</div>
       </section>
 
       <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <Reveal>
             <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-5">
               Build on the stack.

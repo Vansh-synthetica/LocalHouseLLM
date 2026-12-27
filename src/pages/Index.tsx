@@ -4,115 +4,162 @@ import { ArrowRight } from 'lucide-react';
 
 import CleanLayout from '@/components/CleanLayout';
 import SEO from '@/components/SEO';
-import { NodeField, LocalMachine } from '@/components/home/HomeVisuals';
-import { ParallaxImage, ScrollWords, StackFlow } from '@/components/home/HomeMotion';
-import { CountUp } from '@/components/anvira/AvMotion';
-import { archive, getEntry } from '@/data/archive';
-import { WorkspaceVisual } from '@/components/anvira/AnviraVisuals';
+import { ScrollWords, StackFlow } from '@/components/home/HomeMotion';
 import { DownloadButton } from '@/components/anvira/AvKit';
+import NorthStarMark from '@/components/northstar/NorthStarMark';
+import SignalField from '@/components/northstar/SignalField';
+import { archive, getEntry } from '@/data/archive';
+import { formatNorthStarDate, northStarStages, northStarUpdates } from '@/data/northStar';
 import {
   type ProductId,
   formatReleaseDate,
   formatSize,
+  isoDay,
   latestRelease,
   recentHighlights,
   releaseProducts,
 } from '@/data/releases';
 import { useLiveReleases } from '@/data/liveReleases';
-import forestImage from '@/assets/video-poster.jpg';
-import iconAnvira from '@/assets/anvira/icon-anvira.png';
-import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.png';
-import '@/pages/anvira.css';
+import iconAnvira from '@/assets/anvira/icon-anvira.svg';
+import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.webp';
+import notesEditor from '@/assets/home/notes-editor.webp';
+import notesStudy from '@/assets/home/notes-study.webp';
+import anviraChanges from '@/assets/home/anvira-changes.webp';
+import phoneStudy from '@/assets/anvira-notes/mobile/phone-study.jpg';
+import phoneFlashcard from '@/assets/anvira-notes/mobile/phone-flashcard.jpg';
+import '@/assets/fonts/north-star/archivo.css';
 import './home.css';
+
+const DISCORD = 'https://discord.com/invite/bEVhPqTGCj';
 
 const revealUp = {
   hidden: { opacity: 0, y: 26 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const revealStage = {
-  hidden: { opacity: 0, scale: 0.98 },
-  visible: { opacity: 1, scale: 1, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
-};
-
-const Reveal = ({
-  children,
-  className,
-  variants = revealUp,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  variants?: typeof revealUp | typeof revealStage;
-}) => (
+const Reveal = ({ children, className }: { children: React.ReactNode; className?: string }) => (
   <motion.div
     className={className}
     initial="hidden"
     whileInView="visible"
-    viewport={{ once: true, margin: '-80px' }}
-    variants={variants}
+    viewport={{ once: true, margin: '-60px' }}
+    variants={revealUp}
   >
     {children}
   </motion.div>
 );
 
-// Hand-written card copy for specific versions. When a newer version ships
-// before this is updated, the card falls back to that release's own highlights.
-const CARD_COPY: Record<string, string> = {
-  'anvira-notes@1.2.11':
-    'One look across the whole app, more private Messages, and your profile on the web — on top of study groups, graded mock exams and GPU acceleration.',
-  'anvira@1.0.1':
-    'The local agent workspace now updates itself and its runtime from one button, adds an optional account, and explains engine errors in plain language.',
-  'anvira-runtime@1.0.2':
-    'The local AI engine under both apps now serves several requests at once, so chat and Ask AI never wait behind an exam or lesson being written.',
-  'anvira-notes-android@1.1.0':
-    'The first release of the touch app: everything from the PC app on your phone — notebooks, flashcards with spaced review, the four labs, messages and an on-device AI that runs offline.',
+/** Entrance order in the hero (see .lh-rise in home.css). */
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
+
+/* ------------------------------------------------------------------ */
+/* Everything we're working on. Add a row here when something new      */
+/* starts; the "What's new" list below fills itself.                   */
+/* ------------------------------------------------------------------ */
+
+const WORK: { group: string; rows: { name: string; body: string; status: string; to: string }[] }[] = [
+  {
+    group: 'Apps',
+    rows: [
+      {
+        name: 'Anvira Notes',
+        body: 'Take notes, then turn them into flashcards, quizzes and graded mock exams.',
+        status: 'Windows, iPhone, iPad, Android',
+        to: '/anvira-notes',
+      },
+      {
+        name: 'Anvira',
+        body: 'Chat with AI, or point it at a project and let it plan, write and check the code.',
+        status: 'Windows',
+        to: '/anvira',
+      },
+    ],
+  },
+  {
+    group: 'Infrastructure',
+    rows: [
+      {
+        name: 'Anvira Runtime',
+        body: 'The engine under both Windows apps. It runs AI models on your own graphics card or processor.',
+        status: 'Included with the apps',
+        to: '/anvira#runtime',
+      },
+      {
+        name: 'The stack',
+        body: 'The parts around the model: ORCHA plans the work, Nomi remembers, AICL carries the messages.',
+        status: 'For developers',
+        to: '/stack',
+      },
+    ],
+  },
+  {
+    group: 'Research',
+    rows: [
+      {
+        name: 'The North Star Project',
+        body: 'Our long-term mission: find out how much more intelligence AI models can give us.',
+        status: 'Underway',
+        to: '/north-star',
+      },
+      {
+        name: 'Papers and reports',
+        body: 'What we’ve learned about running AI locally and building it from separate parts.',
+        status: `${archive.length} free to read`,
+        to: '/archive',
+      },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* What's new: the current release of every app, straight from the     */
+/* release feed, plus the newest North Star update.                    */
+/* ------------------------------------------------------------------ */
+
+// Hand-written copy for specific versions and North Star updates. When something
+// newer is out before this is updated, the row falls back to its own text.
+const NEWS_COPY: Record<string, string> = {
+  'north-star@going-public':
+    'Our long-term research has its own home, where progress, results and failed experiments are all posted.',
+  'anvira-notes@1.2.55':
+    'Clearer menus and dialogs, on top of one look for the whole app and a new lecture recorder.',
+  'anvira@1.0.1': 'Anvira and its runtime now update from one button, and an account is optional.',
+  'anvira-runtime@1.0.4': 'Loading a model can no longer freeze your PC.',
+  'anvira-notes-android@1.2.9': 'A new app icon, after clearer recordings in noisy rooms and smoother motion.',
+  'anvira-notes-ios@1.2.9': 'Pochi Club is redesigned, and Pochi now lives on the Study screen too.',
 };
 
-const CARD_LINKS: Record<ProductId, { to: string; cta: string; category: string }> = {
-  'anvira-notes': { to: '/anvira-notes', cta: 'Explore Anvira Notes', category: 'Product release' },
-  'anvira-notes-android': { to: '/anvira-notes/mobile#android', cta: 'Meet the Android app', category: 'Product release' },
-  'anvira-notes-ios': { to: '/anvira-notes/mobile', cta: 'Meet the iPhone & iPad app', category: 'Product release' },
-  anvira: { to: '/anvira', cta: 'Explore Anvira', category: 'Product release' },
-  'anvira-runtime': { to: '/anvira#runtime', cta: 'How the runtime works', category: 'Infrastructure' },
+const getNews = () => {
+  const [update] = northStarUpdates;
+  return [
+    {
+      key: 'north-star',
+      title: update.title,
+      body: NEWS_COPY[`north-star@${update.id}`] ?? update.body[0],
+      iso: update.date,
+      date: formatNorthStarDate(update.date),
+      to: `/north-star#${update.id}`,
+    },
+    ...releaseProducts.map((p) => {
+      const r = latestRelease(p.id);
+      const highlights = recentHighlights(p.id, 3).map((h) => `${h.text.replace(/\.$/, '')}.`);
+      return {
+        key: p.id as string,
+        title: `${p.name} ${r.version}`,
+        body: NEWS_COPY[`${p.id}@${r.version}`] ?? (highlights.join(' ') || r.summary || 'Read what changed.'),
+        iso: isoDay(r.date),
+        date: formatReleaseDate(r.date),
+        to: `/releases/${p.id}`,
+      };
+    }),
+  ].sort((a, b) => b.iso.localeCompare(a.iso));
 };
-
-const getLatestReleases = () =>
-  releaseProducts
-  .map((p) => {
-    const r = latestRelease(p.id);
-    return {
-      key: p.id,
-      name: p.name,
-      version: r.version,
-      title: `${p.name} ${r.version}`,
-      description:
-        CARD_COPY[`${p.id}@${r.version}`] ??
-        (recentHighlights(p.id, 3)
-          .map((h) => h.text)
-          .join(' · ') ||
-          r.summary ||
-          'Read what changed in this release') + '.',
-      iso: r.date,
-      date: formatReleaseDate(r.date),
-      ...CARD_LINKS[p.id],
-    };
-  })
-  .sort((a, b) => b.iso.localeCompare(a.iso));
 
 const allReleases = releaseProducts.flatMap((p) => p.releases.map((r) => r.date)).sort();
-const releaseCount = allReleases.length;
 const releaseDays = Math.max(
   1,
   Math.round((Date.parse(allReleases[allReleases.length - 1]) - Date.parse(allReleases[0])) / 86_400_000),
 );
-
-const getAnnounce = () => {
-  const notesLatest = latestRelease('anvira-notes');
-  const [notesNewest] = recentHighlights('anvira-notes', 1);
-  return notesNewest?.text === 'Messages'
-    ? { text: `Anvira Notes ${notesLatest.version}: study groups, mock exams and grades`, to: '/anvira-notes#messages' }
-    : { text: `Anvira Notes ${notesLatest.version}: ${notesNewest?.text ?? 'what’s new'}`, to: '/releases/anvira-notes' };
-};
 
 const researchHighlights = [
   'localhousellm-master-report',
@@ -123,335 +170,344 @@ const researchHighlights = [
   .map((slug) => getEntry(slug))
   .filter((e): e is NonNullable<typeof e> => Boolean(e));
 
-const facts: { value: number; suffix?: string; label: string }[] = [
-  { value: 21, suffix: '/21', label: 'agent workflow checks passed by a 7B model in our own testing' },
-  { value: archive.length, label: 'research papers and technical reports, free to read' },
-  { value: releaseCount, label: `releases shipped in ${releaseDays} days, each with public notes` },
-  { value: 0, label: 'notes or prompts sent to a cloud AI by default — models run on your PC' },
-];
-
-const SectionIntro = ({
-  eyebrow,
-  title,
-  children,
-}: {
-  eyebrow: string;
-  title: React.ReactNode;
-  children?: React.ReactNode;
-}) => (
-  <Reveal className="lh-section__intro">
-    <p className="lh-eyebrow">{eyebrow}</p>
-    <h2>{title}</h2>
-    {children}
-  </Reveal>
-);
-
-/** The current version of every app, straight from the release feed (refreshed in the browser too). */
-const ShippingRail = () => (
-  <div className="lh-shipping" aria-label="Current releases">
-    <span className="lh-shipping__label">
-      <i aria-hidden="true" /> Shipping now
-    </span>
-    <ul>
-      {getLatestReleases().map((item) => (
-        <li key={item.key}>
-          <Link to={`/releases/${item.key}`}>
-            <b>{item.name}</b>
-            <span>v{item.version}</span>
-            <time dateTime={item.iso}>{item.date}</time>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+/* ------------------------------------------------------------------ */
 
 const Hero = () => {
-  const ANNOUNCE = getAnnounce();
+  const [newest] = getNews();
   return (
-  <section className="lh-hero">
-    <div className="lh-shell">
-      <Link to={ANNOUNCE.to} className="lh-announce lh-rise" style={{ ['--d' as string]: '0ms' }}>
-        <span className="lh-announce__tag">New</span>
-        <span className="lh-announce__text">{ANNOUNCE.text}</span>
-        <ArrowRight className="h-3.5 w-3.5" />
-      </Link>
-      <div className="lh-hero__top">
-        <h1 className="lh-hero__title">
-          <span className="lh-rise" style={{ ['--d' as string]: '0ms' }}>
-            Modular <span className="lh-draw" style={{ ['--d' as string]: '700ms' }}>research</span> and
-          </span>{' '}
-          <span className="lh-rise" style={{ ['--d' as string]: '90ms' }}>
-            <span className="lh-draw" style={{ ['--d' as string]: '850ms' }}>infrastructure</span> for
-          </span>{' '}
-          <span className="lh-rise" style={{ ['--d' as string]: '180ms' }}>
-            intelligence that belongs to you.
-          </span>
-        </h1>
-        <div className="lh-hero__aside lh-rise" style={{ ['--d' as string]: '260ms' }}>
-          <p>
-            AI will reshape how we work and live. LocalHouseLLM is building open systems that keep
-            intelligence modular, persistent, and on hardware you control — not locked in someone
-            else&apos;s cloud.
-          </p>
-          <div className="lh-actions lh-actions--compact">
-            <a href="#anvira" className="lh-button lh-button--primary">
-              Get the free apps <ArrowRight className="h-3.5 w-3.5" />
-            </a>
-            <Link to="/stack" className="lh-button lh-button--ghost">
-              Explore the stack
-            </Link>
+    <section className="lh-hero">
+      <div className="lh-shell">
+        <Link to={newest.to} className="lh-announce lh-rise">
+          <span className="lh-announce__tag">New</span>{' '}
+          <span className="lh-announce__text">{newest.title}</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+        <div className="lh-hero__top">
+          <h1>
+            <span className="lh-rise">We build AI that runs on</span>{' '}
+            <span className="lh-rise" style={delay(90)}>
+              <span className="lh-draw" style={delay(700)}>
+                your own devices
+              </span>
+              , and
+            </span>{' '}
+            <span className="lh-rise" style={delay(180)}>
+              <span className="lh-draw" style={delay(850)}>
+                belongs
+              </span>{' '}
+              to you.
+            </span>
+          </h1>
+          <div className="lh-hero__aside lh-rise" style={delay(260)}>
+            <p>
+              LocalHouseLLM makes free apps for studying and coding, the engine that runs them on your own hardware,
+              and open research into getting more intelligence out of AI models.
+            </p>
+            <div className="lh-actions">
+              <a href="#apps" className="lh-button lh-button--primary">
+                Get the free apps
+              </a>
+              <a href="#work" className="lh-button lh-button--ghost">
+                See everything we do
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="lh-hero__visual lh-rise" style={{ ['--d' as string]: '360ms' }}>
-        <div className="lh-hero__visual-inner">
-          <NodeField />
-          <div className="lh-instrument" aria-hidden="true">
-            <span>Local inference graph</span>
-            <span>127.0.0.1 · on-device</span>
+        <div className="lh-stage lh-rise" style={delay(360)}>
+          <SignalField tone="day" className="lh-stage__field" />
+          <div className="lh-stage__item lh-stage__item--notes">
+            <img
+              src={notesEditor}
+              width={1400}
+              height={790}
+              alt="Anvira Notes on Windows, with a biology page about cell respiration open"
+            />
+          </div>
+          <div className="lh-stage__item lh-stage__item--anvira">
+            <img
+              src={anviraChanges}
+              width={1400}
+              height={768}
+              alt="Anvira after building a Snake game, with each changed file listed and an Undo button beside it"
+            />
+          </div>
+          <div className="lh-stage__item lh-stage__item--phone">
+            <img
+              src={phoneStudy}
+              width={786}
+              height={1586}
+              alt="Anvira Notes on a phone, showing nine flashcards due today"
+            />
           </div>
         </div>
-        <ShippingRail />
       </div>
-    </div>
-  </section>
+    </section>
   );
 };
 
-const SpotlightBand = () => (
-  <section className="lh-spotlight" aria-labelledby="spotlight-heading">
-    <div className="lh-spotlight__frame">
-      <ParallaxImage src={forestImage} className="lh-parallax" />
-      <div className="lh-shell lh-spotlight__content">
-        <Reveal>
-          <p className="lh-spotlight__label">Anvira</p>
-          <h2 id="spotlight-heading">
-            Local-first workspace for chat, agents, and knowledge — on your machine.
-          </h2>
-          <Link to="/anvira" className="lh-button lh-button--on-dark">
-            Read more <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </Reveal>
+const WorkSection = () => (
+  <section className="lh-section lh-section--first" id="work">
+    <div className="lh-shell">
+      <Reveal className="lh-intro">
+        <h2>Everything we’re working on</h2>
+        <p>Two free apps, the technology underneath them, and research to make AI on ordinary hardware better.</p>
+      </Reveal>
+      <div className="lh-work">
+        {WORK.map((g) => (
+          <Reveal key={g.group} className="lh-work__group">
+            <h3>{g.group}</h3>
+            <ul>
+              {g.rows.map((row) => (
+                <li key={row.name}>
+                  <Link to={row.to}>
+                    <span className="lh-work__name">
+                      {row.to === '/north-star' && <NorthStarMark variant="star" />}
+                      {row.name}
+                      <span className="sr-only">: </span>
+                    </span>
+                    <span className="lh-work__body">{row.body} </span>
+                    <span className="lh-work__status">{row.status}</span>
+                    <ArrowRight className="lh-work__arrow" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
       </div>
     </div>
   </section>
 );
 
-const LatestReleases = () => (
-  <section className="lh-section lh-section--flush" id="updates">
-    <div className="lh-shell">
-      <Reveal>
-        <h2 className="lh-section-title">Latest releases</h2>
-      </Reveal>
-      <ul className="lh-release-grid">
-        {getLatestReleases().map((item) => (
-          <li key={item.key}>
-            <Reveal className="lh-release-card">
-              <Link to={item.to} className="lh-release-card__link">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <div className="lh-release-card__meta">
-                  <span className="lh-meta-label">Date</span>
-                  <time dateTime={item.iso}>{item.date}</time>
-                  <span className="lh-meta-label">Category</span>
-                  <span>{item.category}</span>
-                </div>
-                <span className="lh-release-card__cta">
-                  {item.cta} <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-      <Reveal>
-        <Link to="/releases" className="lh-text-link">
-          All release notes <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </Reveal>
-    </div>
-  </section>
-);
-
-const FactsBand = () => (
-  <section className="lh-facts" aria-label="LocalHouseLLM in numbers">
-    <div className="lh-shell">
-      <ul className="lh-facts__grid">
-        {facts.map((f, i) => (
-          <li key={f.label}>
-            <Reveal className="lh-fact">
-              <strong style={{ transitionDelay: `${i * 60}ms` }}>
-                <CountUp to={f.value} suffix={f.suffix} />
-              </strong>
-              <span>{f.label}</span>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-);
-
-const MissionBand = () => (
-  <section className="lh-mission">
-    <div className="lh-shell">
-      <Reveal>
-        <ScrollWords
-          className="lh-mission__title"
-          text="At LocalHouseLLM, we build AI infrastructure to serve people who want to own their intelligence."
-        />
-        <Link to="/about" className="lh-text-link">
-          Learn more about our mission <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </Reveal>
-    </div>
-  </section>
-);
-
-const ThesisSection = () => (
-  <section className="lh-section lh-section--line" id="idea">
-    <div className="lh-shell">
-      <SectionIntro
-        eyebrow="The idea"
-        title={
-          <>
-            Intelligence shouldn&apos;t live inside a single <span className="lh-mark">model</span>.
-          </>
-        }
-      >
-        <p>
-          Models are only one part of an intelligent system. Ours separates the rest into layers —
-          here is what happens to a single request, step by step.
-        </p>
-      </SectionIntro>
-
-      <StackFlow />
-
-      <Reveal className="lh-chain-cta">
-        <Link to="/stack" className="lh-button lh-button--ghost">
-          See the full architecture <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </Reveal>
-    </div>
-  </section>
-);
-
-const ResearchGrid = () => (
-  <section className="lh-section lh-section--line">
-    <div className="lh-shell">
-      <Reveal>
-        <h2 className="lh-section-title">From the lab</h2>
-      </Reveal>
-      <ul className="lh-research-grid">
-        {researchHighlights.map((item) => (
-          <li key={item.slug}>
-            <Reveal>
-              <Link to={`/archive/${item.slug}`} className="lh-research-card">
-                <div className="lh-research-card__tags">
-                  <span>{item.category}</span>
-                  <span>{item.source}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <span className="lh-research-card__more">
-                  Read <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-      <Reveal>
-        <Link to="/archive" className="lh-text-link">
-          All research and reports <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </Reveal>
-    </div>
-  </section>
-);
-
-const APPS: { id: ProductId; name: string; to: string; icon: string; body: string }[] = [
+const APPS: { id: ProductId; name: string; to: string; description: string }[] = [
   {
     id: 'anvira-notes',
     name: 'Anvira Notes',
     to: '/anvira-notes',
-    icon: iconAnviraNotes,
-    body: 'Notion-style notes and a study coach in one app: flashcards, quizzes and graded mock exams made from your own notes, Google Docs and Notion sync, and study groups.',
+    description:
+      'Notes and a study coach in one free app: flashcards, quizzes and graded mock exams made from your own notes, with Google Docs and Notion sync and study groups.',
   },
   {
     id: 'anvira',
     name: 'Anvira',
     to: '/anvira',
-    icon: iconAnvira,
-    body: 'A local AI chat and coding agent: point it at a project folder and it plans, writes and verifies the work — every change a diff you can undo.',
+    description:
+      'A free local AI chat and coding agent: point it at a project folder and it plans, writes and verifies the work, with every change a diff you can undo.',
   },
 ];
 
-const AnviraSection = () => (
-  <section className="lh-section lh-section--line lh-anvira-teaser" id="anvira">
-    <div className="lh-shell">
-      <Reveal className="lh-anvira-teaser__intro">
-        <p className="lh-eyebrow">Our first products</p>
-        <h2>
-          Meet <span className="lh-mark">Anvira</span> and Anvira Notes.
-        </h2>
+const AppHead = ({ id, name, icon }: { id: ProductId; name: string; icon: string }) => {
+  const r = latestRelease(id);
+  return (
+    <div className="lh-app__head">
+      <img src={icon} alt="" width={48} height={48} />
+      <div>
+        <h3>{name}</h3>
         <p>
-          A local-first agent workspace and a notes-and-study app, both running on one shared
-          local runtime — on your machine, with models you choose.
+          Version {r.version} for Windows 10 and 11{r.installer ? `, ${formatSize(r.installer.size)}` : ''}
         </p>
+      </div>
+    </div>
+  );
+};
+
+const AppsSection = () => (
+  <section className="lh-section lh-section--line" id="apps">
+    <div className="lh-shell">
+      <Reveal className="lh-intro">
+        <h2>Two apps you can use today</h2>
+        <p>Both are free, and once set up, both work offline.</p>
       </Reveal>
-      <Reveal className="lh-anvira-preview" variants={revealStage}>
-        <WorkspaceVisual />
+
+      <Reveal>
+        <article className="lh-app" id="anvira-notes">
+          <div className="lh-app__copy">
+            <AppHead id="anvira-notes" name="Anvira Notes" icon={iconAnviraNotes} />
+            <p className="lh-app__lead">Write your notes once. Then let them teach you.</p>
+            <p className="lh-app__body">
+              Your own pages, slides and lecture recordings become flashcards, quizzes and mock exams with a real
+              grade. It syncs with Google Docs and Notion, and has study groups built in.
+            </p>
+            <div className="lh-actions">
+              <DownloadButton product="anvira-notes" label="Download for Windows" className="lh-button lh-button--primary" />
+              <Link to="/anvira-notes" className="lh-button lh-button--ghost">
+                Explore Anvira Notes
+              </Link>
+            </div>
+            <p className="lh-app__also">
+              Also on <Link to="/anvira-notes/mobile">iPhone and iPad</Link> and{' '}
+              <Link to="/anvira-notes/mobile#android">Android</Link>
+            </p>
+          </div>
+          <div className="lh-app__visual">
+            <img
+              className="lh-app__window"
+              src={notesStudy}
+              width={1400}
+              height={790}
+              loading="lazy"
+              alt="The Study screen in Anvira Notes, with a lesson path, daily goal and streak"
+            />
+            <img
+              className="lh-app__phone"
+              src={phoneFlashcard}
+              width={786}
+              height={1586}
+              loading="lazy"
+              alt="A flashcard on a phone asking where the Krebs cycle takes place"
+            />
+          </div>
+        </article>
       </Reveal>
-      <ul className="lh-apps">
-        {APPS.map((app) => {
-          const r = latestRelease(app.id);
-          return (
-            <li key={app.id}>
-              <Reveal className="lh-app">
-                <div className="lh-app__top">
-                  <img src={app.icon} alt="" width={52} height={52} />
-                  <div>
-                    <h3>
-                      <Link to={app.to}>{app.name}</Link>
-                    </h3>
-                    <p className="lh-app__meta">
-                      Version {r.version} · Windows 10 &amp; 11{r.installer ? ` · ${formatSize(r.installer.size)}` : ''}
-                    </p>
-                  </div>
-                </div>
-                <p className="lh-app__body">{app.body}</p>
-                <div className="lh-actions lh-actions--compact">
-                  <DownloadButton product={app.id} label="Download free" className="lh-button lh-button--primary" />
-                  <Link to={app.to} className="lh-button lh-button--ghost">
-                    Learn more
-                  </Link>
-                </div>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ul>
+
+      <Reveal>
+        <article className="lh-app lh-app--dark" id="anvira">
+          <div className="lh-app__copy">
+            <AppHead id="anvira" name="Anvira" icon={iconAnvira} />
+            <p className="lh-app__lead">An AI that does the work, and shows you every change.</p>
+            <p className="lh-app__body">
+              Ask it something, or give it a project folder. It reads the code, plans, writes and checks its work, and
+              you can undo any of it. In our own testing, a 7B model passed all 21 of our agent checks.
+            </p>
+            <div className="lh-actions">
+              <DownloadButton product="anvira" label="Download for Windows" className="lh-button lh-button--primary" />
+              <Link to="/anvira" className="lh-button lh-button--ghost">
+                Explore Anvira
+              </Link>
+            </div>
+          </div>
+          <div className="lh-app__visual">
+            <img
+              className="lh-app__window"
+              src={anviraChanges}
+              width={1400}
+              height={768}
+              loading="lazy"
+              alt="Anvira’s Changes panel, listing added and removed lines for each file"
+            />
+          </div>
+        </article>
+      </Reveal>
     </div>
   </section>
 );
 
-const LocalFirstSection = () => (
-  <section className="lh-section lh-section--line" id="local-first">
+const HowItWorks = () => (
+  <section className="lh-section lh-section--line" id="idea">
     <div className="lh-shell">
-      <SectionIntro
-        eyebrow="Local-first"
-        title={
-          <>
-            Intelligence should <span className="lh-mark">belong</span> to the people using it.
-          </>
-        }
-      >
-        <p>Local-first by default. Cloud when you choose it.</p>
-      </SectionIntro>
-      <Reveal className="lh-section__stage" variants={revealStage}>
-        <LocalMachine />
+      <Reveal className="lh-intro">
+        <h2>
+          What happens when you <span className="lh-mark">ask</span>
+        </h2>
+        <p>
+          A model is only one part of an intelligent system. We build the other parts too, and keep them separate, so
+          each one can be inspected, swapped or improved.
+        </p>
+      </Reveal>
+      <StackFlow />
+      <Link to="/stack" className="lh-text-link">
+        See the full stack <ArrowRight className="h-3.5 w-3.5" />
+      </Link>
+    </div>
+  </section>
+);
+
+const NorthStarPanel = () => {
+  const [update] = northStarUpdates;
+  const stage = northStarStages.find((s) => s.state === 'Current priority');
+  return (
+    <section className="lh-star" aria-labelledby="north-star-heading">
+      <Reveal className="lh-star__frame">
+        <SignalField className="lh-star__field" />
+        <div className="lh-star__content">
+          <p className="lh-star__lockup">
+            <NorthStarMark />
+            The North Star Project
+          </p>
+          <h2 id="north-star-heading">How much intelligence is still inside the models we have?</h2>
+          <p className="lh-star__body">
+            Most models are judged on one attempt. Our long-term research asks what the same model can do with more time
+            to reason, a memory, and a way to check itself.
+          </p>
+          <div className="lh-actions">
+            <Link to="/north-star" className="lh-star__button lh-star__button--solid">
+              See the project
+            </Link>
+            <Link to="/north-star#help" className="lh-star__button">
+              Help the mission
+            </Link>
+          </div>
+        </div>
+        <dl className="lh-star__status">
+          {stage && (
+            <div>
+              <dt>Working on now</dt>
+              <dd>{stage.name}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Latest update, {formatNorthStarDate(update.date)}</dt>
+            <dd>
+              <Link to={`/north-star#${update.id}`}>{update.title}</Link>
+            </dd>
+          </div>
+        </dl>
+      </Reveal>
+    </section>
+  );
+};
+
+const ResearchSection = () => (
+  <section className="lh-section">
+    <div className="lh-shell">
+      <Reveal className="lh-intro">
+        <h2>From the lab</h2>
+        <p>{archive.length} papers and technical reports, all free to read.</p>
+      </Reveal>
+      <Reveal>
+        <ul className="lh-research-grid">
+          {researchHighlights.map((item) => (
+            <li key={item.slug}>
+              <Link to={`/archive/${item.slug}`} className="lh-research-card">
+                <span className="lh-research-card__tag">{item.category}</span>
+                <h3>{item.title}</h3>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+      <Link to="/archive" className="lh-text-link">
+        All research and reports <ArrowRight className="h-3.5 w-3.5" />
+      </Link>
+    </div>
+  </section>
+);
+
+const NewsSection = () => (
+  <section className="lh-section lh-section--line" id="updates">
+    <div className="lh-shell lh-news">
+      <Reveal className="lh-intro">
+        <h2>What’s new</h2>
+        <p>
+          {allReleases.length} releases in {releaseDays} days, each with public notes.
+        </p>
+        <Link to="/releases" className="lh-text-link">
+          All release notes <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </Reveal>
+      <Reveal>
+        <ul className="lh-news__list">
+          {getNews().map((item) => (
+            <li key={item.key}>
+              <Link to={item.to}>
+                <time dateTime={item.iso}>{item.date}</time>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Reveal>
     </div>
   </section>
@@ -459,28 +515,30 @@ const LocalFirstSection = () => (
 
 const FinalSection = () => (
   <section className="lh-final">
+    <SignalField tone="day" className="lh-final__field" />
     <div className="lh-shell">
-      <Reveal variants={revealStage}>
-        <h2>
-          Intelligence, built to <span className="lh-mark">belong</span>.
-        </h2>
-        <p>Building infrastructure for modular, persistent, executable intelligence.</p>
-        <div className="lh-actions">
-          <Link to="/anvira" className="lh-button lh-button--primary">
-            Try Anvira <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-          <Link to="/docs" className="lh-button lh-button--ghost">
-            Developer docs
-          </Link>
-        </div>
-      </Reveal>
+      <ScrollWords
+        className="lh-final__title"
+        text="At LocalHouseLLM, we build AI infrastructure to serve people who want to own their intelligence."
+      />
+      <div className="lh-actions">
+        <a href="#apps" className="lh-button lh-button--primary">
+          Get the free apps
+        </a>
+        <a href={DISCORD} className="lh-button lh-button--ghost" target="_blank" rel="noopener noreferrer">
+          Join us on Discord
+        </a>
+        <Link to="/about" className="lh-button lh-button--ghost">
+          Read our mission
+        </Link>
+      </div>
     </div>
   </section>
 );
 
 const Index = () => {
   useLiveReleases();
-  const latestReleases = getLatestReleases();
+  const news = getNews();
   const homeSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -490,7 +548,7 @@ const Index = () => {
     isPartOf: { '@id': 'https://localhousellm.com/#website' },
     about: { '@id': 'https://localhousellm.com/#organization' },
     primaryImageOfPage: 'https://localhousellm.com/og/default.png',
-    dateModified: latestReleases[0]?.iso,
+    dateModified: news[0]?.iso,
     mainEntity: {
       '@type': 'ItemList',
       name: 'LocalHouseLLM apps',
@@ -504,7 +562,7 @@ const Index = () => {
             '@id': `https://localhousellm.com${app.to}#app`,
             name: app.name,
             url: `https://localhousellm.com${app.to}`,
-            description: app.body,
+            description: app.description,
             applicationCategory: app.id === 'anvira' ? 'DeveloperApplication' : 'EducationApplication',
             operatingSystem: 'Windows 10, Windows 11',
             softwareVersion: r.version,
@@ -519,23 +577,21 @@ const Index = () => {
     <CleanLayout>
       <SEO
         title="\ocalhousellm — Local-First AI Apps and Infrastructure"
-        description="LocalHouseLLM makes free, local-first AI apps for Windows — Anvira Notes and the Anvira coding agent — and the open AI infrastructure they run on."
-        keywords="LocalHouseLLM, Local House LLM, Anvira, Anvira Notes, Anvira Runtime, local AI, local-first AI, AI notes app, local AI coding agent, AI infrastructure, AICL, ORCHA, Nomi, modular AI"
-        modifiedTime={latestReleases[0]?.iso}
+        description="LocalHouseLLM makes free AI apps that run on your own devices: Anvira Notes for studying and Anvira for coding, plus the engine and open research behind them."
+        keywords="LocalHouseLLM, Local House LLM, Anvira, Anvira Notes, Anvira Runtime, North Star Project, local AI, local-first AI, AI notes app, local AI coding agent, AI infrastructure, AICL, ORCHA, Nomi, modular AI"
+        modifiedTime={news[0]?.iso}
         canonical="https://localhousellm.com/"
         schema={homeSchema}
       />
 
       <div className="lhllm-home">
         <Hero />
-        <SpotlightBand />
-        <FactsBand />
-        <LatestReleases />
-        <MissionBand />
-        <ThesisSection />
-        <ResearchGrid />
-        <AnviraSection />
-        <LocalFirstSection />
+        <WorkSection />
+        <AppsSection />
+        <HowItWorks />
+        <NorthStarPanel />
+        <ResearchSection />
+        <NewsSection />
         <FinalSection />
       </div>
     </CleanLayout>

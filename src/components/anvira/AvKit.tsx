@@ -1,7 +1,5 @@
-import { type MouseEvent, type ReactNode, useState } from 'react';
-import { motion } from 'framer-motion';
+import { type MouseEvent, useState } from 'react';
 import { Check, Copy, Download, Loader2 } from 'lucide-react';
-import { ParallaxStage, TiltCard } from './AvMotion';
 import { type ProductId, formatReleaseDate, formatSize, getProduct, latestRelease } from '@/data/releases';
 import { useLiveReleases } from '@/data/liveReleases';
 
@@ -40,11 +38,11 @@ const ASSET_RX: Partial<Record<ProductId, RegExp>> = {
 export const DownloadButton = ({
   product,
   label,
-  className = 'av-btn av-btn--primary',
+  className,
 }: {
   product: ProductId;
   label: string;
-  className?: string;
+  className: string;
 }) => {
   useLiveReleases();
   const [state, setState] = useState<'idle' | 'loading'>('idle');
@@ -163,146 +161,3 @@ export const InstallerFacts = ({
     </dl>
   );
 };
-
-const revealUp = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
-};
-
-export const Reveal = ({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) => (
-  <motion.div
-    className={className}
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true, margin: '0px 0px -64px 0px' }}
-    variants={{
-      hidden: revealUp.hidden,
-      visible: { ...revealUp.visible, transition: { ...revealUp.visible.transition, delay } },
-    }}
-  >
-    {children}
-  </motion.div>
-);
-
-export const Frame = ({
-  src,
-  alt,
-  className = '',
-  float = true,
-  drift = false,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  float?: boolean;
-  drift?: boolean;
-}) => (
-  <div className={`av-frame ${float ? 'av-frame--float' : ''} ${drift ? 'av-frame--drift' : ''} ${className}`}>
-    <img src={src} alt={alt} loading="lazy" />
-  </div>
-);
-
-export const SectionHead = ({
-  eyebrow,
-  title,
-  children,
-  center = false,
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  children?: ReactNode;
-  center?: boolean;
-}) => (
-  <Reveal className={`av-section-head ${center ? 'av-section-head--center' : ''}`}>
-    <span className="av-meta-label">{eyebrow}</span>
-    <h2>{title}</h2>
-    {children && <p>{children}</p>}
-  </Reveal>
-);
-
-export const ShowcaseRow = ({
-  eyebrow,
-  title,
-  description,
-  points,
-  image,
-  alt,
-  reverse = false,
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  description: string;
-  points: string[];
-  image: string;
-  alt: string;
-  reverse?: boolean;
-}) => (
-  <div className={`av-showcase ${reverse ? 'av-showcase--reverse' : ''}`}>
-    <Reveal className="av-showcase__text">
-      <span className="av-meta-label">{eyebrow}</span>
-      <h3>{title}</h3>
-      <p>{description}</p>
-      <ul className="av-showcase__list">
-        {points.map((point) => (
-          <li key={point}>
-            <Check />
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-    </Reveal>
-    <Reveal className="av-showcase__frame" delay={0.08}>
-      <Frame src={image} alt={alt} />
-    </Reveal>
-  </div>
-);
-
-export const Faq = ({ items }: { items: { q: string; a: string }[] }) => (
-  <div className="av-faq">
-    {items.map((item, i) => (
-      <Reveal key={item.q} delay={i * 0.04}>
-        <details className="av-faq-item">
-          <summary>{item.q}</summary>
-          <p>{item.a}</p>
-        </details>
-      </Reveal>
-    ))}
-  </div>
-);
-
-export const FeatureCard = ({
-  icon,
-  title,
-  children,
-  delay = 0,
-  wide = false,
-}: {
-  icon: ReactNode;
-  title: string;
-  children: ReactNode;
-  delay?: number;
-  wide?: boolean;
-}) => (
-  <Reveal className={`av-card ${wide ? 'av-card--wide' : ''}`} delay={delay}>
-    <span className="av-card__icon">{icon}</span>
-    {wide ? (
-      <div>
-        <h3>{title}</h3>
-        <p>{children}</p>
-      </div>
-    ) : (
-      <>
-        <h3>{title}</h3>
-        <p>{children}</p>
-      </>
-    )}
-  </Reveal>
-);

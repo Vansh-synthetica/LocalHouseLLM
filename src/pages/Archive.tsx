@@ -154,14 +154,14 @@ const Archive = () => {
       />
 
       {/* HERO */}
-      <section className="pt-10 md:pt-20 pb-14 md:pb-20">
-        <div className="max-container max-w-4xl">
-          <Breadcrumbs items={[{ name: 'Archive', to: '/archive' }]} />
+      <Breadcrumbs items={[{ name: 'Archive', to: '/archive' }]} />
+      <section className="pt-10 pb-14 md:pb-20">
+        <div className="max-container page-column">
           <motion.p
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-6 text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-5"
+            className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-5"
           >
             Research Library
           </motion.p>
@@ -316,7 +316,7 @@ const Archive = () => {
 
       {/* TIMELINE */}
       <section className="border-t border-border/40 py-14 md:py-20">
-        <div className="max-container max-w-4xl">
+        <div className="max-container page-column">
           <p className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-4">
             Programme
           </p>
@@ -369,7 +369,7 @@ const Archive = () => {
 
       {/* CODE */}
       <section className="border-t border-border/40 py-14 md:py-20">
-        <div className="max-container max-w-4xl">
+        <div className="max-container page-column">
           <p className="text-[11px] tracking-[0.25em] uppercase text-muted-foreground mb-4">
             Code
           </p>

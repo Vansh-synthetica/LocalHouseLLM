@@ -1,11 +1,14 @@
 // Local stand-in for Netlify, for testing the prerendered build:
 //   node scripts/serve-dist.mjs [port]
 // Applies dist/_redirects (200 rewrites, 301 redirects, /* splats), serves
-// static files, and falls back to dist/404.html with a real 404 status.
+// static files, runs netlify/functions, and falls back to dist/404.html with a real 404 status.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
+import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
+import * as api from '../netlify/functions/api.mjs';
+import * as mcp from '../netlify/functions/mcp.mjs';
 
 const dist = resolve(dirname(fileURLToPath(import.meta.url)), '../dist');
 const port = Number(process.argv[2] || 4173);
@@ -34,9 +37,24 @@ const send = (res, status, file, extra = {}) => {
   res.end(readFileSync(file));
 };
 
-createServer((req, res) => {
-  const url = new URL(req.url, 'http://x');
+const functionFor = (path) =>
+  [api, mcp].find((f) => f.config.path.some((p) => (p.endsWith('/*') ? path.startsWith(p.slice(0, -1)) : path === p)));
+
+createServer(async (req, res) => {
+  const url = new URL(req.url, `http://localhost:${port}`);
   const path = url.pathname;
+
+  // Netlify runs a matching function before it looks at files or redirects.
+  const fn = functionFor(path);
+  if (fn) {
+    const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+    const reply = await fn.default(
+      new Request(url, { method: req.method, headers: req.headers, ...(hasBody && { body: Readable.toWeb(req), duplex: 'half' }) }),
+    );
+    res.writeHead(reply.status, Object.fromEntries(reply.headers));
+    return res.end(Buffer.from(await reply.arrayBuffer()));
+  }
+
   const direct = path === '/' ? resolve(dist, 'index.html') : fileAt(path);
   if (direct) return send(res, 200, direct);
 

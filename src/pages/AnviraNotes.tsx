@@ -58,8 +58,8 @@ import {
 import { useLiveReleases } from '@/data/liveReleases';
 import { CountUp, Magnetic, ScrollProgress, TiltCard } from '@/components/anvira/AvMotion';
 
-import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.png';
-import iconAnvira from '@/assets/anvira/icon-anvira.png';
+import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.webp';
+import iconAnvira from '@/assets/anvira/icon-anvira.svg';
 import shotEditor from '@/assets/anvira-notes/01-notes-editor.png';
 import shotTableChart from '@/assets/anvira-notes/02-notes-table-and-chart.png';
 import shotTemplates from '@/assets/anvira-notes/03-notes-templates.png';

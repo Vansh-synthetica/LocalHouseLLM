@@ -30,33 +30,6 @@ export const ScrollProgress = () => {
   return <motion.div className="avm-progress" style={{ scaleX }} aria-hidden="true" />;
 };
 
-/** Scroll-linked parallax + gentle scale for large visuals. */
-export const ParallaxStage = ({
-  children,
-  className,
-  distance = 60,
-}: {
-  children: ReactNode;
-  className?: string;
-  distance?: number;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
-  const scale = useTransform(scrollYProgress, [0, 0.45, 1], [0.94, 1, 0.97]);
-  const rotateX = useTransform(scrollYProgress, [0, 0.45, 1], [6, 0, -2]);
-  return (
-    <motion.div
-      ref={ref}
-      className={`avm-parallax ${className ?? ''}`}
-      style={reduce ? undefined : { y, scale, rotateX }}
-    >
-      {children}
-    </motion.div>
-  );
-};
-
 /** 3D tilt + cursor spotlight on hover (fine pointers only). */
 export const TiltCard = ({
   children,

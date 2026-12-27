@@ -82,7 +82,7 @@ const About = () => {
       />
 
       <section className="pt-16 pb-20 md:pt-24 md:pb-28">
-        <div className="max-container max-w-4xl">
+        <div className="max-container page-column">
           <Reveal>
             <p className="technical-label">About</p>
             <h1 className="mt-4 font-display font-extrabold tracking-tight text-4xl md:text-6xl leading-[1.05] mb-8">
@@ -144,7 +144,7 @@ const About = () => {
 
       {/* ---------- How we think about it ---------- */}
       <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <SectionIntro kicker="How we think about it" title="Architecture, not scale, is the path forward." className="mb-10" />
           <Reveal delay={0.06}>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -164,7 +164,7 @@ const About = () => {
 
       {/* ---------- Leadership ---------- */}
       <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container max-w-4xl">
+        <div className="max-container page-split">
           <SectionIntro kicker="Leadership" title="The people behind LocalHouseLLM." className="mb-14" />
 
           <div className="divide-y divide-border border-t border-b border-border">
@@ -183,7 +183,7 @@ const About = () => {
       </section>
 
       <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <Reveal>
             <h2 className="font-display text-2xl md:text-3xl font-semibold mb-5">Join us</h2>
             <p className="text-muted-foreground leading-relaxed mb-8 max-w-2xl">
@@ -208,7 +208,7 @@ const About = () => {
 
       {/* ---------- Timeline ---------- */}
       <section className="border-t border-border py-20 md:py-28">
-        <div className="max-container max-w-3xl">
+        <div className="max-container page-split">
           <SectionIntro kicker="Timeline" title="How we got here." className="mb-14" />
 
           <div className="space-y-0">
@@ -233,7 +233,7 @@ const About = () => {
 
       {/* ---------- Contact ---------- */}
       <section id="contact" className="border-t border-border py-20 md:py-28 scroll-mt-20">
-        <div className="max-container max-w-4xl mb-14">
+        <div className="max-container page-column mb-14">
           <SectionIntro kicker="Contact" title="Let's build the future of AI together." />
           <Reveal delay={0.08}>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mt-5">

@@ -23,7 +23,7 @@ const AuthShell = ({ title, subtitle, children, footer, seoTitle, seoDescription
       <div className="min-h-dvh flex flex-col bg-background text-foreground">
         <header className="px-6 py-5">
           <Link to="/" className="inline-flex items-center group" aria-label="\ocalhousellm home">
-            <BrandMark className="block h-6 w-auto max-w-[min(70vw,12rem)]" />
+            <BrandMark />
           </Link>
         </header>
 

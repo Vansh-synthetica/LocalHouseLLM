@@ -44,7 +44,7 @@ const Footer = () => {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 pb-14 border-b border-border/70">
           <div className="space-y-5 max-w-sm">
             <Link to="/" className="inline-flex items-center" aria-label="\ocalhousellm home">
-              <BrandMark className="block h-6 w-auto max-w-[min(70vw,12rem)]" />
+              <BrandMark />
             </Link>
             <p className="text-[13px] text-muted-foreground leading-relaxed font-sans">
               Open, modular infrastructure for local and decentralized AI — built so intelligence
@@ -118,8 +118,10 @@ const Footer = () => {
               links={[
                 { to: '/docs', label: 'Developer docs' },
                 { to: '/archive', label: 'Research' },
+                { to: '/north-star', label: 'North Star' },
                 { to: 'https://github.com/Vansh-synthetica/aicl', label: 'AICL Source', external: true },
                 { to: '/faq', label: 'FAQ' },
+                { to: '/llms.txt', label: 'For AI assistants', external: true },
               ]}
             />
             <FooterColumn

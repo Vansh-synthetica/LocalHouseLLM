@@ -16,8 +16,8 @@ import {
   releaseAnchor,
 } from '@/data/releases';
 
-import iconAnvira from '@/assets/anvira/icon-anvira.png';
-import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.png';
+import iconAnvira from '@/assets/anvira/icon-anvira.svg';
+import iconAnviraNotes from '@/assets/anvira-notes/icon-anvira-notes.webp';
 import './releases.css';
 
 const SITE = 'https://localhousellm.com';
