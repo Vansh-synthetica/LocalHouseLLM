@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T16:07:32.117Z",
+  "syncedAt": "2026-12-28T01:01:47.662Z",
   "products": [
     {
       "id": "anvira-notes",
@@ -2880,15 +2880,70 @@
       "repo": "Vansh-synthetica/Anvira-release",
       "page": "/anvira",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-release/releases",
-      "latest": "v1.0.1",
+      "latest": "v1.1.0",
       "releases": [
+        {
+          "tag": "v1.1.0",
+          "version": "1.1.0",
+          "name": "Anvira 1.1.0",
+          "date": "2026-12-27T21:48:02Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-release/releases/tag/v1.1.0",
+          "latest": true,
+          "installer": {
+            "name": "Anvira-Setup-1.1.0.exe",
+            "size": 131231431,
+            "url": "https://github.com/Vansh-synthetica/Anvira-release/releases/download/v1.1.0/Anvira-Setup-1.1.0.exe",
+            "sha256": "10300369dcc19c6362c1381e3f4b76d2dc9cbf1381f2b804a41556edf3d2d45f"
+          },
+          "summary": "A rebuilt coding agent. It works in small steps, writes or changes one file at a time, checks the result against your request and tries to repair what doesn't match. When it couldn't check something, it says so.",
+          "highlights": [
+            {
+              "kind": "New",
+              "text": "A rebuilt coding agent"
+            },
+            {
+              "kind": "New",
+              "text": "Follow-ups work"
+            },
+            {
+              "kind": "New",
+              "text": "Live progress"
+            },
+            {
+              "kind": "New",
+              "text": "Better undo"
+            },
+            {
+              "kind": "New",
+              "text": "Optional, off by default"
+            },
+            {
+              "kind": "New",
+              "text": "New logo"
+            }
+          ],
+          "notes": [
+            {
+              "title": "New",
+              "html": "<ul><li><strong>A rebuilt coding agent.</strong> It works in small steps, writes or changes one file at a time, checks the result against your request and tries to repair what doesn't match. When it couldn't check something, it says so.</li><li><strong>Follow-ups work.</strong> &quot;Now add tests for that&quot; knows what the last run did and which files it changed.</li><li><strong>Live progress.</strong> You see each step and each file as the agent works, instead of a quiet screen.</li><li><strong>Better undo.</strong> If Git is installed, Anvira keeps a complete record of a project's changes, even in big projects. It never touches your own Git history.</li><li><strong>Optional, off by default:</strong> <em>Borrow a better model when stuck</em>, <em>Measure the model</em>, and <em>Experimental agent features</em> (learning from earlier runs and extra checks). The experimental features are new and not measured yet: they can be slower and may not help. They are in <strong>Settings → General</strong>.</li><li><strong>New logo.</strong></li></ul>"
+            },
+            {
+              "title": "Fixed",
+              "html": "<ul><li>The model server no longer keeps running, and holding your graphics card, after Anvira was closed by force.</li><li>Runs are no longer cut off after 15 minutes; the limit is now 45, and finished work is kept.</li><li>If Windows blocks the local AI engine (Smart App Control), Anvira now says so and what you can do.</li></ul>"
+            },
+            {
+              "title": "Good to know",
+              "html": "<ul><li>Small local models still make mistakes, especially on bigger or unusual tasks. Look at the changes before you keep them; <strong>Undo</strong> is one click.</li><li>Includes <strong>Anvira Runtime 1.0.5</strong>. If you already have an older runtime, click <strong>Runtime update</strong> in Anvira to get the faster one.</li><li>Updates now come from <a href=\"https://github.com/localhousellmcom/Anvira-release/releases\" rel=\"noopener noreferrer\" target=\"_blank\">localhousellmcom/Anvira-release</a>.</li></ul>"
+            }
+          ]
+        },
         {
           "tag": "v1.0.1",
           "version": "1.0.1",
           "name": "Anvira 1.0.1",
           "date": "2026-09-21T22:12:28Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-release/releases/tag/v1.0.1",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "Anvira-Setup-1.0.1.exe",
             "size": 131062769,
@@ -3041,15 +3096,62 @@
       "repo": "Vansh-synthetica/Anvira-Runtime",
       "page": "/anvira#runtime",
       "releasesUrl": "https://github.com/Vansh-synthetica/Anvira-Runtime/releases",
-      "latest": "v1.0.4",
+      "latest": "v1.0.5",
       "releases": [
+        {
+          "tag": "v1.0.5",
+          "version": "1.0.5",
+          "name": "Anvira Runtime 1.0.5",
+          "date": "2026-12-27T21:47:55Z",
+          "url": "https://github.com/Vansh-synthetica/Anvira-Runtime/releases/tag/v1.0.5",
+          "latest": true,
+          "installer": {
+            "name": "AnviraRuntime-1.0.5-win-x64.zip",
+            "size": 48963114,
+            "url": "https://github.com/Vansh-synthetica/Anvira-Runtime/releases/download/v1.0.5/AnviraRuntime-1.0.5-win-x64.zip",
+            "sha256": "71ab45ea82f19cc6b9dc050721732327e119ce52651123be099f5b0d8bba8e63"
+          },
+          "summary": "More of the model fits on the graphics card. On laptops where the screen runs on the processor's own graphics, the Runtime no longer holds back card memory for the display. On our 4 GB test card a 4B model now fits…",
+          "highlights": [
+            {
+              "kind": "Faster and lighter on laptops",
+              "text": "More of the model fits on the graphics card"
+            },
+            {
+              "kind": "Faster and lighter on laptops",
+              "text": "Better memory estimates"
+            },
+            {
+              "kind": "Faster and lighter on laptops",
+              "text": "Context size is chosen better"
+            },
+            {
+              "kind": "Faster and lighter on laptops",
+              "text": "Less re-reading"
+            },
+            {
+              "kind": "Fixed",
+              "text": "The model server now stops with the Runtime"
+            }
+          ],
+          "notes": [
+            {
+              "title": "Faster and lighter on laptops",
+              "html": "<ul><li><strong>More of the model fits on the graphics card.</strong> On laptops where the screen runs on the processor's own graphics, the Runtime no longer holds back card memory for the display. On our 4 GB test card a 4B model now fits completely.</li><li><strong>Better memory estimates</strong> for models such as Qwen3 and Nanbeige, whose working memory was calculated wrongly before.</li><li><strong>Context size is chosen better:</strong> larger when there is room, and smaller when that lets more of the model run on the card.</li><li><strong>Less re-reading.</strong> When only part of a prompt changes, the unchanged parts are reused.</li></ul>"
+            },
+            {
+              "title": "Fixed",
+              "html": "<ul><li><strong>The model server now stops with the Runtime.</strong> If the Runtime was closed by force, <code>llama-server</code> could stay open and keep using the graphics card.</li><li>An agent run started while the model is still loading now waits for it, instead of getting a placeholder answer.</li><li>Agent runs get a smaller, focused set of tools, which leaves more room for your code. They may run for up to 45 minutes, and if one hits the limit you still get the steps done so far.</li><li>New: apps can limit how long a model &quot;thinks&quot; on each request.</li><li>Updates now come from <code>localhousellmcom/Anvira-Runtime</code>.</li></ul>"
+            }
+          ]
+        },
         {
           "tag": "v1.0.4",
           "version": "1.0.4",
           "name": "Anvira Runtime 1.0.4",
           "date": "2026-11-27T14:49:23Z",
           "url": "https://github.com/Vansh-synthetica/Anvira-Runtime/releases/tag/v1.0.4",
-          "latest": true,
+          "latest": false,
           "installer": {
             "name": "AnviraRuntime-1.0.4-win-x64.zip",
             "size": 49243996,
