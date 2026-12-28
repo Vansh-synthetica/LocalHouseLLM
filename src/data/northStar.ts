@@ -20,10 +20,21 @@ export interface NorthStarUpdate {
   title: string;
   /** One string per paragraph. */
   body: string[];
-  link?: { label: string; href: string };
+  link?: { label: string; to: string };
 }
 
 const updates: NorthStarUpdate[] = [
+  {
+    id: 'research-is-open',
+    date: '2026-12-29',
+    kind: 'Call for help',
+    title: 'You can now join North Star research',
+    body: [
+      'Our first open programme is Small Model Evaluation Research. It asks what small models can really do, and how much of a better score comes from everything around them.',
+      'Anyone can apply, from anywhere. There are also new pages for our projects, our research policies and the other ways to contribute.',
+    ],
+    link: { label: 'Read about the programme', to: '/north-star/opportunities/small-model-evaluation' },
+  },
   {
     id: 'going-public',
     date: '2026-12-28',

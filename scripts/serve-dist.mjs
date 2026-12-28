@@ -55,6 +55,18 @@ createServer(async (req, res) => {
     return res.end(Buffer.from(await reply.arrayBuffer()));
   }
 
+  // Netlify Forms: a post is stored only if a deployed page declares a form with that name; otherwise 404.
+  // Here it is only printed. FORMS=off acts like a site where form detection was never turned on.
+  if (req.method === 'POST') {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const sent = Object.fromEntries(new URLSearchParams(Buffer.concat(chunks).toString()));
+    const forms = process.env.FORMS === 'off' ? '' : readFileSync(resolve(dist, '__forms.html'), 'utf8');
+    const known = forms.includes(`<form name="${sent['form-name']}"`);
+    console.log(known ? 'form received' : 'form refused', JSON.stringify(sent));
+    return send(res, known ? 200 : 404, resolve(dist, known ? '__forms.html' : '404.html'));
+  }
+
   const direct = path === '/' ? resolve(dist, 'index.html') : fileAt(path);
   if (direct) return send(res, 200, direct);
 

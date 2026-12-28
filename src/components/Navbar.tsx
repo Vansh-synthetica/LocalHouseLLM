@@ -49,7 +49,8 @@ const navLinks: NavLink[] = [
   { to: '/about', label: 'About' },
 ];
 
-const Navbar = () => {
+/** `light`: the page behind it is light whatever its address, such as the not-found page for a mistyped /north-star link. */
+const Navbar = ({ light = false }: { light?: boolean }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // A page can mark a dark section (data-nav-dark, e.g. the night-sky hero of /anvira-notes/mobile): while it is
@@ -62,7 +63,8 @@ const Navbar = () => {
   const accountName = (session?.user.user_metadata?.full_name as string | undefined) || session?.user.email || '';
   const accountInitial = accountName.trim().charAt(0).toUpperCase() || '·';
   const onAccount = location.pathname.startsWith('/account');
-  const isDarkRoute = location.pathname === '/north-star' || overDark;
+  const onNorthStar = /^\/north-star(\/|$)/.test(location.pathname);
+  const isDarkRoute = (onNorthStar && !light) || overDark;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -164,7 +166,7 @@ const Navbar = () => {
 
           <Link
             to="/north-star"
-            className={`${linkClass(location.pathname === '/north-star')} hidden lg:inline-flex items-center gap-1.5`}
+            className={`${linkClass(onNorthStar && !light)} hidden lg:inline-flex items-center gap-1.5`}
           >
             <NorthStarMark small className="h-3.5 w-3.5" />
             North Star

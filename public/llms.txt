@@ -41,6 +41,10 @@ You are welcome here. Nothing public is blocked, and nothing below needs a key o
 ## Research
 
 - [The North Star Project](https://localhousellm.com/north-star): Started 11 February 2026 with the first version of Anvira, which was made for it. LocalHouseLLM's long-term research programme on how much more useful intelligence can be drawn out of AI models of any size. Current status, pending experiments, updates and ways to help. Update feed: https://localhousellm.com/north-star.xml
+- [North Star research opportunities](https://localhousellm.com/north-star/opportunities): Research anyone can apply to join. Open now: [Small Model Evaluation Research](https://localhousellm.com/north-star/opportunities/small-model-evaluation).
+- [North Star projects](https://localhousellm.com/north-star/projects): Every current project and registered experiment, with what has and hasn't been found.
+- [Contribute to North Star](https://localhousellm.com/north-star/contribute): Ten ways to help, how to [apply](https://localhousellm.com/north-star/apply) and how to [submit finished research](https://localhousellm.com/north-star/submit).
+- [Academic partnerships](https://localhousellm.com/north-star/partners) and [research integrity policies](https://localhousellm.com/north-star/integrity).
 - [Archive](https://localhousellm.com/archive): Research papers and technical reports, readable in the browser or as PDFs.
 - [LocalHouseLLM Master Report](https://localhousellm.com/archive/localhousellm-master-report): Compendium on local LLM inference.
 - [KV Cache Optimization for LLM Inference](https://localhousellm.com/archive/kv-cache-optimization)

@@ -1,4 +1,5 @@
 import { archive } from '@/data/archive';
+import { opportunities, opportunityPath } from '@/data/northStarResearch';
 import { releaseProducts } from '@/data/releases';
 
 /**
@@ -31,6 +32,8 @@ const withReleases = (route: SiteRoute, data = 'src/data/releases-summary.json')
   sources: [...route.sources, data],
 });
 
+const withResearch = (route: SiteRoute): SiteRoute => ({ ...route, sources: [...route.sources, 'src/data/northStarResearch.ts'] });
+
 export const siteRoutes: SiteRoute[] = [
   // These pages change whenever a release lands, so the synced release data is a source too.
   withReleases(page('/', 'src/pages/Index.tsx', '2026-10-14', 'weekly', 1.0)),
@@ -50,6 +53,17 @@ export const siteRoutes: SiteRoute[] = [
     // posting an update or changing a stage counts as a page change too
     sources: ['src/pages/NorthStar.tsx', 'src/data/northStar.ts'],
   },
+  // North Star research pages; publishing an opportunity or project updates the pages that list it
+  withResearch(page('/north-star/opportunities', 'src/pages/northstar/Opportunities.tsx', '2026-12-29', 'weekly', 0.85)),
+  ...opportunities.map((o) =>
+    withResearch(page(opportunityPath(o), 'src/pages/northstar/Opportunity.tsx', o.updated, 'weekly', 0.85)),
+  ),
+  withResearch(page('/north-star/projects', 'src/pages/northstar/Projects.tsx', '2026-12-29', 'weekly', 0.8)),
+  withResearch(page('/north-star/contribute', 'src/pages/northstar/Contribute.tsx', '2026-12-29', 'monthly', 0.8)),
+  withResearch(page('/north-star/partners', 'src/pages/northstar/Partners.tsx', '2026-12-29', 'monthly', 0.7)),
+  page('/north-star/integrity', 'src/pages/northstar/Integrity.tsx', '2026-12-29', 'monthly', 0.7),
+  page('/north-star/apply', 'src/pages/northstar/Apply.tsx', '2026-12-29', 'monthly', 0.7),
+  page('/north-star/submit', 'src/pages/northstar/Submit.tsx', '2026-12-29', 'monthly', 0.6),
   page('/docs', 'src/pages/Docs.tsx', '2026-09-12', 'monthly', 0.8),
   page('/about', 'src/pages/About.tsx', '2026-09-22', 'monthly', 0.8),
   page('/brand', 'src/pages/Brand.tsx', '2026-12-29', 'monthly', 0.7),

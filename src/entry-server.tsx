@@ -8,6 +8,7 @@ import { preloadAllPages } from './pages';
 export { siteRoutes, appOnlyPaths, legacyRedirects, SITE_URL } from '@/seo/routes';
 export { pageModulesFor } from './pages';
 export { northStarUpdates } from '@/data/northStar';
+export { FORMS_ENDPOINT, netlifyForms } from '@/data/northStarForms';
 
 /** Await before render(): loads every page chunk so rendering is synchronous. */
 export const ready = preloadAllPages();

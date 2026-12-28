@@ -119,6 +119,8 @@ const WORK: { group: string; rows: { name: string; body: string; status: string;
 // Hand-written copy for specific versions and North Star updates. When something
 // newer is out before this is updated, the row falls back to its own text.
 const NEWS_COPY: Record<string, string> = {
+  'north-star@research-is-open':
+    'Our first open programme studies what small models can really do. Anyone can apply, from anywhere.',
   'north-star@going-public':
     'Our long-term research has its own home, where progress, results and failed experiments are all posted.',
   'anvira-notes@1.2.55':

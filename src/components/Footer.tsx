@@ -35,10 +35,11 @@ const FooterColumn = ({
   </nav>
 );
 
-const Footer = () => {
+const Footer = ({ light = false }: { light?: boolean }) => {
   const currentYear = new Date().getFullYear();
   // The black pages recolour the footer, so they need the logo that follows the text colour.
-  const isBlackPage = /^\/(stack|north-star)(\/|$)/.test(useLocation().pathname);
+  const { pathname } = useLocation();
+  const isBlackPage = !light && /^\/(stack|north-star)(\/|$)/.test(pathname);
 
   return (
     <footer className="mt-8 border-t border-border bg-background">
@@ -126,6 +127,7 @@ const Footer = () => {
                 { to: '/docs', label: 'Developer docs' },
                 { to: '/archive', label: 'Research' },
                 { to: '/north-star', label: 'North Star' },
+                { to: '/north-star/opportunities', label: 'Research opportunities' },
                 { to: 'https://github.com/Vansh-synthetica/aicl', label: 'AICL Source', external: true },
                 { to: '/faq', label: 'FAQ' },
                 { to: '/llms.txt', label: 'For AI assistants', external: true },

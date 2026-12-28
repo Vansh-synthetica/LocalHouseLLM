@@ -33,7 +33,7 @@ const Layout = ({ children }: LayoutProps) => {
       <div className="atmosphere" aria-hidden="true" />
 
       <div className="relative z-10 flex flex-col min-h-dvh">
-        <Navbar />
+        <Navbar light />
         <AnimatePresence mode="wait">
           <motion.main
             id="main"
@@ -47,7 +47,7 @@ const Layout = ({ children }: LayoutProps) => {
             {children}
           </motion.main>
         </AnimatePresence>
-        <Footer />
+        <Footer light />
       </div>
     </div>
   );

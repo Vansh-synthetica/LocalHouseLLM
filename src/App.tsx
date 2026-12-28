@@ -23,6 +23,14 @@ import {
   PaperReader,
   Stack,
   NorthStar,
+  NorthStarOpportunities,
+  NorthStarOpportunity,
+  NorthStarProjects,
+  NorthStarContribute,
+  NorthStarPartners,
+  NorthStarIntegrity,
+  NorthStarApply,
+  NorthStarSubmit,
   Docs,
   Faq,
   OrchaLicense,
@@ -58,6 +66,14 @@ const AppRoutes = () => {
               <Route path="/brand" element={<Brand />} />
               <Route path="/stack" element={<Stack />} />
               <Route path="/north-star" element={<NorthStar />} />
+              <Route path="/north-star/opportunities" element={<NorthStarOpportunities />} />
+              <Route path="/north-star/opportunities/:slug" element={<NorthStarOpportunity />} />
+              <Route path="/north-star/projects" element={<NorthStarProjects />} />
+              <Route path="/north-star/contribute" element={<NorthStarContribute />} />
+              <Route path="/north-star/partners" element={<NorthStarPartners />} />
+              <Route path="/north-star/integrity" element={<NorthStarIntegrity />} />
+              <Route path="/north-star/apply" element={<NorthStarApply />} />
+              <Route path="/north-star/submit" element={<NorthStarSubmit />} />
               <Route path="/archive" element={<Archive />} />
               <Route path="/archive/:slug" element={<PaperReader />} />
               <Route path="/docs" element={<Docs />} />

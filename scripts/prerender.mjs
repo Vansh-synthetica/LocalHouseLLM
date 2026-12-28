@@ -13,7 +13,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
 const serverEntry = resolve(root, 'dist-server/entry-server.js');
 
-const { render, ready, pageModulesFor, siteRoutes, appOnlyPaths, legacyRedirects, SITE_URL, northStarUpdates } = await import(
+const { render, ready, pageModulesFor, siteRoutes, appOnlyPaths, legacyRedirects, SITE_URL, northStarUpdates, FORMS_ENDPOINT, netlifyForms } = await import(
   pathToFileURL(serverEntry).href
 );
 await ready;
@@ -220,6 +220,27 @@ ${northStarUpdates
 </feed>
 `;
 write(resolve(dist, 'north-star.xml'), northStarFeed);
+
+// ---- the forms file: how Netlify Forms learns which forms exist (src/data/northStarForms.ts). Pages post to it. ----
+const formInput = ({ name, type }) => (type === 'textarea' ? `<textarea name="${name}"></textarea>` : `<input type="${type === 'email' ? 'email' : 'text'}" name="${name}">`);
+write(
+  resolve(dist, FORMS_ENDPOINT.slice(1)),
+  `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Form definitions</title></head>
+<body>
+${netlifyForms
+  .map(
+    (f) => `<form name="${f.name}" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input type="hidden" name="form-name" value="${f.name}"><input name="bot-field">
+${f.fields.map(formInput).join('\n')}
+</form>`,
+  )
+  .join('\n')}
+</body>
+</html>
+`,
+);
 
 // ---- llms.txt: fill in current versions, dates and installer links from the release data ----
 const latestOf = (id) => {

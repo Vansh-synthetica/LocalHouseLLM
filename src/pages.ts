@@ -43,6 +43,14 @@ export const About = page(['/about'], 'src/pages/About.tsx', () => import('./pag
 export const Brand = page(['/brand'], 'src/pages/Brand.tsx', () => import('./pages/Brand'));
 export const Stack = page(['/stack'], 'src/pages/Stack.tsx', () => import('./pages/Stack'));
 export const NorthStar = page(['/north-star'], 'src/pages/NorthStar.tsx', () => import('./pages/NorthStar'));
+export const NorthStarOpportunities = page(['/north-star/opportunities'], 'src/pages/northstar/Opportunities.tsx', () => import('./pages/northstar/Opportunities'));
+export const NorthStarOpportunity = page(['/north-star/opportunities/:slug'], 'src/pages/northstar/Opportunity.tsx', () => import('./pages/northstar/Opportunity'));
+export const NorthStarProjects = page(['/north-star/projects'], 'src/pages/northstar/Projects.tsx', () => import('./pages/northstar/Projects'));
+export const NorthStarContribute = page(['/north-star/contribute'], 'src/pages/northstar/Contribute.tsx', () => import('./pages/northstar/Contribute'));
+export const NorthStarPartners = page(['/north-star/partners'], 'src/pages/northstar/Partners.tsx', () => import('./pages/northstar/Partners'));
+export const NorthStarIntegrity = page(['/north-star/integrity'], 'src/pages/northstar/Integrity.tsx', () => import('./pages/northstar/Integrity'));
+export const NorthStarApply = page(['/north-star/apply'], 'src/pages/northstar/Apply.tsx', () => import('./pages/northstar/Apply'));
+export const NorthStarSubmit = page(['/north-star/submit'], 'src/pages/northstar/Submit.tsx', () => import('./pages/northstar/Submit'));
 export const Archive = page(['/archive'], 'src/pages/Archive.tsx', () => import('./pages/Archive'));
 export const PaperReader = page(['/archive/:slug'], 'src/pages/PaperReader.tsx', () => import('./pages/PaperReader'));
 export const Docs = page(['/docs'], 'src/pages/Docs.tsx', () => import('./pages/Docs'));

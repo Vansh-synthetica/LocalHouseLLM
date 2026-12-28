@@ -1,8 +1,11 @@
 import type { CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
 import CleanLayout from '@/components/CleanLayout';
 import SEO from '@/components/SEO';
 import ClaimFigure, { type ClaimKind } from '@/components/northstar/ClaimFigure';
 import NorthStarMark from '@/components/northstar/NorthStarMark';
+import ResearchMenu from '@/components/northstar/ResearchMenu';
+import { Status } from '@/components/northstar/ResearchParts';
 import SignalField from '@/components/northstar/SignalField';
 import { useBlackPage } from '@/hooks/useBlackPage';
 import { useReveal } from '@/hooks/useReveal';
@@ -16,8 +19,10 @@ import {
   northStarUpdates,
   type NorthStarUpdate,
 } from '@/data/northStar';
+import { opportunities, opportunityPath, projects } from '@/data/northStarResearch';
 import '@/assets/fonts/north-star/archivo.css';
 import './north-star.css';
+import './northstar/research.css';
 
 const EMAIL = 'contact@localhousellm.com';
 const DISCORD = 'https://discord.com/invite/bEVhPqTGCj';
@@ -112,7 +117,15 @@ const problems = [
 const mail = (subject: string, body: string) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(`North Star: ${subject}`)}&body=${encodeURIComponent(body)}`;
 
-const ways = [
+const openResearch = opportunities.filter((o) => o.status === 'Open');
+
+const ways: { name: string; body: string; cta: string; href?: string; to?: string }[] = [
+  {
+    name: 'Join the research',
+    body: 'Apply for an open programme, agree on a task and work through it with us. You don’t need a degree or a lab.',
+    cta: 'See open research',
+    to: '/north-star/opportunities',
+  },
   {
     name: 'Write a task',
     body: 'We wrote all 52 tasks in our benchmark ourselves. It needs tasks from people who aren’t us, in any field you know well.',
@@ -121,21 +134,15 @@ const ways = [
   },
   {
     name: 'Challenge the science',
-    body: 'Point us to prior work we missed, a flaw in a hypothesis or a control we should be running.',
-    cta: 'Send a critique',
-    href: mail('a critique', 'What I think is wrong or missing:\n\nPaper or evidence:\n'),
+    body: 'Point us to prior work we missed, a flaw in a hypothesis or a result you couldn’t repeat.',
+    cta: 'Send a challenge',
+    to: '/north-star/submit',
   },
   {
     name: 'Run it on your hardware',
     body: 'We test on one 4 GB graphics card. Results from other machines tell us whether a gain is real.',
     cta: 'Offer a machine',
-    href: mail('hardware for experiments', 'My CPU, GPU and memory:\n\nOperating system:\n\nTime I can give:\n'),
-  },
-  {
-    name: 'Research with us',
-    body: 'If one of these problems is already yours, or you want it to be, let’s work on it together.',
-    cta: 'Start a conversation',
-    href: mail('working together', 'The problem I want to work on:\n\nWhat I have worked on before:\n'),
+    to: '/north-star/apply?area=hardware',
   },
 ];
 
@@ -165,9 +172,9 @@ const Update = ({ update }: { update: NorthStarUpdate }) => (
         <p key={p}>{p}</p>
       ))}
       {update.link && (
-        <a className="ns-link" href={update.link.href}>
+        <Link className="ns-link" to={update.link.to}>
           {update.link.label}
-        </a>
+        </Link>
       )}
     </div>
   </li>
@@ -176,6 +183,7 @@ const Update = ({ update }: { update: NorthStarUpdate }) => (
 const NorthStar = () => {
   const latest = northStarUpdates[0];
   const earlier = northStarUpdates.slice(VISIBLE_UPDATES);
+  const finished = northStarExperiments.filter((e) => e.state === 'Done').length;
 
   const animated = useReveal('.ns');
 
@@ -212,6 +220,7 @@ const NorthStar = () => {
 
       <section className="ns-hero">
         <SignalField className="ns-hero__field" />
+        <ResearchMenu />
         <div className="ns-shell ns-hero__inner">
           <p className="ns-lockup">
             <NorthStarMark className="ns-lockup__mark" />
@@ -231,9 +240,9 @@ const NorthStar = () => {
               ordinary use reveals, and what it takes to bring it out.
             </p>
             <div className="ns-actions">
-              <a href="#help" className="ns-btn">
-                Help the mission
-              </a>
+              <Link to="/north-star/opportunities" className="ns-btn">
+                Join the research
+              </Link>
               <a href="#now" className="ns-btn ns-btn--line">
                 <span>See what we’re working on</span>
               </a>
@@ -403,25 +412,44 @@ const NorthStar = () => {
             </div>
           </div>
 
-          <h3 className="ns-experiments__title">Experiments</h3>
-          <table className="ns-experiments">
-            <thead>
-              <tr>
-                <th scope="col">Experiment</th>
-                <th scope="col">What it will tell us</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {northStarExperiments.map((e) => (
-                <tr key={e.name} data-state={e.state}>
-                  <th scope="row">{e.name}</th>
-                  <td>{e.question}</td>
-                  <td>{e.state}</td>
-                </tr>
+          <div className="nr-more">
+            <h3>Projects</h3>
+            <p>
+              {northStarExperiments.length} experiments are registered, and {finished || 'none'} {finished === 1 ? 'has' : 'have'} finished.{' '}
+              <Link className="ns-link" to="/north-star/projects#experiments">
+                See the experiment register
+              </Link>
+              .
+            </p>
+            <ul>
+              {projects.map((p) => (
+                <li key={p.id}>
+                  <Link to={`/north-star/projects#${p.id}`}>
+                    <b>{p.name}</b>
+                    <span>{p.question}</span>
+                    <Status live={p.status === 'Under way'}>{p.status}</Status>
+                  </Link>
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+          </div>
+
+          {openResearch.length > 0 && (
+            <div className="nr-more" id="open-research">
+              <h3>Research you can join</h3>
+              <ul>
+                {openResearch.map((o) => (
+                  <li key={o.slug}>
+                    <Link to={opportunityPath(o)}>
+                      <b>{o.title}</b>
+                      <span>{o.summary}</span>
+                      <Status live>{o.status}</Status>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
@@ -468,7 +496,11 @@ const NorthStar = () => {
           </h2>
           <p className="ns-intro">
             A technique isn’t a breakthrough because it sounds good or demos well. It has to beat a fair baseline, with
-            proper controls, and someone else has to be able to repeat it.
+            proper controls, and someone else has to be able to repeat it.{' '}
+            <Link className="ns-link" to="/north-star/integrity">
+              Read our full research policies
+            </Link>
+            .
           </p>
           <ul className="ns-rules">
             {rules.map(([rule, why]) => (
@@ -494,23 +526,40 @@ const NorthStar = () => {
               <li key={w.name}>
                 <h3>{w.name}</h3>
                 <p>{w.body}</p>
-                <a className="ns-link" href={w.href}>
-                  {w.cta}
-                </a>
+                {w.to ? (
+                  <Link className="ns-link" to={w.to}>
+                    {w.cta}
+                  </Link>
+                ) : (
+                  <a className="ns-link" href={w.href}>
+                    {w.cta}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
 
           <p className="ns-quiet ns-help__mail">
-            Each link starts an email to{' '}
+            Tasks go by email to{' '}
             <a className="ns-link" href={`mailto:${EMAIL}`}>
               {EMAIL}
             </a>
+            . Writing for a university or lab? See{' '}
+            <Link className="ns-link" to="/north-star/partners">
+              partnerships
+            </Link>
             .
           </p>
 
           <div className="ns-problems">
-            <h3>Problems we’d love help with</h3>
+            <div>
+              <h3>Problems we’d love help with</h3>
+              <p>
+                <Link className="ns-link" to="/north-star/apply?area=research">
+                  Apply to work on one
+                </Link>
+              </p>
+            </div>
             <ul>
               {problems.map((p) => (
                 <li key={p}>{p}</li>
@@ -519,8 +568,11 @@ const NorthStar = () => {
           </div>
 
           <div className="ns-actions">
-            <a href={DISCORD} target="_blank" rel="noopener noreferrer" className="ns-btn">
-              Join us on Discord
+            <Link to="/north-star/contribute" className="ns-btn">
+              See every way to contribute
+            </Link>
+            <a href={DISCORD} target="_blank" rel="noopener noreferrer" className="ns-btn ns-btn--line">
+              <span>Join us on Discord</span>
             </a>
             <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="ns-btn ns-btn--line">
               <span>Find us on GitHub</span>
