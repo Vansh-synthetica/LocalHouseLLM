@@ -262,7 +262,7 @@ const WorkSection = () => (
                 <li key={row.name}>
                   <Link to={row.to}>
                     <span className="lh-work__name">
-                      {row.to === '/north-star' && <NorthStarMark variant="star" />}
+                      {row.to === '/north-star' && <NorthStarMark small />}
                       {row.name}
                       <span className="sr-only">: </span>
                     </span>

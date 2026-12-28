@@ -134,7 +134,7 @@ pages['og/north-star'] = `
       <canvas id="c" width="1200" height="630" style="position:absolute;inset:0"></canvas>
       <div style="position:absolute;inset:0;padding:60px 64px;display:flex;flex-direction:column">
         <div style="display:flex;align-items:center;gap:20px;font-size:32px;font-weight:580;font-stretch:116%;letter-spacing:-.01em">
-          <img src="${asset('public/north-star-mark.svg')}" width="76" height="76">The North Star Project
+          <img src="${asset('public/north-star-mark.svg')}" width="68" height="68">The North Star Project
         </div>
         <h1 style="margin-top:auto;font-size:84px;font-weight:560;font-stretch:122%;line-height:.99;letter-spacing:-.045em;max-width:1000px">Extract every bit of intelligence we can possibly get.</h1>
         <p style="margin-top:30px;font-size:25px;color:#a9b2c0">Long-term AI research by LocalHouseLLM</p>

@@ -160,7 +160,7 @@
   font-weight: 580;
   letter-spacing: -0.01em;
 }
-.ns-lockup__mark { width: 46px; height: 46px; flex: none; }
+.ns-lockup__mark { width: 42px; height: 42px; flex: none; }
 .ns main .ns-hero h1 { margin-top: auto; max-width: 11.6em; }
 .ns-hero__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px 64px; margin-top: clamp(28px, 4vh, 48px); }
 .ns main .ns-hero__foot p { max-width: 36rem; color: #c9d1dd; font-size: 1.15rem; line-height: 1.5; }
@@ -318,13 +318,10 @@
 .ns-anim h2[data-seen] .ns-word { color: var(--ns-ink); }
 
 /* the emblem draws itself: star, then branches, then their ends */
-@keyframes ns-star { from { transform: scale(0) rotate(-45deg); } }
+@keyframes ns-beam { from { opacity: 0; transform: scale(0); } }
 @keyframes ns-draw { from { stroke-dashoffset: 1; } }
-@keyframes ns-node { from { transform: scale(0); } }
-.ns-mark__star, .ns-mark__node { transform-box: fill-box; transform-origin: center; }
-.ns-hero .ns-mark__star, .ns-anim .ns-signoff[data-seen] .ns-mark__star { animation: ns-star 1s var(--ns-ease) 0.1s both; }
-.ns-hero .ns-mark__branch, .ns-anim .ns-signoff[data-seen] .ns-mark__branch { stroke-dasharray: 1; animation: ns-draw 0.9s ease-out 0.55s both; }
-.ns-hero .ns-mark__node, .ns-anim .ns-signoff[data-seen] .ns-mark__node { animation: ns-node 0.5s var(--ns-ease) 1.2s both; }
+.ns-mark__beam { transform-box: view-box; transform-origin: 32px 32px; }
+.ns-hero .ns-mark__beam, .ns-anim .ns-signoff[data-seen] .ns-mark__beam { animation: ns-beam 0.9s var(--ns-ease) 0.15s both; }
 .ns-anim .ns-signoff:not([data-seen]) .ns-signoff__mark { opacity: 0; }
 
 @keyframes ns-blink { 50% { opacity: 0.25; } }

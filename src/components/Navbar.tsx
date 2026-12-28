@@ -166,7 +166,7 @@ const Navbar = () => {
             to="/north-star"
             className={`${linkClass(location.pathname === '/north-star')} hidden lg:inline-flex items-center gap-1.5`}
           >
-            <NorthStarMark variant="star" className="h-3 w-3" />
+            <NorthStarMark small className="h-3.5 w-3.5" />
             North Star
           </Link>
 
