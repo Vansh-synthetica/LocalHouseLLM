@@ -14,6 +14,7 @@ import NotFound from "./pages/NotFound";
 import {
   Index,
   About,
+  Brand,
   Anvira,
   AnviraNotes,
   AnviraNotesMobile,
@@ -54,6 +55,7 @@ const AppRoutes = () => {
               <Route path="/releases" element={<Releases />} />
               <Route path="/releases/:product" element={<Releases />} />
               <Route path="/about" element={<About />} />
+              <Route path="/brand" element={<Brand />} />
               <Route path="/stack" element={<Stack />} />
               <Route path="/north-star" element={<NorthStar />} />
               <Route path="/archive" element={<Archive />} />
@@ -64,6 +66,8 @@ const AppRoutes = () => {
 
               {/* Consolidated: Mission/Vision/Contact merged into About */}
               <Route path="/mission" element={<Navigate to="/about#mission" replace />} />
+              <Route path="/logo" element={<Navigate to="/brand" replace />} />
+              <Route path="/press" element={<Navigate to="/brand" replace />} />
               <Route path="/vision" element={<Navigate to="/about" replace />} />
               <Route path="/contact" element={<Navigate to="/about" replace />} />
               <Route path="/work-with-us" element={<Navigate to="/about" replace />} />

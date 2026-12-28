@@ -1,13 +1,15 @@
-// Renders the social-share images (public/og/*.png, 1200×630) and app icons
-// (favicon-32, apple-touch-icon, icon-192/512, logo) with a local headless
-// Chrome or Edge. Run by hand after changing the brand or the page headlines:
+// Renders the social-share images (public/og/*.png, 1200×630), the logo pictures shown on
+// /brand (public/images/*) and the app icons (favicon-32, apple-touch-icon, icon-192/512,
+// logo) with a local headless Chrome or Edge. Run by hand after changing the brand or the page headlines:
 //
 //   node scripts/make-og-images.mjs                 every image and icon
 //   node scripts/make-og-images.mjs og/north-star   only the named ones
+//   node scripts/make-og-images.mjs images/         only one folder
+//   node scripts/make-og-images.mjs poster 2400 1254 1.55 out.png   North Star picture at any size
 //
 // The images carry no version numbers on purpose, so they never go stale.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -38,14 +40,26 @@ const base = `
   body { font-family: Manrope, sans-serif; -webkit-font-smoothing: antialiased; }
 `;
 
-const mark = (color, size) =>
-  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><line x1="7" y1="3" x2="17" y2="21" stroke="${color}" stroke-width="2.25" stroke-linecap="round"/></svg>`;
+/** The real logo, read from the component so the pictures and the site can never drift apart. */
+const brandSource = readFileSync(resolve(root, 'src/components/system/BrandMark.tsx'), 'utf8');
+const brandPath = (name) =>
+  [...brandSource.match(new RegExp(`const ${name} =([\\s\\S]*?);`))[1].matchAll(/'([^']+)'/g)].map((m) => m[1]).join('');
+const HOUSE = brandPath('HOUSE');
+const LETTERS = brandPath('LETTERS');
+/** The house alone (26×26 units). */
+const house = (color, size) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 26 26" overflow="visible" fill="${color}"><path d="${HOUSE}" stroke="${color}" stroke-width=".5"/></svg>`;
+/** The house and the name (186×26 units). */
+const wordmark = (color, scale, title = '') =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${186 * scale}" height="${26 * scale}" viewBox="0 0 186 26" fill="${color}">${title && `<title>${title}</title>`}<path d="${HOUSE}"${scale > 1 ? ` stroke="${color}" stroke-width=".5"` : ''}/><path d="${LETTERS}"/></svg>`;
 
-const brandRow = (color) => `
-  <div style="display:flex;align-items:center;gap:14px;color:${color}">
-    ${mark(color, 34)}
-    <span style="font-family:Sora;font-weight:600;font-size:21px;letter-spacing:.16em">LOCALHOUSELLM</span>
-  </div>`;
+/** The footer's logo file: the same squares and the same dense-screen touch-up as BrandMark. */
+const siteLogo = wordmark('#21241f', 10, 'LocalHouseLLM logo').replace(
+  ' stroke="#21241f" stroke-width=".5"/>',
+  ' class="h"/><style>.h{stroke:#21241f;stroke-width:0}@media(min-resolution:1.5dppx){.h{stroke-width:.5}}</style>',
+);
+
+const brandRow = (color) => `<div style="display:flex">${wordmark(color, 2)}</div>`;
 
 /** The Anvira mark on its cobalt, taken from the component so the two never drift apart. */
 const anviraSquares = () => {
@@ -128,10 +142,19 @@ const pages = {
 };
 
 // Same light as src/components/northstar/SignalField.tsx, in its settled state.
+const archivo = `<style>@font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; src: url(${asset('src/assets/fonts/north-star/archivo-latin-wdth-normal.woff2')}); }</style>`;
+const northStarLight = (w, h, cell = 7, dot = 4) => `<canvas id="c" width="${w}" height="${h}" style="position:absolute;inset:0"></canvas>
+      <script>
+        const B=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+        const s=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+        const L=(x,y)=>{const u=x+.16*Math.sin(y*3.1+.6)+.06*Math.sin(y*8.3+x*2.2);const f=Math.pow(.5+.5*Math.sin(u*13.5+Math.sin(y*2.4)*1.3),2.6)*.75+Math.pow(.5+.5*Math.sin(u*29-y*2.1),5)*.4;return Math.min(1,f*s(.3,.92,x+(.5-y)*.42)*(1-s(.42,.86,y))*1.15)};
+        const g=document.getElementById('c').getContext('2d');
+        for(let r=0;r<${Math.ceil(h / cell)};r++)for(let c=0;c<${Math.ceil(w / cell)};c++){const x=c/${Math.ceil(w / cell)},y=r/${Math.ceil(h / cell)},v=L(x,y);if(v<=(B[(r%8)*8+c%8]+.5)/64)continue;const d=L(x+.012,y)-L(x-.012,y);g.fillStyle=v>.62?'#fff':d>.05?'rgba(130,196,255,.8)':d<-.05?'rgba(255,112,64,.78)':'rgba(206,222,245,.6)';g.fillRect(c*${cell},r*${cell},${dot},${dot})}
+      </script>`;
 pages['og/north-star'] = `
     <body style="background:#000;color:#f4f6fa;position:relative;font-family:Archivo">
-      <style>@font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; src: url(${asset('src/assets/fonts/north-star/archivo-latin-wdth-normal.woff2')}); }</style>
-      <canvas id="c" width="1200" height="630" style="position:absolute;inset:0"></canvas>
+      ${archivo}
+      ${northStarLight(1200, 630)}
       <div style="position:absolute;inset:0;padding:60px 64px;display:flex;flex-direction:column">
         <div style="display:flex;align-items:center;gap:20px;font-size:32px;font-weight:580;font-stretch:116%;letter-spacing:-.01em">
           <img src="${asset('public/north-star-mark.svg')}" width="68" height="68">The North Star Project
@@ -139,19 +162,39 @@ pages['og/north-star'] = `
         <h1 style="margin-top:auto;font-size:84px;font-weight:560;font-stretch:122%;line-height:.99;letter-spacing:-.045em;max-width:1000px">Extract every bit of intelligence we can possibly get.</h1>
         <p style="margin-top:30px;font-size:25px;color:#a9b2c0">Long-term AI research by LocalHouseLLM</p>
       </div>
-      <script>
-        const B=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
-        const s=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
-        const L=(x,y)=>{const u=x+.16*Math.sin(y*3.1+.6)+.06*Math.sin(y*8.3+x*2.2);const f=Math.pow(.5+.5*Math.sin(u*13.5+Math.sin(y*2.4)*1.3),2.6)*.75+Math.pow(.5+.5*Math.sin(u*29-y*2.1),5)*.4;return Math.min(1,f*s(.3,.92,x+(.5-y)*.42)*(1-s(.42,.86,y))*1.15)};
-        const g=document.getElementById('c').getContext('2d');
-        for(let r=0;r<90;r++)for(let c=0;c<172;c++){const x=c/172,y=r/90,v=L(x,y);if(v<=(B[(r%8)*8+c%8]+.5)/64)continue;const d=L(x+.012,y)-L(x-.012,y);g.fillStyle=v>.62?'#fff':d>.05?'rgba(130,196,255,.8)':d<-.05?'rgba(255,112,64,.78)':'rgba(206,222,245,.6)';g.fillRect(c*7,r*7,4,4)}
-      </script>
     </body>`;
+
+/** Pictures with plain names at addresses that never change, so image search can find and keep them. */
+const centred = (background, inner) =>
+  `<body style="background:${background};display:grid;place-items:center">${inner}</body>`;
+const star = (size) => `<img src="${asset('public/north-star-mark.svg')}" width="${size}" height="${size}">`;
+/** The North Star light with its name, drawn fresh at any size; k scales the name and logo. */
+const northStarPoster = (w, h, k) => {
+  const dot = Math.round((w / 1600) * 4);
+  return `<body style="background:#000;color:#fff;position:relative">${archivo}${northStarLight(w, h, Math.round(dot * 1.75), dot)}
+      <div style="position:absolute;left:${84 * k}px;bottom:${76 * k}px;display:flex;align-items:center;gap:${30 * k}px;font:580 ${60 * k}px Archivo;font-stretch:116%;letter-spacing:-.02em">${star(118 * k)}The North Star Project</div></body>`;
+};
+const pictures = {
+  'images/localhousellm-logo': [1200, 1200, centred('#f4f0ea', house('#000', 26 * 33))],
+  'images/localhousellm-logo-with-name': [1600, 640, centred('#f4f0ea', wordmark('#000', 7))],
+  'images/localhousellm-logo-with-name-white': [1600, 640, centred('#000', wordmark('#fff', 7))],
+  'images/north-star-project-logo': [1200, 1200, centred('#000', star(860))],
+  'images/north-star-project-logo-with-name': [
+    1600,
+    640,
+    centred(
+      '#000',
+      `${archivo}<div style="display:flex;align-items:center;gap:52px;color:#fff;font:580 92px Archivo;font-stretch:116%;letter-spacing:-.02em">${star(210)}The North Star Project</div>`,
+    ),
+  ],
+  'images/north-star-project': [3840, 2160, northStarPoster(3840, 2160, 2.4)],
+  'images/anvira-logo': [1200, 1200, centred('#f4f7ff', `<img src="${asset('src/assets/anvira/icon-anvira.svg')}" width="1200" height="1200">`)],
+};
 
 const icon = (size, radius) => `
   <body style="background:transparent">
-    <div style="width:${size}px;height:${size}px;border-radius:${radius}px;background:#1f1d1a;display:grid;place-items:center">
-      ${mark('#f4f0ea', Math.round(size * 0.78))}
+    <div style="width:${size}px;height:${size}px;border-radius:${radius}px;background:#f4f0ea;display:grid;place-items:center">
+      ${house('#000', Math.round(size * 0.72))}
     </div>
   </body>`;
 
@@ -165,7 +208,7 @@ const icons = {
 
 const work = mkdtempSync(join(tmpdir(), 'lh-og-'));
 const shoot = (name, html, w, h) => {
-  const file = join(work, `${name.replace(/\//g, '_')}.html`);
+  const file = join(work, `${name.replace(/[\\/:]/g, '_')}.html`);
   writeFileSync(file, `<!doctype html><html><head><meta charset="utf-8"><style>${base}</style></head>${html}</html>`);
   const target = resolve(out, `${name}.png`);
   mkdirSync(dirname(target), { recursive: true });
@@ -186,8 +229,20 @@ const shoot = (name, html, w, h) => {
 
 try {
   const only = process.argv.slice(2);
-  const wanted = ([name]) => !only.length || only.includes(name);
+  if (only[0] === 'poster') {
+    const [, w, h, k, target] = only;
+    shoot(resolve(target).replace(/\.png$/, ''), northStarPoster(+w, +h, +k), +w, +h);
+    rmSync(work, { recursive: true, force: true });
+    process.exit(0);
+  }
+  const wanted = ([name]) => !only.length || only.some((o) => name === o || (o.endsWith('/') && name.startsWith(o)));
+  if (wanted(['images/localhousellm-logo'])) {
+    mkdirSync(resolve(out, 'images'), { recursive: true });
+    writeFileSync(resolve(out, 'images/localhousellm-logo.svg'), siteLogo + '\n');
+    copyFileSync(resolve(root, 'src/assets/anvira-notes/icon-anvira-notes.webp'), resolve(out, 'images/anvira-notes-logo.webp'));
+  }
   for (const [name, html] of Object.entries(pages).filter(wanted)) shoot(name, html, 1200, 630);
+  for (const [name, [w, h, html]] of Object.entries(pictures).filter(wanted)) shoot(name, html, w, h);
   for (const [name, [size, html]] of Object.entries(icons).filter(wanted)) shoot(name, html, size, size);
 } finally {
   rmSync(work, { recursive: true, force: true });

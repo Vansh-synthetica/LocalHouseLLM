@@ -289,7 +289,8 @@
 .ns-success li:nth-child(4) { padding-bottom: 108px; border-top-color: var(--ns-ember); }
 .ns-success p { margin-top: 6px !important; }
 .ns-signoff { display: flex; align-items: center; gap: 28px; margin-top: clamp(80px, 9vw, 136px); }
-.ns-signoff__mark { width: 72px; height: 72px; flex: none; color: #fff; }
+/* the picture has its own black margin around the star, pulled back in here */
+.ns-signoff__mark { width: 100px; height: 100px; margin: -14px; flex: none; }
 .ns main .ns-signoff p { color: var(--ns-ink); font-size: clamp(1.3rem, 2.3vw, 2rem); font-stretch: 112%; font-weight: 520; line-height: 1.3; letter-spacing: -0.02em; }
 
 /* ---------- motion ----------
@@ -321,8 +322,9 @@
 @keyframes ns-beam { from { opacity: 0; transform: scale(0); } }
 @keyframes ns-draw { from { stroke-dashoffset: 1; } }
 .ns-mark__beam { transform-box: view-box; transform-origin: 32px 32px; }
-.ns-hero .ns-mark__beam, .ns-anim .ns-signoff[data-seen] .ns-mark__beam { animation: ns-beam 0.9s var(--ns-ease) 0.15s both; }
-.ns-anim .ns-signoff:not([data-seen]) .ns-signoff__mark { opacity: 0; }
+.ns-hero .ns-mark__beam { animation: ns-beam 0.9s var(--ns-ease) 0.15s both; }
+.ns-anim .ns-signoff__mark { transition: opacity 0.8s ease, transform 0.9s var(--ns-ease); }
+.ns-anim .ns-signoff:not([data-seen]) .ns-signoff__mark { opacity: 0; transform: scale(0.4); }
 
 @keyframes ns-blink { 50% { opacity: 0.25; } }
 .ns-latest b::before {

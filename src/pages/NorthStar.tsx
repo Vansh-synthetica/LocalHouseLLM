@@ -199,7 +199,11 @@ const NorthStar = () => {
           alternateName: 'Maximum Intelligence Extraction',
           url: 'https://localhousellm.com/north-star',
           foundingDate: northStarStarted,
-          logo: 'https://localhousellm.com/north-star-mark.svg',
+          logo: 'https://localhousellm.com/images/north-star-project-logo.png',
+          image: [
+            'https://localhousellm.com/images/north-star-project.png',
+            'https://localhousellm.com/images/north-star-project-logo.png',
+          ],
           description:
             'A long-term research programme on extracting, amplifying and developing the useful intelligence of AI models of every size, architecture and modality.',
           parentOrganization: { '@id': 'https://localhousellm.com/#organization' },
@@ -539,7 +543,15 @@ const NorthStar = () => {
             ))}
           </ol>
           <div className="ns-signoff" data-reveal>
-            <NorthStarMark className="ns-signoff__mark" />
+            {/* a real picture, not a drawing, so image search can find the logo on this page */}
+            <img
+              src="/images/north-star-project-logo.png"
+              alt="The North Star Project logo by LocalHouseLLM"
+              width="1200"
+              height="1200"
+              loading="lazy"
+              className="ns-signoff__mark"
+            />
             <p>
               We don’t know which methods will win, or how far this goes.
               <br />

@@ -115,7 +115,11 @@ for (const route of siteRoutes) {
   write(resolve(dist, mdPath(route.path).slice(1)), md);
   markdown.push({ path: route.path, url, title, description, updated: lastmodFor(route), md });
 
-  const images = [...new Set([...html.matchAll(/<img[^>]+src="(\/assets\/[^"]+\.(?:png|jpe?g|webp))"/g)].map((m) => m[1]))];
+  // Every picture the page shows, plus its share image.
+  const shareImage = head.match(/property="og:image" content="https:\/\/localhousellm\.com([^"]+)"/)?.[1];
+  const shown = [...html.matchAll(/<img[^>]+src="(\/(?:assets|images)\/[^"]+\.(?:png|jpe?g|webp|svg))"/g)].map((m) => m[1]);
+  const images = [...new Set([...shown, ...(shareImage ? [shareImage] : [])])];
+  for (const src of images) if (!existsSync(resolve(dist, src.slice(1)))) problems.push(`${route.path}: picture ${src} does not exist`);
   rendered.push({ route, images, lastmod: lastmodFor(route) });
 }
 
@@ -132,7 +136,7 @@ if (problems.length) {
   process.exit(1);
 }
 
-// ---- sitemap.xml (with image entries for pages that show product screenshots) ----
+// ---- sitemap.xml (with an entry for every picture each page shows) ----
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -369,6 +373,7 @@ lines.push('# Prerendered pages (also match the same path with a trailing slash)
 for (const { path } of siteRoutes) if (path !== '/') lines.push(`${path}  ${pageUrl(path)}  200`);
 lines.push('', '# Legacy URLs (permanent)');
 for (const [from, to] of legacyRedirects) lines.push(`${from}  ${to}  301`);
+lines.push('', '# Tools that ask for the old icon address', '/favicon.ico  /favicon.png  200');
 lines.push('', '# Browser-only app routes (auth + dashboard) use a noindex shell');
 for (const p of appOnlyPaths) lines.push(`${p}  /app.html  200`);
 write(resolve(dist, '_redirects'), lines.join('\n') + '\n');

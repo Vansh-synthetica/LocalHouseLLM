@@ -50,6 +50,7 @@ You are welcome here. Nothing public is blocked, and nothing below needs a key o
 ## Company
 
 - [About](https://localhousellm.com/about): Why LocalHouseLLM exists, how the architecture is designed, who builds it, and how to contact the team.
+- [Logos and pictures](https://localhousellm.com/brand): The official LocalHouseLLM, North Star Project, Anvira and Anvira Notes logos, and app screenshots.
 - [FAQ](https://localhousellm.com/faq): Direct answers about LocalHouseLLM, its apps, AICL, ORCHA and the stack.
 - Contact: contact@localhousellm.com
 - Founder: Vansh Bukkarwal

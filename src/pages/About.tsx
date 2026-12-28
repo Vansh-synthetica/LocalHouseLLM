@@ -198,6 +198,16 @@ const About = () => {
                   <p className="technical-label">Location</p>
                   <p className="text-muted-foreground mt-1">India</p>
                 </div>
+                <div>
+                  <p className="technical-label">Press</p>
+                  <p className="text-muted-foreground mt-1">
+                    Writing about us? Use our{' '}
+                    <Link to="/brand" className="text-foreground underline decoration-1 underline-offset-4 hover:decoration-2">
+                      logos and pictures
+                    </Link>
+                    .
+                  </p>
+                </div>
               </div>
             </div>
 

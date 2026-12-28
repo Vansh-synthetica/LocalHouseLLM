@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import BrandMark from './system/BrandMark';
 
 const linkClass =
@@ -37,6 +37,8 @@ const FooterColumn = ({
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  // The black pages recolour the footer, so they need the logo that follows the text colour.
+  const isBlackPage = /^\/(stack|north-star)(\/|$)/.test(useLocation().pathname);
 
   return (
     <footer className="mt-8 border-t border-border bg-background">
@@ -44,7 +46,12 @@ const Footer = () => {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12 pb-14 border-b border-border/70">
           <div className="space-y-5 max-w-sm">
             <Link to="/" className="inline-flex items-center" aria-label="\ocalhousellm home">
-              <BrandMark />
+              {isBlackPage ? (
+                <BrandMark />
+              ) : (
+                // the same drawing as a real file, so image search can find the logo
+                <img src="/images/localhousellm-logo.svg" alt="LocalHouseLLM logo" width="186" height="26" className="block shrink-0" />
+              )}
             </Link>
             <p className="text-[13px] text-muted-foreground leading-relaxed font-sans">
               Open, modular infrastructure for local and decentralized AI — built so intelligence

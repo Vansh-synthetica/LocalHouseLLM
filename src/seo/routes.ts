@@ -52,6 +52,7 @@ export const siteRoutes: SiteRoute[] = [
   },
   page('/docs', 'src/pages/Docs.tsx', '2026-09-12', 'monthly', 0.8),
   page('/about', 'src/pages/About.tsx', '2026-09-22', 'monthly', 0.8),
+  page('/brand', 'src/pages/Brand.tsx', '2026-12-29', 'monthly', 0.7),
   page('/faq', 'src/pages/Faq.tsx', '2026-09-12', 'monthly', 0.7),
   page('/archive', 'src/pages/Archive.tsx', '2026-09-12', 'weekly', 0.85),
   ...archive.map((e) => ({
@@ -75,6 +76,8 @@ export const appOnlyPaths = [
 export const legacyRedirects: [from: string, to: string][] = [
   ['/mission', '/about#mission'],
   ['/vision', '/about'],
+  ['/logo', '/brand'],
+  ['/press', '/brand'],
   ['/contact', '/about#contact'],
   ['/work-with-us', '/about'],
   ['/stack/aicl', '/stack#aicl'],
