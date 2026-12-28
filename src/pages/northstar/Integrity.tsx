@@ -226,6 +226,7 @@ const Integrity = () => (
     crumb="Integrity"
     heading="Prove us wrong, and we’ll publish it."
     intro="These policies apply to everyone who works on North Star, including us."
+    field="repeat"
   >
     <div className="ns-shell nr-doc">
       <aside className="nr-doc__side" aria-label="Policies">

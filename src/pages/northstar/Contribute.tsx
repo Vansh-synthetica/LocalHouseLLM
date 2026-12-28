@@ -22,7 +22,7 @@ const Contribute = () => (
         </Link>
       </>
     }
-    field
+    field="gather"
   >
     <section className="ns-section" id="areas">
       <div className="ns-shell">

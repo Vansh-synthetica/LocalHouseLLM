@@ -39,6 +39,7 @@ const Opportunity = () => {
       parent={{ name: 'Opportunities', path: '/north-star/opportunities' }}
       heading={o.title}
       intro={o.summary}
+      field="orbit"
     >
       <div className="ns-shell nr-doc">
         <aside className="nr-doc__side" aria-label="About this opportunity">

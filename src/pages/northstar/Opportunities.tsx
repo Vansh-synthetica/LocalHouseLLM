@@ -22,7 +22,7 @@ const Opportunities = () => {
       crumb="Opportunities"
       heading="Research you can join."
       intro="North Star is open to people outside LocalHouseLLM. Each programme below says what it is trying to find out, what you would do and how your work will be reviewed."
-      field
+      field="signal"
     >
       {(['Open', 'Upcoming', 'Closed'] as const).map((status) => {
         const list = by(status);

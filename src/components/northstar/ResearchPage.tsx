@@ -3,6 +3,7 @@ import CleanLayout from '@/components/CleanLayout';
 import SEO from '@/components/SEO';
 import ResearchMenu from '@/components/northstar/ResearchMenu';
 import SignalField from '@/components/northstar/SignalField';
+import type { FieldShape } from '@/components/northstar/fieldShapes';
 import Words from '@/components/northstar/Words';
 import { useBlackPage } from '@/hooks/useBlackPage';
 import { useReveal } from '@/hooks/useReveal';
@@ -22,8 +23,8 @@ interface ResearchPageProps {
   intro?: ReactNode;
   /** Buttons under the introduction. */
   actions?: ReactNode;
-  /** The moving light from the North Star page, for the pages people land on first. */
-  field?: boolean;
+  /** The North Star light, in a shape of this page's own. Left out on forms, where it would distract. */
+  field?: FieldShape;
   /** Breadcrumb name, when the heading is a sentence. */
   crumb: string;
   /** A page between North Star and this one. */
@@ -69,7 +70,7 @@ const ResearchPage = ({ path, title, description, heading, intro, actions, field
       />
 
       <header className="nr-hero">
-        {field && <SignalField className="nr-hero__field" />}
+        {field && <SignalField className="nr-hero__field" shape={field} />}
         <ResearchMenu />
         <div className="ns-shell nr-hero__inner">
           <h1>

@@ -18,7 +18,7 @@ const Projects = () => {
       crumb="Projects"
       heading="Projects, and where each one stands."
       intro="A project is listed here only once it exists. If nothing is running or nothing has been found, its entry says so."
-      field
+      field="tracks"
     >
       <section className="ns-section" id="directory">
         <div className="ns-shell">

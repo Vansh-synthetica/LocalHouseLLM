@@ -18,7 +18,7 @@ const Partners = () => (
         Send an enquiry
       </a>
     }
-    field
+    field="strands"
   >
     <section className="ns-section" id="collaborations">
       <div className="ns-shell">

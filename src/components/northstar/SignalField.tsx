@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { FIELD_SHAPES, type FieldShape } from './fieldShapes';
 
 /**
  * Backdrop: light drawn in square pixels. Once scrolled into view it resolves out of
@@ -20,27 +21,14 @@ const TONES = {
   day: { core: [34, 30, 28, 225], rise: [88, 112, 76, 215], fall: [196, 98, 62, 215], dim: [120, 108, 92, 135] },
 };
 
-const smooth = (a: number, b: number, v: number) => {
-  const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
+interface SignalFieldProps {
+  className?: string;
+  tone?: keyof typeof TONES;
+  /** What the light draws. Each North Star page has its own; see fieldShapes.ts. */
+  shape?: FieldShape;
+}
 
-/**
- * Brightness 0–1 at a point; x and y run 0–1 across the field, t is seconds. Folded bands
- * of light, brightest top right. `pull` (0–1) is how close the pointer is.
- */
-const light = (x: number, y: number, t: number, pull: number) => {
-  const falloff = smooth(0.3, 0.92, x + (0.5 - y) * 0.42) * (1 - smooth(0.42, 0.86, y));
-  if (falloff <= 0) return 0;
-  const bend = 0.16 * Math.sin(y * 3.1 + 0.6 + 0.5 * Math.sin(t * 0.31)) + 0.06 * Math.sin(y * 8.3 + x * 2.2 + t * 0.5);
-  const u = x + bend + pull * 0.045;
-  const folds =
-    Math.pow(0.5 + 0.5 * Math.sin(u * 13.5 + Math.sin(y * 2.4) * 1.3 + 0.8 * Math.sin(t * 0.23)), 2.6) * 0.75 +
-    Math.pow(0.5 + 0.5 * Math.sin(u * 29 - y * 2.1 + t * 0.35), 5) * 0.4;
-  return Math.min(1, (folds + pull * 0.4) * falloff * 1.15);
-};
-
-const SignalField = ({ className, tone = 'night' }: { className?: string; tone?: keyof typeof TONES }) => {
+const SignalField = ({ className, tone = 'night', shape = 'folds' }: SignalFieldProps) => {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -49,6 +37,7 @@ const SignalField = ({ className, tone = 'night' }: { className?: string; tone?:
     if (!canvas || !ctx) return;
 
     const { core, rise, fall, dim } = TONES[tone];
+    const light = FIELD_SHAPES[shape];
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // one pixel here per cell of light, scaled up and cut into dots when drawn
     const small = document.createElement('canvas');
@@ -103,7 +92,7 @@ const SignalField = ({ className, tone = 'night' }: { className?: string; tone?:
             const dy = (r / rows - pointer.y) * aspect;
             pull = pointer.near * Math.exp(-(dx * dx + dy * dy) * 70);
           }
-          values[r * cols + c] = light(from + (c / cols) * (1 - from), r / rows, t, pull);
+          values[r * cols + c] = light(from + (c / cols) * (1 - from), r / rows, t, pull, aspect);
         }
       }
       for (let r = 0; r < rows; r++) {
@@ -202,7 +191,7 @@ const SignalField = ({ className, tone = 'night' }: { className?: string; tone?:
       window.removeEventListener('pointermove', onPointer);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [tone]);
+  }, [tone, shape]);
 
   return <canvas ref={ref} className={className} aria-hidden="true" />;
 };
