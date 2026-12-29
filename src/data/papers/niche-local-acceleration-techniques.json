@@ -1,0 +1,299 @@
+[
+[
+"h2",
+"Executive Summary"
+],
+[
+"p",
+"Recent work reveals a wealth of niche techniques for locally accelerating large models beyond the familiar tools. These include radical quantization schemes (1-bit weights, learned rotations), exotic KV-cache tricks (“paged” KV memory and CPU prefetching), speculative/early-exit decoding hacks, in-browser inference engines, and other under-the-radar optimizations. Many of these ideas appear only in late-2024/2025 papers, blog posts, or low-key repos, not yet widely benchmarked or packaged. They promise orders-of-magnitude speedups or memory savings in special cases."
+],
+[
+"p",
+"For example, “PagedAttention” (inspired by OS virtual memory) shatters the KV cache into small 16–32 token blocks to eliminate wasted GPU memory (yielding ~24x throughput gains). SpeCache migrates the full KV cache to RAM and speculatively prefetches needed keys/values from CPU to GPU. KV-Distill trains a compact adaptor to compress long-context KV into tiny summaries. On quantization, OneBit squeezes weights to 1 bit plus two low-dim vectors, and SpinQuant/QuaRot apply learned rotations to minimize quantization outliers. On decoding, novel self-speculative methods like SWIFT skip internal layers dynamically, or use lightweight draft blocks via “mixture of attentions” or layer-exiting (e.g. LayerSkip). Web-browser-based engines like WebLLM show that GPU-accelerated local inference is feasible in WebGPU, achieving ~80% of native speed. Each approach is immature and highly specialized, but collectively they sketch an emerging “underground” landscape of clever tricks and one-off hacks that everyday users rarely hear about."
+],
+[
+"h2",
+"Taxonomy of Obscure Local-LLM Optimization Families"
+],
+[
+"p",
+"Memory & KV-cache hacks: paged KV caching, KV eviction/eviction learning, RAM offloading with prefetch (SpeCache), learnable context compression (KV-Distill), KV quantization (TurboQuant to 3 bits), etc."
+],
+[
+"p",
+"Quantization / compression tricks: extreme low-bit formats beyond GPTQ. Examples: OneBit 1-bit weight quantization plus two small full-precision vectors, SpinQuant (learned rotation matrices), QuaRot (Hadamard transforms for outlier-free 4-bit inference), and many niche PTQ methods from late-2024 workshops."
+],
+[
+"p",
+"Attention and decoding shortcuts: unusual sparse/early-exit layers or token pruning, including self-speculative methods (SWIFT dynamically skips intermediate layers as a draft model), Mixture of Attentions (multi-layer context for a better draft model), EESD (early-exit layers in draft generation with Thompson sampling), and LayerSkip (layer-drop + early-exit training)."
+],
+[
+"p",
+"Inferencing & runtime engines: browser/edge platforms and compilers, e.g. WebLLM (WebGPU/WebAssembly engine running quantized 1–8B models at ~80% of native speed), MLC-LLM, and experimental torch.compile hooks."
+],
+[
+"p",
+"Kernel/compiler experiments: highly experimental custom CPU/GPU kernels for ultra-low bits (e.g. Intel AI-PC/GPU 1–2 bit kernels), or graph-lowering hacks."
+],
+[
+"h2",
+"Detailed Entries for Notable Methods"
+],
+[
+"h3",
+"Paged KV Cache (“PagedAttention”)"
+],
+[
+"p",
+"Inspired by OS virtual memory, PagedAttention splits each request’s KV cache into small fixed-size blocks (16–32 tokens) instead of one big slab, eliminating huge wasted allocations when sequences end early. GPU kernels gather via an indirection table (a page table so the model only holds what it actually needs). Origin: engineered in vLLM, documented in engineering blog posts. Benefits: ~24x throughput gain claimed on some workloads, 60–80% memory savings over naive allocation, crucial for long-context inference. Drawbacks: adds a level of indirection (~1% slowdown in tight loops), some complexity, requires engine support. Maturity: ★★★★ (stable), shipping in vLLM, TRT-LLM, SGLang; considered “table stakes” for production. Hardware: GPU (HBM) focused. Stability: ★★★★. Obscurity: niche-to-known — well-known to inference engineers but largely invisible outside that circle."
+],
+[
+"h3",
+"SpeCache (Speculative KV Cache Offloading)"
+],
+[
+"p",
+"Offloads the entire KV cache to CPU RAM, freeing GPU memory, and speculatively prefetches the parts needed next using a low-bit “shadow” copy in GPU to predict which keys/values will be used. Origin: ArXiv Mar 2025 (Jie et al.). Benefits: virtually unbounded context length without dropping tokens, no retraining, can compress KV by ~10x without loss. Drawbacks: complex CPU-GPU orchestration; potential latency from PCIe unless prefetching works well. Maturity: ★★ (experimental, no public library yet). Obscurity: hidden gem."
+],
+[
+"h3",
+"KV-Distill (Learnable KV Compression)"
+],
+[
+"p",
+"Deeply compresses the KV cache by training a small adapter: after some context, distills the full cache into a much smaller learned summary via KL-divergence matching (teacher = full cache, student = compressed cache). Origin: ArXiv Mar 2025 (Chari et al.). Benefits: “nearly lossless” compression — up to 99% KV size reduction for some tasks, with almost no drop in QA/summarization performance. Drawbacks: requires fine-tuning/adapter training, task/domain-specific. Maturity: ★★ (research-stage). Obscurity: hidden gem."
+],
+[
+"h3",
+"TurboQuant (KV-Cache Quantization)"
+],
+[
+"p",
+"Quantizes KV cache values aggressively (to 3 bits) using trained quantizers on the KV key/value matrices themselves, shrinking memory by ~5x. Origin: attributed to Google research (ICLR 2026, per a blog mention). Benefits: compresses KV to fit larger contexts on hardware, adapts quantization to the temporal nature of KV data. Drawbacks: new — unknown impact on accuracy, may require calibration. Maturity: ★ (concept-stage, pre-publication mention). Obscurity: deep underground."
+],
+[
+"h3",
+"OneBit Quantization"
+],
+[
+"p",
+"An extreme 1-bit weight quantization: each weight is ±1 bit, plus two small floating-point “value” vectors per matrix to recover scale. Origin: ArXiv 2024, code on GitHub, tested on LLaMA-7B/13B. Benefits: 1-bit storage (4x lower memory than 4-bit GPTQ); paper reports <3-point accuracy loss on Llama-2-7B vs full precision (gap of 2.9 points on MMLU). Drawbacks: requires fine-tuning/calibration; some accuracy loss remains; implementation not mainstream. Maturity: ★★ (research prototype, code exists but few users). Obscurity: known to specialists."
+],
+[
+"h3",
+"SpinQuant (Rotation-Aware Quantization)"
+],
+[
+"p",
+"Improves post-training quantization by applying learned rotation (orthogonal transforms) to activations/weights to reduce outliers, enabling more uniform distributions for lower quantization error. Origin: ICLR 2025 (Liu et al.), code by MetaResearch. Benefits: with 4-bit PTQ on weight+activations+KV cache, reduces accuracy gap to full precision by >25 points vs naive methods; beats concurrent QuaRot on Llama-3 8B. Drawbacks: needs extra rotation computations and training to find rotations; limited open adoption yet. Maturity: ★★★ (published code, 90+ stars). Obscurity: known to specialists."
+],
+[
+"h3",
+"SWIFT (Self-Speculative Decoding)"
+],
+[
+"p",
+"Accelerates LLM decoding without any secondary model by skipping certain Transformer layers on the fly — the model acts as its own “draft” using fewer layers for some tokens, then the full model verifies. No extra model or training needed. Origin: ArXiv Oct 2024 (Xia et al., HKPolyU; code available). Benefits: plug-and-play speedup ~1.3–1.6x across tasks, same final output, easy to integrate on any LLM. Drawbacks: heuristic, modest speedups, can be task-specific. Maturity: ★★ (early research with released code). Obscurity: niche."
+],
+[
+"h3",
+"Mixture-of-Attentions (Speculative Decoding 2.0)"
+],
+[
+"p",
+"An advanced speculative decoding scheme where the draft model’s architecture attends to hidden states from all layers of the full LLM (addressing “partial observability”), replacing a simple small drafter. Also supports client-server mode with local draft and remote LLM. Origin: ICLR 2025 (Zimmer et al., ALOHA Lab). Benefits: ~10% faster than EAGLE-2 and 25% longer accepted drafts in single-device mode; resilient in client-server/disconnected modes. Drawbacks: more complex draft-model design, possibly more overhead. Maturity: ★★ (ICLR paper, likely code in ALOHA’s repo). Obscurity: hidden gem."
+],
+[
+"h3",
+"EESD (Early-Exiting Speculative Decoding)"
+],
+[
+"p",
+"Combines early-exit at intermediate layers with speculative decoding: draft tokens generated by a truncated model (first N layers), verified by the full model, with Thompson sampling dynamically selecting draft length. Origin: ACL 2024 Findings (Liu et al., Meituan/Meta). Benefits: lossless acceleration, reported speedups >2x on 13B/70B models, improving on Self-SD and Medusa benchmarks (1.73–2.29x speedups reported vs some baselines). Drawbacks: more complex system, requires training exit heads/self-distillation, added hyperparameters. Maturity: ★★ (published research code). Obscurity: niche."
+],
+[
+"h3",
+"LayerSkip (Layer-Drop + Early-Exit Training)"
+],
+[
+"p",
+"An end-to-end training recipe that trains an LLM with layer-wise dropout plus intermediate exit losses, creating a “slimmable” model that supports early exiting with minimal accuracy loss, then uses self-speculative decoding at inference (early-exit draft, remaining layers verify). Origin: ACL 2024 (Meta AI), code open-sourced. Benefits: speedups ~1.34–2.16x on summarization, coding, etc., no auxiliary models needed (unified network); up to 2.16x on CNN/DailyMail summarization and ~1.8x on code generation with maintained accuracy. Drawbacks: requires retraining/fine-tuning from scratch, many extra hyperparameters, possible quality reduction if not tuned carefully. Maturity: ★★★ (published with code, real data and tasks tested). Obscurity: known to specialists."
+],
+[
+"h3",
+"WebLLM (In-Browser LLM Inference)"
+],
+[
+"p",
+"Runs LLM inference entirely in a standard web browser using WebGPU/WebAssembly, leveraging GPU acceleration within the browser for fully local, privacy-preserving LLM apps. A JavaScript/TypeScript engine exposing an OpenAI-like API, using ML compilers (MLC-LLM, TVM) to JIT-compile transformer kernels for WebGPU and WebAssembly for CPU parts. Origin: ArXiv Dec 2024 (Lu et al., MLC team); GitHub: mlc-ai/web-llm. Benefits: no server needed, runs quantized 1–8B models on any device’s GPU, performance ~80% of native MLC-LLM on the same hardware, broadens access. Drawbacks: still slower than native, limited by WebGPU maturity, models limited to small/medium size, WASM memory limits apply. Maturity: ★★★★ (open-source production-quality framework, used in demos). Obscurity: niche — known in WebGPU/ML circles but outside mainstream ML usage."
+],
+[
+"h2",
+"Comparison Highlights"
+],
+[
+"table",
+[
+[
+"Method",
+"Category",
+"Speedup / Benefit",
+"Drawback",
+"Stability",
+"Obscurity"
+],
+[
+"Paged KV Cache",
+"Memory paging / KV cache",
+"Up to 24x throughput by eliminating waste",
+"Kernel complexity; ~1% indirection cost",
+"★★★★ (vLLM, TRT)",
+"Known to specialists"
+],
+[
+"SpeCache",
+"KV prefetch/offload",
+"Virtually infinite context (10x KV comp.), no loss",
+"Adds latency complexity, PCIe overhead",
+"★★",
+"Deep gem"
+],
+[
+"KV-Distill",
+"Learnable cache comp.",
+"~99% length reduction, near-original accuracy",
+"Requires training; per-domain",
+"★★",
+"Hidden"
+],
+[
+"TurboQuant",
+"KV quantization",
+"~5x KV reduction (3-bit)",
+"New, possible accuracy drop",
+"★",
+"Deep gem"
+],
+[
+"OneBit",
+"Weight quantization",
+"1-bit weights (~4x smaller); small accuracy loss",
+"Needs ad-hoc training",
+"★★",
+"Known-niche"
+],
+[
+"SpinQuant",
+"Rotation quantization",
+"4-bit → near FP accuracy, outlier handling",
+"Extra rotation ops; training",
+"★★★",
+"Known-niche"
+],
+[
+"SWIFT",
+"Speculative decoding",
+"~1.3–1.6x speedup (no extra model)",
+"Task-tuning needed",
+"★★",
+"Niche"
+],
+[
+"Mixture of Attentions",
+"Speculative decoding",
+"~9–25% better than previous best",
+"Complex architecture",
+"★★",
+"Hidden"
+],
+[
+"EESD",
+"Speculative decoding",
+"~1.7–2.3x (13B/70B)",
+"Needs exit heads, training",
+"★★",
+"Niche"
+],
+[
+"LayerSkip",
+"Training/early-exit",
+"1.3–2.16x on tasks",
+"Must retrain from scratch",
+"★★★",
+"Known"
+],
+[
+"WebLLM",
+"Edge/browser GPU",
+"~0.8x native on same device",
+"Limited model sizes",
+"★★★★",
+"Niche"
+]
+]
+],
+[
+"h2",
+"Rankings by Stability and Obscurity"
+],
+[
+"p",
+"★★★★★ Production: Paged KV Cache — widely adopted in high-throughput engines. WebLLM Engine — production-quality open source. ★★★★ Stable: LayerSkip (Meta code, reproducible), SpinQuant (Meta repo, newer). ★★★ Useful/Niche: SpinQuant, speculative decoding base forms (SWIFT, Mixture of Attentions). ★★ Experimental: SpeCache, KV-Distill, TurboQuant, EESD. ★ Research prototype: OneBit, Mixture of Attentions internals."
+],
+[
+"p",
+"Obscurity scale (Known to Specialists → Deep Underground): Known to Specialists — LayerSkip, SpinQuant, OneBit, PagedAttention. Niche — SWIFT, WebLLM, EESD. Hidden Gem — KV-Distill, Mixture-of-Attn, TurboQuant. Deep Underground — SpeCache, KV-paging edge cases, etc."
+],
+[
+"h2",
+"Abandoned or Forgotten Projects"
+],
+[
+"p",
+"Even well-known ideas have obscure siblings. Early research VQ-LLM (vector-quantized compressed LLM) faded from view despite initial promise. Some low-star repos (experimental CUDA kernels on older hardware, early-2023 LLAMA quant tweaks) are stale. Notable: an experimental C++ inference engine mentioned on a tech forum, now abandoned. KVPruner and ShadowKV papers (2024) got little traction. As mainstream frameworks matured, many homebrewed “scale-out CPU+GPU” or “pager” hacks were shelved, though they appear now in blogs and should be remembered."
+],
+[
+"h2",
+"Hidden Gems Worth Watching"
+],
+[
+"p",
+"Private Pre-Compute: predictor networks for KV prefill, such as CacheGen — rarely mentioned but promising."
+],
+[
+"p",
+"SpecDec Variants: many ACL/ICML’25 speculative-decoding papers (Cacheback, Gumiho, CLaSp, DReSD, SpeCache) — early but could yield practical gains."
+],
+[
+"p",
+"Hardware-specific hacks: analog-chip and specialized NPU scheduling approaches, mostly in product literature."
+],
+[
+"p",
+"Emerging quant methods: “Homogeneous Keys, Heterogeneous Values” — a quirky KV asymmetry idea; TurboQuant for KV; other ICLR/NeurIPS 2025 PTQ papers."
+],
+[
+"h2",
+"Research Gaps and Trends"
+],
+[
+"p",
+"Open questions include: Generality — can schemes like LayerSkip or KV-Distill work across many model families (instruction-tuned, Llama-X variants, etc.)? Composability — can we combine PagedAttention with SpeCache, or quantization with speculative decoding? Tooling — nearly all are one-offs; a unified benchmarking effort is lacking. On the horizon: combining retrieval/prefix reuse with these tricks, more network/hierarchical caching, and AI-guided scheduling, along with emerging “AI+AI” loops (models assisting their own inference)."
+],
+[
+"h2",
+"Practical Recommendations"
+],
+[
+"p",
+"For practitioners curious about obscure speedups: start with Paged KV caching (often already available in vLLM/TensorRT) and simple speculative decoding (e.g. NVIDIA EAGLE or open-source drafts). Then experiment with early exit (LayerSkip/EESD) if willing to re-train models. OneBit or SpinQuant can be tried on smaller models if extreme compression is needed (source code available). If targeting edge/browsers, WebLLM is worth a try. More bleeding-edge: consider writing an implementation of SpeCache or TurboQuant if RAM is your bottleneck."
+],
+[
+"h2",
+"References"
+],
+[
+"p",
+"Key references include cited papers and sources referenced above: arXiv/ACL papers (e.g. LayerSkip, Mixture-of-Attn) and GitHub repos (e.g. SpinQuant, WebLLM, OneBit). This report focuses on primary sources when available, or reputable engineering write-ups."
+]
+]

@@ -192,7 +192,7 @@ const NorthStar = () => {
   return (
     <CleanLayout className={animated ? 'ns ns-anim' : 'ns'}>
       <SEO
-        title="The North Star Project: Maximum Intelligence Extraction | LocalHouseLLM"
+        title="The North Star Project: Open AI Research | LocalHouseLLM"
         description="North Star is LocalHouseLLM's long-term research into how much more AI models can do than ordinary use reveals. See the work, follow updates and help."
         canonical="https://localhousellm.com/north-star"
         ogImage="https://localhousellm.com/og/north-star.png"

@@ -1,4 +1,5 @@
 import { archive } from '@/data/archive';
+import { paperText } from '@/data/papers';
 import { opportunities, opportunityPath } from '@/data/northStarResearch';
 import { releaseProducts } from '@/data/releases';
 
@@ -71,7 +72,7 @@ export const siteRoutes: SiteRoute[] = [
   page('/archive', 'src/pages/Archive.tsx', '2026-09-12', 'weekly', 0.85),
   ...archive.map((e) => ({
     path: `/archive/${e.slug}`,
-    sources: ['src/data/archive.ts'],
+    sources: ['src/data/archive.ts', ...(paperText[e.slug] ? [`src/data/papers/${e.slug}.json`] : [])],
     fallbackLastmod: e.date,
     changefreq: 'yearly' as const,
     priority: 0.7,
@@ -102,6 +103,10 @@ export const legacyRedirects: [from: string, to: string][] = [
   ['/stack/modules', '/stack#modules'],
   ['/nomi', '/stack#memory'],
   ['/products', '/anvira'],
+  // Early Anvira model pages that Google still knows.
+  ['/anvira/h1', '/anvira'],
+  ['/anvira/o1', '/anvira'],
+  ['/anvira/o1e', '/anvira'],
   ['/mobile', '/anvira-notes/mobile'],
   ['/ios', '/anvira-notes/mobile'],
   ['/iphone', '/anvira-notes/mobile'],
@@ -117,6 +122,7 @@ export const legacyRedirects: [from: string, to: string][] = [
   ['/sitemap', '/'],
   ['/opensource', '/archive'],
   ['/research', '/archive'],
+  ['/research-papers', '/archive'],
   ['/northstar', '/north-star'],
   // The old website sign-in (its Supabase project no longer exists) → Anvira accounts.
   ['/login', '/account/signin'],

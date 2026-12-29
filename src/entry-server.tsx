@@ -7,6 +7,8 @@ import { preloadAllPages } from './pages';
 
 export { siteRoutes, appOnlyPaths, legacyRedirects, SITE_URL } from '@/seo/routes';
 export { pageModulesFor } from './pages';
+export { archive } from '@/data/archive';
+export { paperText } from '@/data/papers';
 export { northStarUpdates } from '@/data/northStar';
 export { FORMS_ENDPOINT, netlifyForms } from '@/data/northStarForms';
 

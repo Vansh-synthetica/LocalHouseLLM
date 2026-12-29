@@ -969,7 +969,7 @@ const AnviraNotesMobile = () => {
     <CleanLayout>
       <SEO
         title="Anvira Notes for iPhone & iPad — Free AI Notes & Study App"
-        description="Anvira Notes on iPhone, iPad and Android: notebooks, FSRS flashcards, five subject labs, Pochi Club and messages, with AI and lecture transcription that run on the device. Free."
+        description="Free AI notes and study app for iPhone, iPad and Android: notebooks, flashcards, subject labs and lecture transcription, with AI that runs on the device."
         ogImage="/og/anvira-notes.png"
         ogImageAlt="Anvira Notes for iPhone, iPad and Android"
         ogImageWidth={1200}
@@ -993,7 +993,7 @@ const AnviraNotesMobile = () => {
               url: 'https://localhousellm.com/anvira-notes/mobile',
               ...(ios.installer && { downloadUrl: ios.installer.url, fileSize: formatSize(ios.installer.size) }),
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-              publisher: { '@type': 'Organization', name: 'LocalHouseLLM', url: 'https://localhousellm.com' },
+              publisher: { '@id': 'https://localhousellm.com/#organization' },
               description:
                 'Anvira Notes for iPhone and iPad: notebooks, FSRS flashcards, five subject labs, Pochi Club and messages, with AI (Apple Intelligence or downloaded models on Metal) and Whisper transcription that run on the device. Available as a web app and as an .ipa.',
             },
@@ -1005,8 +1005,18 @@ const AnviraNotesMobile = () => {
               operatingSystem: 'Android 7.0 or later (64-bit ARM)',
               softwareVersion: android.version,
               releaseNotes: 'https://localhousellm.com/releases/anvira-notes-android',
+              url: 'https://localhousellm.com/anvira-notes/mobile#android',
+              publisher: { '@id': 'https://localhousellm.com/#organization' },
               ...(android.installer && { downloadUrl: android.installer.url, fileSize: formatSize(android.installer.size) }),
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'LocalHouseLLM', item: 'https://localhousellm.com/' },
+                { '@type': 'ListItem', position: 2, name: 'Anvira Notes', item: 'https://localhousellm.com/anvira-notes' },
+                { '@type': 'ListItem', position: 3, name: 'iPhone, iPad and Android', item: 'https://localhousellm.com/anvira-notes/mobile' },
+              ],
             },
             {
               '@type': 'FAQPage',

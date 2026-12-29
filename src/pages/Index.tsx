@@ -546,7 +546,7 @@ const Index = () => {
     '@type': 'WebPage',
     '@id': 'https://localhousellm.com/#webpage',
     url: 'https://localhousellm.com/',
-    name: '\\ocalhousellm — Local-First AI Infrastructure, Anvira and Anvira Notes',
+    name: 'LocalHouseLLM — Local-First AI Infrastructure, Anvira and Anvira Notes',
     isPartOf: { '@id': 'https://localhousellm.com/#website' },
     about: { '@id': 'https://localhousellm.com/#organization' },
     primaryImageOfPage: 'https://localhousellm.com/og/default.png',
@@ -578,7 +578,7 @@ const Index = () => {
   return (
     <CleanLayout>
       <SEO
-        title="\ocalhousellm — Local-First AI Apps and Infrastructure"
+        title="LocalHouseLLM — Free Local AI Apps That Run on Your Device"
         description="LocalHouseLLM makes free AI apps that run on your own devices: Anvira Notes for studying and Anvira for coding, plus the engine and open research behind them."
         keywords="LocalHouseLLM, Local House LLM, Anvira, Anvira Notes, Anvira Runtime, North Star Project, local AI, local-first AI, AI notes app, local AI coding agent, AI infrastructure, AICL, ORCHA, Nomi, modular AI"
         modifiedTime={news[0]?.iso}

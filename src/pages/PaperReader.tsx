@@ -6,7 +6,54 @@ import CleanLayout from '@/components/CleanLayout';
 import SEO from '@/components/SEO';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { archive, getEntry } from '@/data/archive';
+import { type PaperBlock, paperText } from '@/data/papers';
 import { toast } from '@/hooks/use-toast';
+
+/** The start of the abstract, ending on a whole word, for search results. */
+const summary = (text: string, max = 155) =>
+  text.length <= max ? text : `${text.slice(0, text.lastIndexOf(' ', max - 1)).replace(/[\s,;:—–(]+$/, '')}…`;
+
+/** The next three papers in the list, wrapping round, so that every paper is linked from three others. */
+const nextPapers = (slug: string) => {
+  const at = archive.findIndex((e) => e.slug === slug);
+  return [1, 2, 3].map((step) => archive[(at + step) % archive.length]);
+};
+
+const Block = ({ block }: { block: PaperBlock }) => {
+  const [kind, content] = block;
+  if (kind === 'table') {
+    const [head, ...rows] = content;
+    return (
+      <div className="my-6 overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-sm">
+          <thead>
+            <tr>
+              {head.map((c) => (
+                <th key={c} scope="col" className="border-b border-border py-2 pr-4 font-semibold">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i}>
+                {r.map((c, j) => (
+                  <td key={j} className="border-b border-border/50 py-2 pr-4 align-top text-muted-foreground">
+                    {c}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  if (kind === 'h2') return <h2 className="mt-10 mb-3 text-xl font-semibold tracking-tight">{content}</h2>;
+  if (kind === 'h3') return <h3 className="mt-7 mb-2 text-base font-semibold">{content}</h3>;
+  return <p className="mb-4 text-base leading-relaxed text-muted-foreground">{content}</p>;
+};
 
 const PaperReader = () => {
   const { slug = '' } = useParams();
@@ -42,6 +89,7 @@ const PaperReader = () => {
     abstract: entry.abstract,
     datePublished: entry.date,
     inLanguage: 'en',
+    isAccessibleForFree: true,
     keywords: entry.tags.join(', '),
     about: entry.category,
     url,
@@ -55,13 +103,14 @@ const PaperReader = () => {
       : {}),
   };
 
-  const others = archive.filter((e) => e.slug !== entry.slug).slice(0, 3);
+  const others = nextPapers(entry.slug);
+  const text = paperText[entry.slug];
 
   return (
     <CleanLayout>
       <SEO
         title={entry.seoTitle ?? (entry.title.length <= 48 ? `${entry.title} | LocalHouseLLM` : entry.title)}
-        description={entry.abstract.slice(0, 155)}
+        description={summary(entry.abstract)}
         keywords={`${entry.tags.join(', ')}, ${entry.category}, LocalHouseLLM research`}
         canonical={url}
         type="article"
@@ -201,6 +250,19 @@ const PaperReader = () => {
             </div>
           )}
         </div>
+
+        {text && (
+          <div className="max-container mt-6">
+            <details className="rounded-2xl border border-border/60">
+              <summary className="cursor-pointer px-5 py-4 text-sm font-medium">Read this report as text</summary>
+              <div className="mx-auto max-w-3xl px-5 pb-10">
+                {text.map((block, i) => (
+                  <Block key={i} block={block} />
+                ))}
+              </div>
+            </details>
+          </div>
+        )}
 
         {/* MORE */}
         <section className="mx-auto w-[var(--page-width)] mt-16 pt-12 border-t border-border/40">
