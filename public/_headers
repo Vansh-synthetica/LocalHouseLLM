@@ -49,6 +49,10 @@
   Cache-Control: public, max-age=3600
   Access-Control-Allow-Origin: *
 
+# Proves to Discord that we own this domain. The file must hold only the dh= value.
+/.well-known/discord
+  Content-Type: text/plain; charset=utf-8
+
 /*
   X-Content-Type-Options: nosniff
   Link: </llms.txt>; rel="describedby"; type="text/plain"
