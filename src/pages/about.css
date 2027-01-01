@@ -15,7 +15,7 @@
 .about-timeline h3 { font-family: Sora, ui-sans-serif, sans-serif; font-size: 1.22rem; font-weight: 620; letter-spacing: -0.02em; }
 .about-timeline div p { max-width: 36rem; margin-top: 6px; line-height: 1.6; color: hsl(var(--muted-foreground)); text-wrap: pretty; }
 
-.about-team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: clamp(36px, 4vw, 56px); }
+.about-team { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; margin-top: clamp(36px, 4vw, 56px); }
 .about-team li { padding-top: 20px; border-top: 2px solid hsl(var(--foreground)); }
 .about-team h3 { font-family: Sora, ui-sans-serif, sans-serif; font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 640; line-height: 1.2; letter-spacing: -0.03em; }
 .about-team p { margin-top: 6px; font-family: Manrope, ui-sans-serif, sans-serif; color: hsl(var(--muted-foreground)); }
@@ -26,6 +26,9 @@
 .about-button { flex: none; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: hsl(var(--foreground)); color: hsl(var(--background)); font-family: Manrope, ui-sans-serif, sans-serif; font-weight: 600; transition: opacity 0.2s; }
 .about-button:hover { opacity: 0.85; }
 
+@media (max-width: 1100px) {
+  .about-team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 860px) {
   .about-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
   .about-join { flex-direction: column; align-items: flex-start; }
